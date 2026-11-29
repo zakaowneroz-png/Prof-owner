@@ -5,7 +5,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;background:var(--ground);overflow:hidden}
 .c{position:relative;width:1080px;height:1920px;font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;color:var(--text)}
-.photo{position:absolute;left:-54px;top:500px;width:1188px;height:2112px;object-fit:cover;filter:saturate(.9) contrast(1.05) brightness(.95)}
+.photo{position:absolute;left:-54px;top:{{PTOP}}px;width:1188px;height:2112px;object-fit:cover;filter:saturate(.9) contrast(1.05) brightness(.95)}
 .fade{position:absolute;inset:0;background:linear-gradient(180deg,var(--ground) 0,var(--ground) 440px,rgba(14,13,12,.6) 640px,rgba(14,13,12,0) 920px,rgba(14,13,12,0) 1250px,rgba(14,13,12,.8) 1560px,var(--ground) 1820px)}
 .top{position:absolute;top:262px;right:72px;left:72px;display:flex;gap:16px;align-items:center}
 .chip{height:62px;padding:0 28px;border-radius:999px;display:flex;align-items:center;font-weight:800;font-size:30px;white-space:nowrap}
@@ -28,7 +28,7 @@ svg.scrib path{fill:none;stroke:#FFC400;stroke-width:8;stroke-linecap:round}
 </style></head><body><div class="c">
 <img class="photo" src="{{FACE}}">
 <div class="fade"></div>
-<div class="top"><div class="chip y">1ère BAC</div><div class="chip o">اللغة العربية</div>{{CHIPS}}</div>
+<div class="top"><div class="chip y">{{LEVEL}}</div><div class="chip o">{{SUBJECT}}</div>{{CHIPS}}</div>
 <h1>{{TITLE}}</h1>
 <div class="hook">{{HOOK}}</div>
 <div class="card"><div class="tag">{{TAG}}</div><img src="{{NOTES}}">{{SCRIB}}</div>
