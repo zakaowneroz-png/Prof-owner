@@ -1,0 +1,37 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--ground:#0E0D0C;--surface:#1E1C1A;--green:#1F3A33;--text:#F5F3EE;--text-2:#A9A6A0;--accent:#FFC400;--ink:#0B0B0C;--line:rgba(245,243,238,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:var(--ground);overflow:hidden}
+.c{position:relative;width:1080px;height:1920px;font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;color:var(--text)}
+.photo{position:absolute;left:-54px;top:500px;width:1188px;height:2112px;object-fit:cover;filter:saturate(.9) contrast(1.05) brightness(.95)}
+.fade{position:absolute;inset:0;background:linear-gradient(180deg,var(--ground) 0,var(--ground) 440px,rgba(14,13,12,.6) 640px,rgba(14,13,12,0) 920px,rgba(14,13,12,0) 1250px,rgba(14,13,12,.8) 1560px,var(--ground) 1820px)}
+.top{position:absolute;top:262px;right:72px;left:72px;display:flex;gap:16px;align-items:center}
+.chip{height:62px;padding:0 28px;border-radius:999px;display:flex;align-items:center;font-weight:800;font-size:30px;white-space:nowrap}
+.chip.y{background:var(--accent);color:var(--ink);direction:ltr}
+.chip.o{border:2.5px solid var(--text);color:var(--text)}
+.chip.o.d{border-color:var(--line);color:var(--text-2)}
+h1{position:absolute;top:360px;right:72px;left:60px;font-weight:900;font-size:{{SIZE}}px;line-height:1.12}
+h1 .hl{display:inline-block;background:var(--accent);color:var(--ink);padding:0 26px 12px;border-radius:14px;line-height:1.05}
+.hook{position:absolute;top:760px;right:72px;font-weight:800;font-size:52px;line-height:1.32;text-shadow:0 0 2px rgba(5,5,5,.95),0 2px 12px rgba(0,0,0,.8)}
+.hook .n{display:inline-block;direction:ltr;font-weight:900}
+.card{position:absolute;left:56px;top:1300px;width:550px;border-radius:36px;background:var(--surface);padding:16px;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.55);border:1px solid var(--line)}
+.card img{display:block;width:100%;border-radius:24px}
+.card .tag{position:absolute;top:-30px;right:34px;background:var(--green);color:var(--text);font-weight:800;font-size:28px;padding:12px 24px;border-radius:999px;border:1px solid var(--line)}
+svg.scrib{position:absolute;pointer-events:none}
+svg.scrib path{fill:none;stroke:#FFC400;stroke-width:8;stroke-linecap:round}
+.brand{position:absolute;right:72px;bottom:110px;text-align:right}
+.brand b{display:block;font-weight:900;font-size:42px}
+.brand span{display:block;font-weight:600;font-size:26px;color:var(--text-2);direction:ltr;text-align:right;margin-top:6px}
+.bar{position:absolute;right:72px;bottom:218px;width:90px;height:8px;border-radius:8px;background:var(--accent)}
+</style></head><body><div class="c">
+<img class="photo" src="{{FACE}}">
+<div class="fade"></div>
+<div class="top"><div class="chip y">1ère BAC</div><div class="chip o">اللغة العربية</div>{{CHIPS}}</div>
+<h1>{{TITLE}}</h1>
+<div class="hook">{{HOOK}}</div>
+<div class="card"><div class="tag">{{TAG}}</div><img src="{{NOTES}}">{{SCRIB}}</div>
+<div class="bar"></div>
+<div class="brand"><b>أستاذ زكرياء فايخي</b><span>Prof Zakaria Faykhi</span></div>
+</div></body></html>
