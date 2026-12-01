@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>أخطاء الفلسفة · Prof Zakaria Faykhi</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/kit.js"></script>
+    <script src="assets/captions.js"></script>
+    <script src="assets/edit.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      :root { --red: #E10600; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); direction: rtl; }
+      .layer { position: absolute; inset: 0; }
+      #cam { position: absolute; inset: 0; overflow: hidden; }
+      .hide { display: none; }
+      .paper { background-color: var(--paper);
+        background-image: linear-gradient(90deg, transparent 1036px, rgba(255,196,0,.75) 1036px, rgba(255,196,0,.75) 1040px, transparent 1040px),
+          repeating-linear-gradient(180deg, transparent 0 70px, #E3DED3 70px 72px); }
+      #bgGreen { background: radial-gradient(120% 70% at 50% 38%, #165440 0%, var(--green) 55%, #092a1f 100%); }
+      #bgDark { background: radial-gradient(110% 60% at 50% 40%, #1E1E21 0%, var(--ground) 70%); border-top: 6px solid var(--accent); }
+      #bgHook { overflow: hidden; }
+      #bgHook video { position: absolute; inset: -60px; width: 1200px; height: 2040px; object-fit: cover; filter: blur(22px) brightness(.5); }
+      .fbox { position: absolute; overflow: hidden; transform-origin: 50% 50%; }
+      .fbox video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      #footBox { box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+      #footBorder { position: absolute; inset: 0; border: 5px solid var(--accent); border-radius: inherit; pointer-events: none; }
+
+      .el { position: absolute; }
+      .chip { display: inline-flex; align-items: center; gap: 12px; font: 800 40px/1 var(--font-title); padding: 16px 30px; border-radius: 999px; white-space: nowrap; }
+      .chip.y { background: var(--accent); color: var(--ink); }
+      .chip.p { background: var(--paper); color: var(--ink); }
+      .chip.k { background: rgba(11,11,12,.85); color: var(--paper); border: 3px solid var(--accent); }
+      .mkw { position: relative; display: inline-block; padding: 0 14px; isolation: isolate; }
+      .mkw > .mk { position: absolute; left: 0; right: 0; bottom: 0.08em; height: 0.42em; background: var(--accent); transform-origin: 100% 50%; border-radius: 4px; z-index: -1; }
+      .mkw.full > .mk { top: 0.14em; bottom: 0.04em; height: auto; border-radius: 10px; }
+      .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-title); }
+      svg.pen { position: absolute; overflow: visible; pointer-events: none; }
+      svg.pen path, svg.pen line, svg.pen ellipse { fill: none; stroke: var(--red); stroke-linecap: round; stroke-linejoin: round; }
+
+      /* ---------- hook: exam sheet ---------- */
+      #sheet { left: 60px; right: 60px; top: 900px; height: 1250px; background: #FBFAF6; border-radius: 30px 30px 0 0; box-shadow: 0 -24px 70px rgba(0,0,0,.5); color: var(--ink); overflow: hidden; rotate: -1.5deg; }
+      #sheet .rules { position: absolute; top: 400px; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(to bottom, transparent 0 63px, #D8DBE3 63px 64px); }
+      #sheet .margin { position: absolute; top: 380px; bottom: 0; right: 120px; width: 3px; background: #E7A9A9; }
+      .hdr { position: absolute; top: 34px; right: 36px; left: 36px; border: 3px solid var(--ink); border-radius: 10px; height: 320px; }
+      .hdr .t { position: absolute; top: 24px; right: 30px; font: 900 34px/1.2 var(--font-title); }
+      .hdr .s { position: absolute; top: 80px; right: 30px; font: 600 28px/1.2 var(--font-caption); color: #444; }
+      .hdr .s2 { position: absolute; top: 126px; right: 30px; font: 700 32px/1.2 var(--font-caption); }
+      .hdr .bl { position: absolute; top: 186px; right: 30px; font: 600 25px/1 var(--font-caption); }
+      .hdr .boxes { position: absolute; top: 226px; right: 30px; display: flex; gap: 8px; direction: ltr; }
+      .hdr .boxes i { width: 44px; height: 54px; border: 3px solid var(--ink); border-radius: 4px; }
+      .hdr .grade { position: absolute; top: 26px; left: 26px; width: 250px; height: 268px; border-left: 3px solid var(--ink); text-align: center; font: 700 25px/1 var(--font-caption); padding-top: 12px; }
+      .hdr .grade svg { left: 6px; top: 40px; }
+      .hdr .grade b { position: absolute; left: 160px; top: 176px; font: 800 40px/1 var(--font-title); color: var(--red); direction: ltr; }
+      #sheet .ink { position: absolute; top: 450px; right: 150px; left: 70px; }
+      #sheet .ink div { height: 16px; border-radius: 8px; background: #9AA3B5; opacity: .55; margin-bottom: 48px; }
+      #sheet svg.marks { left: 0; top: 400px; }
+
+      /* ---------- grade counter (always on after the hook) ---------- */
+      #grade { left: 46px; top: 66px; width: 312px; height: 262px; transform-origin: 0 0; }
+      #gCard { position: absolute; inset: 0; background: var(--paper) repeating-linear-gradient(to bottom, transparent 0 51px, #D9D5CC 51px 52px); border-radius: 22px; rotate: -3deg; box-shadow: 0 18px 46px rgba(0,0,0,.38); }
+      #gCard .lb { position: absolute; top: 16px; right: 22px; font: 800 28px/1 var(--font-title); color: var(--ink); }
+      #gCard .of { position: absolute; left: 200px; top: 176px; font: 900 46px/1 var(--font-title); color: var(--ink); direction: ltr; }
+      #gSvg { left: 0; top: 0; }
+      #gTag { left: 330px; top: 150px; font: 900 46px/1 var(--font-title); padding: 12px 22px; border-radius: 16px; background: var(--red); color: #fff; direction: ltr; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+      #gTag.good { background: var(--accent); color: var(--ink); }
+
+      /* ---------- scene titles ---------- */
+      .ttl { top: 520px; right: 72px; left: 72px; display: flex; gap: 22px; align-items: center; }
+      .ttl .num { font: 900 40px/1 var(--font-title); padding: 14px 22px; border-radius: 16px; background: var(--ink); color: var(--accent); direction: ltr; }
+      .ttl h2 { font: 900 96px/1.25 var(--font-title); color: var(--ink); white-space: nowrap; }
+      .ttl.light h2 { color: var(--paper); } .ttl.light .num { background: var(--accent); color: var(--ink); }
+      .ttl .mkw > span:last-child { color: var(--ink); }
+      .ttl.light .mkw > span:last-child { color: var(--paper); }
+      #chip1 { top: 110px; right: 60px; }
+
+      /* paper 1 */
+      #t1Box { top: 760px; left: 72px; right: 72px; background: #fff; border: 4px solid var(--ink); border-radius: 32px; padding: 40px 40px 30px; }
+      #t1Box h3 { font: 900 52px/1.2 var(--font-title); color: var(--ink); margin-bottom: 18px; }
+      .rw { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 26px 0; border-top: 2px solid #E3DED3; }
+      .rw .txt { position: relative; font: 800 54px/1.3 var(--font-title); color: var(--ink); }
+      .rw .ok { width: 70px; height: 70px; border-radius: 18px; background: var(--accent); display: grid; place-items: center; }
+      .rw .ok svg { width: 48px; height: 48px; }
+      #t1rB .txt { color: #6B675F; }
+
+      /* green */
+      #t2Pair { top: 760px; left: 72px; right: 72px; height: 220px; }
+      .fc { position: absolute; top: 0; width: 360px; height: 200px; border-radius: 30px; display: grid; place-items: center; font: 900 58px/1 var(--font-title); }
+      #t2cA { right: 0; background: var(--paper); color: var(--ink); }
+      #t2cB { left: 0; background: rgba(245,243,238,.08); color: var(--paper); border: 3px solid rgba(245,243,238,.35); }
+      #t2Pair svg { left: 360px; top: 40px; }
+      .fl { font: 800 46px/1 var(--font-title); padding: 20px 34px; border-radius: 999px; background: rgba(245,243,238,.1); color: var(--paper); border: 2px solid rgba(245,243,238,.3); white-space: nowrap; }
+      #t2f1 { top: 1110px; right: 110px; } #t2f2 { top: 1170px; left: 100px; } #t2f3 { top: 1300px; right: 300px; }
+      #t2noW { top: 1500px; left: 0; right: 0; text-align: center; font: 900 76px/1.2 var(--font-title); color: var(--paper); }
+      #t2noW svg { left: 290px; top: 98px; }
+
+      /* band */
+      #t3Row { top: 860px; left: 60px; right: 60px; display: flex; justify-content: center; align-items: center; gap: 26px; }
+      #t3Row .chip { font-size: 56px; padding: 22px 40px; }
+      #t3plus { font: 900 70px/1 var(--font-title); color: var(--text-2); }
+      #t3no { top: 1040px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 24px; font: 900 72px/1.2 var(--font-title); color: var(--paper); }
+      #t3no svg { position: relative; }
+      #t3need { top: 1250px; left: 0; right: 0; text-align: center; font: 900 110px/1.3 var(--font-title); color: var(--paper); }
+      #t3need .mkw > span:last-child { color: var(--ink); }
+
+      /* paper 2 */
+      #t4Sheet { top: 760px; left: 72px; right: 72px; height: 860px; background: #fff; border: 4px solid var(--ink); border-radius: 32px; padding: 36px 40px;
+        background-image: repeating-linear-gradient(to bottom, transparent 0 63px, #E3E5EB 63px 64px); background-position: 0 120px; }
+      #t4Sheet h3 { font: 900 54px/1.2 var(--font-title); color: var(--ink); }
+      #t4Sheet h3 small { font: 700 32px/1 var(--font-caption); color: #6B675F; margin-right: 14px; }
+      #t4Box { position: absolute; top: 140px; left: 40px; right: 40px; height: 270px; border: 5px dashed #8A8780; border-radius: 26px; display: flex; align-items: flex-start; padding: 26px 30px; font: 800 42px/1.2 var(--font-title); color: #6B675F; }
+      #t4Box svg { left: 330px; top: 70px; }
+      #t4Row { position: absolute; top: 480px; left: 40px; right: 40px; font: 800 48px/1.4 var(--font-title); color: var(--ink); }
+      #t4Row svg { left: 0; top: 116px; }
+
+      /* CTA */
+      .ic { font-size: 44px; padding: 18px 30px; }
+      .ic svg { width: 44px; height: 44px; }
+      #icSend { top: 100px; right: 60px; } #icSub { top: 210px; right: 60px; }
+      #cmt { top: 1580px; left: 90px; right: 90px; height: 150px; background: #fff; border-radius: 34px; display: flex; align-items: center; gap: 24px; padding: 0 34px; box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+      #cmt .av { width: 86px; height: 86px; border-radius: 50%; background: #D9D5CC; flex: none; }
+      #cmt .nm { font: 600 28px/1 var(--font-caption); color: #6B675F; margin-bottom: 10px; }
+      #cmt .wd { position: relative; display: inline-block; font: 900 58px/1 var(--font-title); color: var(--ink); }
+      #cmt .caret { display: inline-block; width: 5px; height: 56px; background: var(--ink); vertical-align: middle; margin-right: 6px; }
+
+      /* end card */
+      #endSheet { background: var(--ground); border-top: 8px solid var(--accent); }
+      #endLogo { top: 640px; left: 450px; width: 180px; height: 180px; border-radius: 44px; background: var(--accent); display: grid; place-items: center; }
+      #endLogo span { font: 900 86px/1 var(--font-title); color: var(--ink); letter-spacing: -4px; direction: ltr; }
+      #endName { top: 880px; left: 0; right: 0; text-align: center; font: 900 66px/1.2 var(--font-title); color: var(--paper); direction: ltr; }
+      #endHandle { top: 975px; left: 0; right: 0; text-align: center; font: 600 42px/1.2 var(--font-title); color: var(--text-2); direction: ltr; }
+      #endCta { top: 1120px; left: 0; right: 0; text-align: center; font: 900 70px/1.3 var(--font-title); color: var(--paper); }
+      #endCta .mkw > span:last-child { color: var(--ink); }
+
+      /* captions */
+      .cap { position: absolute; left: 40px; right: 40px; text-align: center; white-space: nowrap; font-family: var(--font-caption); color: var(--text); text-shadow: var(--cap-edge); direction: rtl; }
+      .cap .l1, .cap .l2 { position: relative; line-height: 1.4; }
+      .cap .w { display: inline-block; margin: 0 9px; font-weight: 700; font-size: 66px; }
+      .cap .w.s { font-family: var(--font-title); font-weight: 900; font-size: 86px; color: var(--ink); text-shadow: none; position: relative; padding: 0 14px; isolation: isolate; }
+      .cap .w.s .mk { position: absolute; left: 0; right: 0; top: 0.18em; bottom: 0.1em; background: var(--accent); border-radius: 10px; transform-origin: 100% 50%; z-index: -1; }
+      .cap .w.s .tx { position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.6" data-width="1080" data-height="1920">
+      <div id="cam">
+        <div id="bgHook" class="layer"><video id="footBg" src="assets/media/bg.mp4" data-start="0" data-duration="42.2" muted playsinline></video></div>
+        <div id="bgPaper1" class="layer paper hide"></div>
+        <svg id="irisEdge" class="layer" width="1080" height="1920" fill="none" style="display:none"><polygon id="irisPoly" stroke="#FFC400" stroke-width="12" stroke-linejoin="round"/></svg>
+        <div id="bgGreen" class="layer hide"></div>
+        <div id="bgDark" class="layer hide"></div>
+        <div id="bgPaper2" class="layer paper hide"></div>
+
+        <div id="footBox" class="fbox">
+          <video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="42.2" data-has-audio="true" playsinline></video>
+          <div id="footBorder"></div>
+        </div>
+
+        <!-- HOOK sheet -->
+        <div id="sheet" class="el"><div class="rules"></div><div class="margin"></div>
+          <div class="hdr"><div class="t">الامتحان الوطني الموحد للبكالوريا</div>
+            <div class="s">المسالك العلمية والتقنية</div>
+            <div class="s2">المادة: <span class="mkw"><i id="hSubjMk" class="mk"></i><span>الفلسفة</span></span></div>
+            <div class="bl">رقم الامتحان</div><div class="boxes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="grade">النقطة النهائية
+              <svg class="pen" width="240" height="220" viewBox="0 0 240 220">
+                <path id="hCircle" pathLength="1" stroke-width="9" d="M122 16 C30 10 18 196 116 204 C214 210 222 26 110 24"/>
+                <path id="h7" pathLength="1" stroke-width="13" d="M48 62 L110 62 L74 168"/>
+              </svg><b>/20</b></div></div>
+          <div class="ink"><div style="width:92%"></div><div style="width:78%"></div><div style="width:96%"></div><div style="width:64%"></div><div style="width:88%"></div><div style="width:72%"></div></div>
+          <svg class="pen marks" width="960" height="420" viewBox="0 0 960 420">
+            <path id="hu1" pathLength="1" stroke-width="7" d="M150 82 C380 70 640 72 860 86"/>
+            <path id="hx1" pathLength="1" stroke-width="9" d="M60 56 L100 96 M100 56 L60 96"/>
+            <path id="hu2" pathLength="1" stroke-width="7" d="M240 194 C450 184 700 186 870 198"/>
+            <path id="hx2" pathLength="1" stroke-width="9" d="M60 168 L100 208 M100 168 L60 208"/>
+            <path id="hu3" pathLength="1" stroke-width="7" d="M300 306 C500 296 700 298 860 310"/>
+            <path id="hx3" pathLength="1" stroke-width="9" d="M60 280 L100 320 M100 280 L60 320"/>
+          </svg></div>
+
+        <div id="chip1" class="el chip k">الغلط <span class="ltr">01</span></div>
+
+        <!-- PAPER 1 -->
+        <div id="t1Title" class="el ttl"><span class="num">01</span><h2><span class="mkw"><i id="t1TitleMk" class="mk"></i><span>التأطير</span></span></h2></div>
+        <div id="t1Box" class="el"><h3>المصحح كيقلب على:</h3>
+          <div id="t1rA" data-keep="1" class="rw"><span class="txt"><span class="mkw full"><i id="t1rAMk" class="mk"></i><span>واش فهمتي الإشكال</span></span></span>
+            <span id="t1rAck" data-keep="1" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></div>
+          <div id="t1rB" data-keep="1" class="rw"><span class="txt">غير حافظ المنهجية
+            <svg class="pen" style="left:-14px;top:12px" width="520" height="70" viewBox="0 0 520 70"><path id="t1rBst" pathLength="1" stroke-width="11" d="M506 40 C380 30 160 32 8 42"/></svg></span>
+            <svg class="pen" style="position:relative" width="70" height="70" viewBox="0 0 70 70"><path id="t1rBx" pathLength="1" stroke-width="10" d="M12 12 L58 58 M58 12 L12 58"/></svg></div></div>
+
+        <!-- GREEN -->
+        <div id="t2Title" class="el ttl light"><span class="num">02</span><h2><span class="mkw"><i id="t2TitleMk" class="mk"></i><span>الربط</span></span></h2></div>
+        <div id="t2Pair" class="el">
+          <div id="t2cA" data-keep="1" class="fc">الأطروحة</div><div id="t2cB" data-keep="1" class="fc">السؤال</div>
+          <svg class="pen" width="216" height="120" viewBox="0 0 216 120">
+            <path id="t2link" pathLength="1" d="M8 60 L208 60" style="stroke:#F5F3EE;stroke-width:6;stroke-dasharray:1"/>
+            <path id="t2x" pathLength="1" stroke-width="12" d="M78 22 L138 98 M138 22 L78 98"/></svg></div>
+        <div id="t2f1" class="el fl">أفكار</div><div id="t2f2" class="el fl">مواقف</div><div id="t2f3" class="el fl">أقوال الفلاسفة</div>
+        <div id="t2noW" class="el">بلا صياغة ديالك
+          <svg class="pen" width="500" height="50" viewBox="0 0 500 50"><path id="t2wave" pathLength="1" stroke-width="9" d="M8 26 C40 6 70 46 102 26 C134 6 164 46 196 26 C228 6 258 46 290 26 C322 6 352 46 384 26 C416 6 446 46 492 24"/></svg></div>
+
+        <!-- BAND -->
+        <div id="t3Row" class="el"><span id="t3a" data-keep="1" class="chip p">الحفظ</span><span id="t3plus" data-keep="1">+</span><span id="t3b" data-keep="1" class="chip p">المنهجية</span></div>
+        <div id="t3no" class="el"><span>ما كافيينش</span><svg class="pen" width="90" height="90" viewBox="0 0 90 90"><path id="t3x" pathLength="1" stroke-width="12" d="M14 14 L76 76 M76 14 L14 76"/></svg></div>
+        <div id="t3need" class="el">خصك تكون<br><span class="mkw full"><i id="t3needMk" class="mk"></i><span>فاهم</span></span></div>
+
+        <!-- PAPER 2 -->
+        <div id="t4Title" class="el ttl"><span class="num">03</span><h2><span class="mkw"><i id="t4TitleMk" class="mk"></i><span>الخاتمة</span></span></h2></div>
+        <div id="t4Sheet" class="el"><h3>الخاتمة<small>ورقة التحرير</small></h3>
+          <div id="t4Box" data-keep="1">تركيب لنتائج التحليل والمناقشة
+            <svg class="pen" width="170" height="170" viewBox="0 0 200 200"><path id="t4q" transform="translate(200,0) scale(-1,1)" pathLength="1" stroke-width="14" d="M60 60 C60 20 140 18 140 60 C140 92 100 96 100 128 M100 170 L101 172"/></svg></div>
+          <div id="t4Row" data-keep="1">واش خرجتي بشي حاجة<br>من المناقشة؟
+            <svg class="pen" width="560" height="40" viewBox="0 0 560 40"><path id="t4u" pathLength="1" stroke-width="9" d="M552 18 C400 28 200 10 8 22"/></svg></div></div>
+
+        <!-- CTA -->
+        <div id="icSend" class="el chip y ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l7 3 3 7z"/><path d="M10 13.5L21 3"/></svg>صيفط لصاحبك</div>
+        <div id="icSub" class="el chip p ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>أبوني</div>
+        <div id="cmt" class="el"><div class="av"></div><div><div class="nm">اكتب تعليق…</div><span class="wd"><span id="cmtWord">منهجية</span><i class="caret"></i></span></div></div>
+
+        <!-- grade counter -->
+        <div id="grade" class="el"><div id="gCard"><div class="lb">النقطة</div><div class="of">/20</div>
+          <svg id="gSvg" class="pen" width="312" height="262" viewBox="0 0 312 262"></svg></div>
+          <div id="gTag" class="el"></div></div>
+      </div>
+
+      <div id="endSheet" class="layer hide"></div>
+      <div id="caps" class="layer"></div>
+      <div id="endLogo" class="el"><span>ZF</span></div>
+      <div id="endName" class="el">PROF ZAKARIA FAYKHI</div>
+      <div id="endHandle" class="el">@zakaria.faykhi</div>
+      <div id="endCta" class="el">احفظ الفيديو<br><span class="mkw full"><i id="endCtaMk" class="mk"></i><span>وصيفطو لصاحبك</span></span></div>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const blurF = (b) => (b > 0.2 ? `blur(${b.toFixed(2)}px)` : "none");
+      // single-stroke hand digits in a 60×100 box (red felt pen)
+      const DIG = { "0": "M32 10 C4 12 6 92 32 92 C58 92 58 10 32 10", "1": "M18 28 L34 10 L34 92", "2": "M10 32 C10 4 52 4 52 30 C52 52 12 66 10 92 L54 90",
+        "6": "M50 14 C22 4 8 40 10 66 C12 96 52 96 52 68 C52 44 16 44 12 66", "7": "M8 12 L54 12 L24 92" };
+      function digits(str, p, w) { const n = str.length; return [...str].map((c, i) => { const q = Math.min(1, Math.max(0, p * n - i));
+        return `<path d="${DIG[c]}" transform="translate(${i * 62},0) rotate(-6 30 50)" pathLength="1" stroke-width="${w}" style="stroke-dasharray:1;stroke-dashoffset:${(1 - q).toFixed(4)}"/>`; }).join(""); }
+      const FACES = ['900 300px "Alexandria"', '800 60px "Alexandria"', '600 40px "Alexandria"', '700 66px "Plex Arabic"', '600 40px "Plex Arabic"'];
+      Promise.all(FACES.map((f) => document.fonts.load(f, "الفلسفة AB 20"))).then(() => document.fonts.ready).then(() => {
+        const E = window.EDIT;
+        document.querySelectorAll("svg.pen path").forEach((p) => { if (p.getAttribute("pathLength")) p.style.strokeDasharray = "1"; });
+        const word = (w) => { const s = w.startsWith("*"); w = w.replace(/^\*/, "");
+          return s ? `<span class="w s"><i class="mk"></i><span class="tx">${w}</span></span>` : `<span class="w">${w}</span>`; };
+        const caps = E.CAPS.map((c) => {
+          const el = document.createElement("div"); el.className = "cap";
+          el.innerHTML = `<div class="l1">${c.l1.map(word).join("")}</div><div class="l2">${c.l2.map(word).join("")}</div>`;
+          $("caps").appendChild(el);
+          const ws = (sel) => [...el.querySelectorAll(sel + " .w")].map((w) => ({ w, mk: w.querySelector(".mk") }));
+          return { el, l1: ws(".l1"), l2: ws(".l2") };
+        });
+        function place(box, vid, B, x) {
+          Object.assign(box.style, { left: B.x + "px", top: B.y + "px", width: B.w + "px", height: B.h + "px", borderRadius: B.r + "px", opacity: x.o });
+          Object.assign(vid.style, { translate: `${(B.ax - B.fx * B.k).toFixed(2)}px ${(B.ay - B.fy * B.k).toFixed(2)}px`, scale: `${B.k}` });
+        }
+        const paint = (id, st) => { if (id === "cmtW") { $("cmtWord").style.clipPath = `inset(0 0 0 ${(100 * (1 - st.p)).toFixed(1)}%)`; return; }
+          const el = $(id); if (!el) return;
+          if (st.p !== undefined && st.on === undefined) {
+            if (el.tagName === "path") el.style.strokeDashoffset = (1 - st.p).toFixed(4);
+            else el.style.transform = `scaleX(${st.p})`;
+            return; }
+          if (el.dataset.keep) { el.style.display = ""; el.style.visibility = st.on ? "visible" : "hidden"; } else el.style.display = st.on ? "" : "none";
+          if (!st.on) return;
+          Object.assign(el.style, { translate: `${(st.x || 0).toFixed(2)}px ${(st.y || 0).toFixed(2)}px`, opacity: st.o, filter: blurF(st.blur || 0), scale: `${st.s ?? 1}`, rotate: `${(st.r || 0).toFixed(2)}deg` }); };
+
+        function drawGrade(G) {
+          const g = $("grade"); g.style.display = G.on && G.cur ? "" : "none"; if (!(G.on && G.cur)) return;
+          Object.assign(g.style, { translate: `0px ${G.y.toFixed(2)}px`, opacity: G.o });
+          const w = (s) => s.length * 62, cx = (s, sc) => (s.length === 1 ? 70 : 34);
+          let h = "";
+          if (G.prev) { const sc = lerp(1.2, 0.38, G.move), x = lerp(cx(G.prev), 26, G.move), y = lerp(70, 14, G.move), o = lerp(1, 0.6, G.move);
+            h += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sc.toFixed(3)})" opacity="${o.toFixed(3)}">${digits(G.prev, 1, 10)}
+              <path d="M-8 62 L${w(G.prev) + 4} 40" pathLength="1" stroke-width="9" style="stroke-dasharray:1;stroke-dashoffset:${(1 - G.strike).toFixed(4)}"/></g>`; }
+          const sc = 1.2, x = cx(G.cur);
+          h += `<g transform="translate(${x.toFixed(1)},70) scale(${sc})">${digits(G.cur, G.write, 10)}</g>`;
+          if (G.circle > 0) h += `<path d="M118 50 C6 44 8 220 112 222 C222 224 218 46 104 56" pathLength="1" stroke-width="8" style="stroke-dasharray:1;stroke-dashoffset:${(1 - G.circle).toFixed(4)}"/>`;
+          $("gSvg").innerHTML = h;
+          const T = $("gTag"); T.style.display = G.tag ? "" : "none";
+          if (G.tag) { T.textContent = G.tag.text; T.className = "el" + (G.tag.good ? " good" : ""); Object.assign(T.style, { opacity: G.tag.o, translate: `0px ${G.tag.y.toFixed(1)}px` }); }
+        }
+
+        function render(f) {
+          const S = E.sceneAt(f), F = S.foot, C = S.cam, B = S.bg;
+          Object.assign($("cam").style, { transformOrigin: `${C.f.x}px ${C.f.y}px`, scale: `${C.s}`, filter: blurF(C.blur) });
+          $("bgHook").style.display = F.bg > 0.001 ? "" : "none"; $("bgHook").style.opacity = F.bg;
+          $("bgPaper1").classList.toggle("hide", !B.paper1); $("bgGreen").classList.toggle("hide", !B.green);
+          $("bgDark").classList.toggle("hide", !B.dark); $("bgPaper2").classList.toggle("hide", !B.paper2);
+          { const r = B.paper1R, c = { x: 540, y: 1100 }, q = r + 5, on = B.paper1 && r < 2650;
+            $("bgPaper1").style.clipPath = on ? `polygon(${c.x}px ${c.y - r}px, ${c.x + r}px ${c.y}px, ${c.x}px ${c.y + r}px, ${c.x - r}px ${c.y}px)` : "none";
+            $("irisEdge").style.display = on && r > 1 ? "" : "none";
+            if (on) { $("irisPoly").setAttribute("points", `${c.x},${c.y - q} ${c.x + q},${c.y} ${c.x},${c.y + q} ${c.x - q},${c.y}`); $("irisEdge").style.opacity = 1 - clamp((r - 900) / 900); } }
+          if (B.green) { $("bgGreen").style.translate = `0px ${B.greenY.toFixed(1)}px`; $("bgGreen").style.opacity = B.greenO; }
+          if (B.dark) $("bgDark").style.translate = `0px ${B.darkY.toFixed(1)}px`;
+          if (B.paper2) $("bgPaper2").style.opacity = B.paper2O;
+          $("footBox").style.display = F.o > 0.001 ? "" : "none";
+          place($("footBox"), $("foot"), F.box, F);
+          $("footBorder").style.opacity = clamp(F.box.bw / 5);
+          for (const id in S.ui) paint(id, S.ui[id]);
+          drawGrade(S.grade);
+          const es = S.ui.endSheet; $("endSheet").classList.toggle("hide", !es.on); if (es.on) $("endSheet").style.translate = `0px ${es.y}px`;
+          const zone = S.zone;
+          S.caps.forEach((c, i) => { const D = caps[i], vis = c.visible && zone;
+            D.el.style.display = vis ? "" : "none"; if (!vis) return;
+            D.el.style.top = `${E.ZONE_TOP[zone]}px`;
+            Object.assign(D.el.style, { translate: `0px ${c.exit.y}px`, opacity: c.exit.o, filter: blurF(c.exit.blur) });
+            const pw = (els, st) => els.forEach((w, k) => { const s = st[k]; Object.assign(w.w.style, { translate: `0px ${s.y.toFixed(2)}px`, opacity: s.o, filter: blurF(s.blur) }); if (w.mk) w.mk.style.transform = `scaleX(${s.mk})`; });
+            pw(D.l1, c.l1); pw(D.l2, c.l2); });
+        }
+        const tl = gsap.timeline({ paused: true }), proxy = { f: 0 }, FR = Math.round(E.DUR * E.FPS);
+        tl.to(proxy, { f: FR, duration: E.DUR, ease: "none", onUpdate: () => render(Math.min(FR - 1, Math.round(proxy.f))) }, 0);
+        render(0);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>
