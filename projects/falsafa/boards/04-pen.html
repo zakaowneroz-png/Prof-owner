@@ -1,0 +1,58 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.sheet{position:absolute;left:70px;right:70px;top:700px;height:1300px;background:#FBFAF6;border-radius:28px 28px 0 0;box-shadow:0 -24px 70px rgba(0,0,0,.45);color:var(--ink);transform:rotate(-2deg);overflow:hidden}
+.sheet .rules{position:absolute;top:420px;left:0;right:0;bottom:0;background:repeating-linear-gradient(to bottom,transparent 0 63px,#d8dbe3 63px 64px)}
+.sheet .margin{position:absolute;top:400px;bottom:0;right:120px;width:3px;background:#e7a9a9}
+.hdr{position:absolute;top:34px;right:40px;left:40px;border:3px solid var(--ink);border-radius:10px;height:330px}
+.hdr .t{position:absolute;top:24px;right:30px;font:900 33px Alex}
+.hdr .s{position:absolute;top:82px;right:30px;font:600 30px Plex;color:#444}
+.hdr .s2{position:absolute;top:130px;right:30px;font:700 32px Plex}
+.boxes{position:absolute;top:236px;right:30px;display:flex;gap:8px;direction:ltr}
+.boxes i{width:44px;height:54px;border:3px solid var(--ink);border-radius:4px}
+.boxes+div{position:absolute;top:186px;right:30px;font:600 26px Plex}
+.grade{position:absolute;top:30px;left:30px;width:250px;height:270px;border-left:3px solid var(--ink);display:flex;flex-direction:column;align-items:center;padding-top:14px}
+.grade .l{font:700 26px Plex}
+.grade svg{position:absolute;top:44px;left:18px}
+.ink{position:absolute;top:470px;right:150px;left:60px}
+.ink div{height:16px;border-radius:8px;background:#9aa3b5;opacity:.55;margin-bottom:48px}
+.pen{position:absolute}
+</style></head><body>
+<h1>المرحلة 4 · <span>قلم التصحيح الأحمر</span> — اختار اللون وشكل الخط</h1>
+<div class="row" id="row"></div>
+<script>
+const D={ // single-stroke hand digits in a 60x100 box
+ '1':'M20 26 L34 10 L34 92',
+ '2':'M10 32 C10 4 52 4 52 30 C52 52 12 66 10 92 L54 90',
+ '0':'M32 10 C4 12 6 92 32 92 C58 92 58 10 32 10',
+ '7':'M8 12 L54 12 L24 92',
+ '6':'M50 14 C22 4 8 40 10 66 C12 96 52 96 52 68 C52 44 16 44 12 66'};
+function num(s,x,y,sc,col,w){let o='';[...s].forEach((c,i)=>o+=`<path d="${D[c]}" transform="translate(${x+i*62*sc},${y}) scale(${sc}) rotate(-6 30 50)" fill="none" stroke="${col}" stroke-width="${w/sc}" stroke-linecap="round" stroke-linejoin="round"/>`);return o}
+const opts=[
+ {n:1,t:'أحمر قلم جاف',s:'خط رفيع بحال «البيك» الأحمر ديال الأستاذ',c:'#D62828',w:6,note:'واقعي · كيفكر التلميذ بالمصحح'},
+ {n:2,t:'أحمر فلوماستر',s:'خط عريض وواضح من بعيد',c:'#E10600',w:13,note:'قوي فالتيليفون · كيتقرا بسهولة'},
+ {n:3,t:'أحمر غامق + أصفر',s:'أحمر عميق مع قلم الفلوري الأصفر ديال الهوية',c:'#B0001E',w:8,hl:1,note:'كيجمع التصحيح مع هويتك'},
+ {n:4,t:'أحمر + القلم كيبان',s:'رأس قلم أحمر كيكتب قدام العين',c:'#D62828',w:7,pen:1,note:'حي · الحركة كتبان كأنها حقيقية'}];
+const R=document.getElementById('row');
+opts.forEach(o=>{
+ const g=`<svg width="214" height="220" viewBox="0 0 214 220">
+   <path d="M107 14 C20 10 10 200 104 206 C200 210 204 20 96 22" fill="none" stroke="${o.c}" stroke-width="${o.w*.8}" stroke-linecap="round"/>
+   ${o.hl?'<rect x="34" y="70" width="140" height="70" rx="8" fill="#FFC400" opacity=".9"/>':''}
+   ${num('7',52,58,.95,o.c,o.w*1.15)}
+   <text x="150" y="150" font-family="Alex" font-weight="800" font-size="40" fill="${o.c}" direction="ltr">/20</text></svg>`;
+ R.insertAdjacentHTML('beforeend',`<div class="opt"><div class="lab"><b>${o.n}</b><div>${o.t}<small>${o.s}</small></div></div>
+ <div class="wrap"><div class="f">
+  <div class="foot" style="background-image:url(img/f33.jpg);filter:blur(10px) brightness(.55);transform:scale(1.1)"></div>
+  <div class="card" style="top:90px;left:290px;width:500px;height:560px;background-image:url(img/f33.jpg)"></div>
+  <div class="sheet"><div class="rules"></div><div class="margin"></div>
+   <div class="hdr"><div class="t">الامتحان الوطني الموحد للبكالوريا</div>
+    <div class="s">مسلك الآداب والعلوم الإنسانية</div><div class="s2">المادة: الفلسفة</div>
+    <div class="boxes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div>رقم الامتحان</div>
+    <div class="grade"><div class="l">النقطة النهائية</div>${g}</div></div>
+   <div class="ink"><div style="width:92%"></div><div style="width:78%"></div><div style="width:96%"></div><div style="width:64%"></div><div style="width:88%"></div></div>
+   <svg style="position:absolute;top:455px;left:50px" width="880" height="140"><path d="M20 60 C200 30 600 20 860 70" fill="none" stroke="${o.c}" stroke-width="${o.w*.7}" stroke-linecap="round"/>
+    <path d="M30 118 L60 92 M60 118 L30 92" stroke="${o.c}" stroke-width="${o.w*.8}" stroke-linecap="round"/></svg>
+   <div style="position:absolute;top:640px;left:60px;font:800 40px Alex;color:${o.c};transform:rotate(-4deg)">بلا تأطير!</div>
+  </div>
+  ${o.pen?`<svg class="pen" style="top:820px;left:300px" width="380" height="380" viewBox="0 0 380 380"><g transform="rotate(38 190 190)"><rect x="160" y="-40" width="56" height="300" rx="16" fill="#1d1d20"/><rect x="160" y="10" width="56" height="60" fill="${o.c}"/><path d="M160 260 L216 260 L188 330 Z" fill="#e8e1d2"/><path d="M180 310 L196 310 L188 332 Z" fill="${o.c}"/></g></svg>`:''}
+ </div></div><p class="note">${o.note}</p></div>`)});
+</script></body></html>
