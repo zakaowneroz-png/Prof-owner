@@ -36,7 +36,7 @@ svg.pen path{fill:none;stroke:#E10600;stroke-linecap:round;stroke-linejoin:round
  <audio id="snd" src="assets/mix.wav" data-start="0" data-duration="16"></audio>
  <div id="i_sheet" class="im" style="background-image:url(assets/img/sheet.jpg)"></div>
  <div id="i_counter" class="im" style="background-image:url(assets/img/counter.jpg);inset:auto;left:266px;top:226px;width:1080px;height:1920px;transform-origin:240px 200px"></div>
- <div id="i_face" class="im" style="background-image:url(assets/img/face.jpg);transform-origin:50% 32%"></div>
+ <div id="i_face" class="im" style="transform-origin:50% 32%;overflow:hidden"><video id="vface" src="assets/img/face.mp4" data-start="6" data-duration="1.4" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video></div>
  <div id="i_g1" class="im" style="background-image:url(assets/img/g12.9.jpg)"></div>
  <div id="i_g2" class="im" style="background-image:url(assets/img/g17.6.jpg)"></div>
  <div id="i_g3" class="im" style="background-image:url(assets/img/g26.9.jpg)"></div>
@@ -83,7 +83,7 @@ function scene(t){const E={},P={};
  E.t2=card(t,2.1,3.55); E.i_counter=shot(t,3.6,4.0,{s0:2.3,s1:2.1,f:"saturate(.6) brightness(.7)"});
  E.t3=card(t,4.05,5.9); E.grade={on:t>=4.45&&t<5.9,y:0,o:1-prog(t,5.6,5.9),blur:0,s:1}; P.g7=draw(t,4.5,0.45); P.gc=draw(t,5.0,0.55);
  E.g20={on:t>=4.9&&t<5.9,y:0,o:clamp((t-4.9)*5),blur:0,s:1};
- E.i_face=shot(t,5.95,7.25,{s0:1.0,s1:1.12,f:"grayscale(1) contrast(1.15) brightness(.55)"}); E.sub=card(t,6.0,7.25,{dy:10,inD:0.2});
+ E.i_face=shot(t,6.0,7.3,{s0:1.0,s1:1.1,f:"grayscale(.92) contrast(1.15) brightness(.6)"}); E.sub=card(t,6.05,7.3,{dy:10,inD:0.2});
  E.t4=card(t,7.3,7.85,{inD:0.2,outD:0.15}); E.t5=card(t,7.9,8.68,{inD:0.2,outD:0.15});
  E.xs={on:t>=7.9&&t<8.68,y:0,o:1-prog(t,8.53,8.68),blur:0,s:1}; P.x1=draw(t,7.95,0.18); P.x2=draw(t,8.25,0.18); P.x3=draw(t,8.55,0.12);
  const G=[["i_g1",8.7],["i_g2",9.05],["i_g3",9.4],["i_g4",9.72]];G.forEach(([k,a],i)=>E[k]=shot(t,a,a+(i<3?0.35:0.38),{s0:1.2,s1:1.1,f:"grayscale(.3) brightness(.55)",bl:14}));

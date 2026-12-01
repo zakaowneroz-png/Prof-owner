@@ -60,6 +60,29 @@ denv = np.minimum(1, t / 1.5) * (0.35 + 0.25 * np.clip((t - 6) / 4, 0, 1))
 denv *= np.where(t < 10.2, 1, np.where(t < 11.6, 0.0, 0.6 * np.exp(-(t - 11.6) * 0.5)))
 out += drone * denv * 0.5
 
+# --- horror layers: dissonant cluster, eerie high whine, metallic scrapes, reverse swells, string stinger
+clus = np.sin(2*np.pi*46.25*t) + 0.7*np.sin(2*np.pi*61.74*t) + 0.4*np.sin(2*np.pi*92.5*t*(1+0.003*np.sin(0.7*t)))
+out += clus * denv * 0.35
+whine = (np.sin(2*np.pi*1760*t) + np.sin(2*np.pi*1787*t) + 0.5*np.sin(2*np.pi*2489*t*(1+0.002*np.sin(3*t))))
+wenv = np.clip((t-2.0)/6, 0, 1) * np.where(t < 10.2, 1, 0) * (0.6 + 0.4*np.sin(2*np.pi*0.7*t))
+out += whine * wenv * 0.035
+def scrape(dur):
+    x = np.arange(int(SR*dur))/SR; n = rng.standard_normal(len(x))
+    X = np.fft.rfft(n); f = np.fft.rfftfreq(len(n), 1/SR); X *= np.exp(-((f-2600)/700)**2) + 0.6*np.exp(-((f-5200)/500)**2)
+    s = np.fft.irfft(X, len(n)); am = 0.5 + 0.5*np.sin(2*np.pi*(9+14*x)*x)
+    return s/np.abs(s).max() * am * np.sin(np.pi*x/dur)
+place(2.4, scrape(1.2), 0.25); place(6.2, scrape(1.0), 0.2); place(9.2, scrape(0.9), 0.3)
+def reverse_swell(dur):
+    x = np.arange(int(SR*dur))/SR; n = lowpass(rng.standard_normal(len(x)), 2500)
+    return n/np.abs(n).max() * (x/dur)**3
+for at in (1.6, 3.6, 7.3, 11.6):
+    sw = reverse_swell(0.7); place(at - 0.7, sw, 0.55)
+def stinger(dur=3.0):
+    x = np.arange(int(SR*dur))/SR
+    s = sum(np.sin(2*np.pi*f*x*(1+0.006*np.sin(2*np.pi*6.5*x))) for f in (1318.5, 1396.9, 1480.0, 659.3))
+    return s/4 * np.minimum(1, x/0.02) * np.exp(-x*1.4)
+place(11.6, stinger(), 0.35); place(1.6, stinger(1.5), 0.15)
+
 # --- cues
 place(1.60, braam(), 1.0); place(1.60, hit(), 0.7)
 place(3.60, hit(), 0.8)
