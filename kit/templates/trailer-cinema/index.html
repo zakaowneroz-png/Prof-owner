@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" /><title>تريلر سينمائي · أخطاء الفلسفة</title>
+<script src="assets/vendor/gsap.min.js"></script><script src="assets/kit.js"></script>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;direction:rtl;font-family:var(--font-title);color:#F5F3EE}
+.l{position:absolute;inset:0}
+.im{position:absolute;inset:0;background-size:cover;background-position:center;transform-origin:50% 45%}
+.tx{position:absolute;left:60px;right:60px;text-align:center;white-space:nowrap}
+.tx .w{display:inline-block;margin:0 12px}
+.big{top:860px;font:800 84px/1.3 var(--font-title)}
+.hl{position:relative;display:inline-block;padding:0 24px;color:#0B0B0C;isolation:isolate}
+.hl i{position:absolute;left:0;right:0;top:.14em;bottom:.04em;background:#FFC400;border-radius:16px;z-index:-1;transform-origin:100% 50%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+svg.pen{position:absolute;overflow:visible}
+svg.pen path{fill:none;stroke:#E10600;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+#vig{background:radial-gradient(120% 80% at 50% 48%,transparent 45%,rgba(0,0,0,.85) 100%);pointer-events:none}
+#grain{opacity:.10;mix-blend-mode:screen;pointer-events:none}
+#flash{background:#fff}
+#sub{top:1500px;font:700 56px/1.3 var(--font-caption);color:#F5F3EE;text-shadow:0 2px 8px #000}
+#lock{top:840px;left:440px;width:200px;height:200px}
+#fin1{top:700px;font:900 200px/1.2 var(--font-title)}
+#fin2{top:990px;font:900 104px/1.3 var(--font-title)}
+#tom1{top:560px;font:800 60px/1.3 var(--font-title);color:#A9A6A0}
+#tom2{top:660px;font:900 330px/1.15 var(--font-title)}
+#tom3{top:1130px;font:800 62px/1.3 var(--font-title)}
+#tom4{top:1560px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px}
+#tom4 .zf{width:96px;height:96px;border-radius:24px;background:#FFC400;display:grid;place-items:center;font:900 44px var(--font-title);color:#0B0B0C;letter-spacing:-2px;direction:ltr}
+#tom4 .h{font:600 44px var(--font-title);direction:ltr}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+ <audio id="snd" src="assets/mix.wav" data-start="0" data-duration="16"></audio>
+ <div id="i_sheet" class="im" style="background-image:url(assets/img/sheet.jpg)"></div>
+ <div id="i_counter" class="im" style="background-image:url(assets/img/counter.jpg);inset:auto;left:266px;top:226px;width:1080px;height:1920px;transform-origin:240px 200px"></div>
+ <div id="i_face" class="im" style="transform-origin:50% 32%;overflow:hidden"><video id="vface" src="assets/img/face.mp4" data-start="6" data-duration="1.4" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video></div>
+ <div id="i_g1" class="im" style="background-image:url(assets/img/g12.9.jpg)"></div>
+ <div id="i_g2" class="im" style="background-image:url(assets/img/g17.6.jpg)"></div>
+ <div id="i_g3" class="im" style="background-image:url(assets/img/g26.9.jpg)"></div>
+ <div id="i_g4" class="im" style="background-image:url(assets/img/g32.6.jpg)"></div>
+ <svg id="lock" class="pen" viewBox="0 0 24 24" style="position:absolute"><g fill="none" stroke="#F5F3EE" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" style="stroke:#F5F3EE;stroke-dasharray:none"/></g></svg>
+
+ <div id="t1" class="tx big"><span class="w">فالامتحان</span><span class="w">الوطني…</span></div>
+ <div id="t2" class="tx big" style="top:800px"><span class="w">كاين</span><span class="w">اللي</span><br><span class="w">حافظ</span><span class="w">المنهجية…</span></div>
+ <div id="t3" class="tx big" style="top:640px"><span class="w">…وكيخرج</span><span class="w">بـ</span></div>
+ <svg id="grade" class="pen" style="left:290px;top:820px" width="500" height="380" viewBox="0 0 500 380">
+  <path id="g7" pathLength="1" stroke-width="22" d="M110 90 L230 90 L160 300"/>
+  <text x="236" y="300" font-family="Alexandria" font-weight="900" font-size="88" fill="#E10600" direction="ltr" style="unicode-bidi:isolate" id="g20">/20</text>
+  <path id="gc" pathLength="1" stroke-width="12" d="M270 14 C10 4 -10 368 250 374 C510 380 510 18 240 28"/></svg>
+ <div id="sub" class="tx">«حافظ وما فاهمش»</div>
+ <div id="t4" class="tx big" style="font-size:110px">السبب؟</div>
+ <div id="t5" class="tx big" style="top:720px;font-size:170px"><span class="ltr">3</span> أخطاء</div>
+ <svg id="xs" class="pen" style="left:240px;top:1060px" width="600" height="160" viewBox="0 0 600 160">
+  <path id="x1" pathLength="1" stroke-width="16" d="M470 30 L570 130 M570 30 L470 130"/>
+  <path id="x2" pathLength="1" stroke-width="16" d="M250 30 L350 130 M350 30 L250 130"/>
+  <path id="x3" pathLength="1" stroke-width="16" d="M30 30 L130 130 M130 30 L30 130"/></svg>
+ <div id="i_hook" class="im" style="transform-origin:50% 30%;overflow:hidden"><video id="vhook" src="assets/img/hook.mp4" data-start="9.84" data-duration="1.78" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video></div>
+ <div id="t6" class="tx" style="top:1500px;font:700 54px/1.3 var(--font-caption);text-shadow:0 2px 8px #000">«فالوطني إلا درتي هاد التلاتة ديال الأخطاء»</div>
+ <div id="fin1" class="tx"><span class="ltr">3</span> أخطاء</div>
+ <div id="fin2" class="tx">كتضيّع <span class="hl"><i id="fin2mk"></i>النقطة</span></div>
+ <div id="tom1" class="tx">الريل كامل</div>
+ <div id="tom2" class="tx"><span class="hl"><i id="tom2mk"></i>غدا</span></div>
+ <div id="tom3" class="tx">فالحساب ديالي</div>
+ <div id="tom4" class="tx"><div class="zf">ZF</div><div class="h">@zakaria.faykhi</div></div>
+
+ <svg id="grain" class="l" width="1080" height="1920"><filter id="nf"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="1"/></filter><rect width="1080" height="1920" filter="url(#nf)"/></svg>
+ <div id="vig" class="l"></div>
+ <div id="flash" class="l"></div>
+</div>
+<script>
+const $=(i)=>document.getElementById(i), FPS=30, DUR=16;
+const blurF=(b)=>b>0.2?`blur(${b.toFixed(2)}px)`:"none";
+// text card: fade+rise in, hold, fade out (calm, cinematic)
+function card(t,a,b,{dy=24,inD=0.45,outD=0.3}={}){const p=easeOutCubic(prog(t,a,a+inD)),x=easeInCubic(prog(t,b-outD,b));
+ return{on:t>=a&&t<b,y:lerp(dy,0,p)-14*x,o:p*(1-x),blur:lerp(10,0,p)+8*x,s:lerp(1.04,1,p)}}
+function shot(t,a,b,{s0=1.12,s1=1.02,f="grayscale(.5) brightness(.6)",bl=0}={}){const p=prog(t,a,b),o=clamp((t-a)*14)*(1-prog(t,b-0.06,b));
+ return{on:t>=a&&t<b,y:0,o,blur:bl,s:lerp(s0,s1,easeOutCubic(p)),f}}
+const draw=(t,a,d)=>easeInOutCubic(prog(t,a,a+d));
+function scene(t){const E={},P={};
+ E.t1=card(t,0.3,1.55); E.i_sheet=shot(t,1.6,2.05);
+ E.t2=card(t,2.1,3.55); E.i_counter=shot(t,3.6,4.0,{s0:2.3,s1:2.1,f:"saturate(.6) brightness(.7)"});
+ E.t3=card(t,4.05,5.9); E.grade={on:t>=4.45&&t<5.9,y:0,o:1-prog(t,5.6,5.9),blur:0,s:1}; P.g7=draw(t,4.5,0.45); P.gc=draw(t,5.0,0.55);
+ E.g20={on:t>=4.9&&t<5.9,y:0,o:clamp((t-4.9)*5),blur:0,s:1};
+ E.i_face=shot(t,6.0,7.3,{s0:1.0,s1:1.1,f:"grayscale(.92) contrast(1.15) brightness(.6)"}); E.sub=card(t,6.05,7.3,{dy:10,inD:0.2});
+ E.t4=card(t,7.3,7.85,{inD:0.2,outD:0.15}); E.t5=card(t,7.9,8.68,{inD:0.2,outD:0.15});
+ E.xs={on:t>=7.9&&t<8.68,y:0,o:1-prog(t,8.53,8.68),blur:0,s:1}; P.x1=draw(t,7.95,0.18); P.x2=draw(t,8.25,0.18); P.x3=draw(t,8.55,0.12);
+ const G=[["i_g1",8.7],["i_g2",8.98],["i_g3",9.26],["i_g4",9.54]];G.forEach(([k,a],i)=>E[k]=shot(t,a,a+0.28,{s0:1.2,s1:1.1,f:"grayscale(.3) brightness(.55)",bl:14}));
+ E.lock={on:t>=8.7&&t<9.82,y:0,o:1-prog(t,9.7,9.82),blur:0,s:1+0.05*Math.sin(t*20)*0};
+ E.i_hook=shot(t,9.84,11.6,{s0:1.0,s1:1.1,f:"grayscale(.92) contrast(1.15) brightness(.6)"}); E.t6=card(t,9.9,11.6,{dy:10,inD:0.2,outD:0.12});
+ E.fin1=card(t,11.6,13.1,{dy:0,inD:0.12}); E.fin2=card(t,11.75,13.1,{dy:30}); P.fin2mk=draw(t,12.0,0.3);
+ E.tom1=card(t,13.3,99); E.tom2=card(t,13.2,99,{dy:40,inD:0.3}); P.tom2mk=draw(t,13.45,0.35); E.tom3=card(t,13.55,99); E.tom4=card(t,13.9,99);
+ const fl=(a,d,m)=>t>=a&&t<a+d?m*(1-prog(t,a,a+d)):0;
+ E.flash={on:true,y:0,o:Math.max(fl(1.6,0.12,0.7),fl(3.6,0.1,0.5),fl(11.6,0.18,0.85),fl(7.3,0.08,0.3)),blur:0,s:1};
+ return{E,P}}
+function paint(id,st){const el=$(id);el.style.display=st.on?"":"none";if(!st.on)return;
+ const f=(st.f?st.f+" ":"")+(st.blur>0.2?`blur(${st.blur.toFixed(2)}px)`:"");
+ Object.assign(el.style,{translate:`0px ${st.y.toFixed(2)}px`,opacity:st.o,filter:f.trim()||"none",scale:`${st.s}`})}
+document.fonts.ready.then(()=>{function render(f){const t=f/FPS,{E,P}=scene(t);for(const k in E)paint(k,E[k]);
+  for(const k in P)$(k).style.strokeDashoffset=(1-P[k]).toFixed(4); $("turb").setAttribute("seed",String(f%97+1));}
+ const tl=gsap.timeline({paused:true}),p={f:0},FR=Math.round(DUR*FPS);
+ tl.to(p,{f:FR,duration:DUR,ease:"none",onUpdate:()=>render(Math.min(FR-1,Math.round(p.f)))},0);render(0);
+ window.__timelines=window.__timelines||{};window.__timelines.main=tl;});
+</script></body></html>
