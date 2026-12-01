@@ -4,8 +4,11 @@
 import sys, wave
 import numpy as np
 
-SR, DUR = 44100, 44.6
-M = [7.6, 18.8, 30.86]; REL = 40.92
+import os
+SR = 44100
+DUR = float(os.environ.get("DUR", 44.6))
+M = [float(x) for x in os.environ.get("MISTAKES", "7.6,18.8,30.86").split(",")]
+REL = float(os.environ.get("REL", 40.92))
 t = np.arange(int(SR * DUR)) / SR
 rng = np.random.default_rng(7)
 

@@ -1,0 +1,77 @@
+[
+{
+"t": 1.05,
+"file": "../audio/sfx/pen-soft.wav",
+"gain": -20
+},
+{
+"t": 1.25,
+"file": "../audio/sfx/pen-soft.wav",
+"gain": -20
+},
+{
+"t": 1.4,
+"file": "../audio/sfx/pen-soft.wav",
+"gain": -20
+},
+{
+"t": 1.95,
+"file": "../audio/sfx/pen-soft.wav",
+"gain": -20
+},
+{
+"t": 3.15,
+"file": "../audio/sfx/pen-soft.wav",
+"gain": -20
+},
+{
+"t": 4.2,
+"file": "../audio/sfx/pen-soft.wav",
+"gain": -20
+},
+{
+"t": 2.0,
+"file": "../audio/sfx/pop.mp3",
+"gain": -16
+},
+{
+"t": 3.05,
+"file": "../audio/sfx/pop.mp3",
+"gain": -16
+},
+{
+"t": 4.12,
+"file": "../audio/sfx/pop.mp3",
+"gain": -16
+},
+{
+"t": 5.25,
+"file": "../audio/sfx/whoosh.mp3",
+"gain": -12
+},
+{
+"t": 6.35,
+"file": "../audio/sfx/pop.mp3",
+"gain": -16
+},
+{
+"t": 6.6,
+"file": "../audio/sfx/pop.mp3",
+"gain": -16
+},
+{
+"t": 6.85,
+"file": "../audio/sfx/pop.mp3",
+"gain": -16
+},
+{
+"t": 8.45,
+"file": "../audio/sfx/impact-bass-2.mp3",
+"gain": -10
+},
+{
+"t": 9.35,
+"file": "../audio/sfx/sparkle.mp3",
+"gain": -14
+}
+]
