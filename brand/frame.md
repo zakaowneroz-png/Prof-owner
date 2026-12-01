@@ -3,155 +3,125 @@ version: 1.0
 status: "provisional"
 name: "Prof Zakaria Faykhi: video frame system"
 description: >
-  Bac lessons (Arabic, Islamic education, philosophy) explained in Moroccan Darija to Moroccan
-  students, filmed at the studio desk. The edit should feel confident and expert:
-  clear, warm, modern, never noisy.
+  فيديوهات تعليمية لتلاميذ الباكالوريا (العربية، التربية الإسلامية، الفلسفة) بالدارجة المغربية.
+  الأستاذ في استوديو أسود، والمونطاج احترافي، عصري، حيوي، وبسيط. الكلمة المهمة تُعلَّم بالأصفر مثل قلم الفلوري.
 unit: "1080×1920 @ 30fps"
-platforms: ["instagram reels", "tiktok", "youtube shorts"]
-length: "the full lesson, with silences and mistakes cut out (no hard target)"
-language: "ar (Moroccan Darija), Arabic captions"
+platforms: ["reels", "tiktok", "shorts"]
+length: "حسب المحتوى (الخام 5 دقائق)"
+language: "ar (الدارجة المغربية بالحروف العربية)"
 direction: "rtl"
 digits: "western"
 principles:
-  - "The teacher is the anchor; graphics support the explanation, never replace the face for long."
-  - "One idea, one yellow word: the highlighter marks the key term the way a student marks a notebook."
-  - "Every entrance lands on a spoken word."
-  - "Brand identity first, adapted to the studio's warm black, shelf green and wood."
+  - "الأستاذ هو المحور، والكتابة لا تغطي الوجه أبداً"
+  - "كلمة واحدة بالأصفر في كل جملة، مثل قلم الفلوري في دفتر التلميذ"
+  - "كل عنصر يظهر على الكلمة المنطوقة"
+  - "بدون ألوان زائدة (أحمر، أزرق…) وبدون إيموجي"
 
 colors:
-  ground: "#0E0D0C"
-  surface: "#1E1C1A"
-  green: "#1F3A33"
-  line: "rgba(245,243,238,.14)"
-  text: "#F5F3EE"
+  ground: "#0B0B0C"        # أسود الاستوديو
+  surface: "#1E1E21"       # رمادي البطاقات
+  line: "#2F2F33"
+  text: "#F5F3EE"          # أبيض الورق
   text-2: "#A9A6A0"
-  accent: "#FFC400"
+  accent: "#FFC400"        # أصفر القلم
   accent-2: "#FFD84D"
+  green: "#0F3B2C"         # أخضر غامق: خلفيات ثانوية وبطاقات
   paper: "#F5F3EE"
   ink: "#0B0B0C"
-  rule: "one saturated accent only (yellow). No red, blue or extra colours. No emoji."
+  rule: "الأصفر للكلمة المهمة فقط؛ لا لون مشبع آخر على الشاشة"
 
 backgrounds:
-  footage: "the studio footage, cinematic dark grade: deeper shadows, slightly reduced saturation, skin kept natural"
-  dark: "flat #0E0D0C, optional #1F3A33 panel; no gradients, no texture"
-  light: "paper #F5F3EE for a rare full-screen definition card"
+  footage: "تصحيح: أغمق 22% + نصف تصحيح للميلان الأصفر (colorchannelmixer rr=0.952 bb=1.066، lutrgb ×0.78، أي أغمق 22%)، يطبَّق على اللقطة وعلى قصّ الشخص معاً"
+  dark: "#0B0B0C مع تدرج خفيف نحو #1E1E21"
+  green: "#0F3B2C للمشاهد الرسومية الكاملة (بطاقات، خطوات)"
+  light: "#F5F3EE ورق، نص أسود، والتعليم بالأصفر"
 
 typography:
-  caption: { family: "Alexandria", weight: 800, size: 76, lineHeight: 1.3, case: "as spoken" }
-  caption-accent: { family: "Alexandria", weight: 900, size: 92, color: "ink #0B0B0C on yellow box" }
-  title: { family: "Alexandria", weight: 900, size: 120, lineHeight: 1.2 }
-  body: { family: "IBM Plex Sans Arabic", weight: 600, size: 44 }
+  caption: { family: "IBM Plex Sans Arabic", weight: 600, size: 64, lineHeight: 1.35, case: "كما نُطقت" }
+  caption-accent: { family: "Alexandria", weight: 900, size: 92, color: "ink on accent marker" }
+  title: { family: "Alexandria", weight: 900, size: 300, lineHeight: 1.2 }
+  body: { family: "IBM Plex Sans Arabic", weight: 400, size: 40 }
   numbers: { family: "Alexandria", weight: 900, tabular: true }
-  latin-in-rtl: "Latin words (1ère BAC, 20/20) in their own dir=ltr box, Alexandria"
-  fonts-files: "brand/fonts/ (Alexandria, IBM Plex Sans Arabic: SIL Open Font License)"
+  latin-in-rtl: "Alexandria 0.9em في صندوق dir=ltr مستقل"
+  fonts-files: "brand/fonts/ (Google Fonts, SIL OFL)"
 
 captions:
-  style: "word by word + yellow highlighter on the key word"
-  position: "chest height above the desk (top ≈ 1120 px)"
-  lines: "1 line, 2–4 words"
-  emphasis: "1 key word per caption: yellow #FFC400 box (radius 8) wipes in right→left behind it, word turns ink #0B0B0C"
-  entrance: "each word pops in (scale .85→1, 0.18 s, back.out(1.4)) 2 frames before it is spoken"
-  exit: "whole group fades up 12 px in 0.15 s, finished before the next group starts"
-  legibility: "tight dark edge + small soft shadow (--cap-edge)"
-  never: "no boxes, no big soft shadows, no emoji, no letter-spacing, never per-letter animation"
-  fillers: "drop fillers (آ، إيه، يعني when filler)"
+  style: "مستوحى من المرجع: سطر صغير + كلمة مفتاحية كبيرة، لكن الكلمة المفتاحية عليها خط القلم الأصفر"
+  position: "أسفل الصدر (top ≈ 1180)"
+  lines: "سطران، 2–4 كلمات"
+  emphasis: "كلمة واحدة: Alexandria Black أكبر + خلفية خط القلم الأصفر ترسم من اليمين لليسار"
+  entrance: "كل كلمة ترتفع من الأسفل مع blur، قبل نطقها بإطارين"
+  exit: "صعود سريع + blur، وتنتهي قبل الترجمة التالية"
+  legibility: "text-shadow 0 0 1.5px rgba(0,0,0,.95), 0 1px 3px rgba(0,0,0,.75)"
+  never: "لا ظلال كبيرة، لا صناديق، لا إيموجي، لا تقطيع حروف عربية"
 
 motion:
   energy: "balanced"
-  ease-enter: "back.out(1.4)"
+  ease-enter: "expo.out"
   ease-move: "power3.inOut"
-  spring: "subtle: ≤ 6% overshoot"
-  dur-enter: 0.35
-  dur-move: 0.6
+  spring: "damping ≥ 0.8"
+  dur-enter: 0.5
+  dur-move: 0.7
   word-lead: "2 frames before word start"
-  camera: "punch-in zoom ~12% on each new idea (every 8–12 s), also hides jump cuts; ease power2.out 0.25 s"
-  max-still: "12 s without a zoom change or graphic"
+  camera: "punch-in 3–6% على الكلمات المهمة، وتكبير بديل عند كل قطع jump-cut لإخفائه"
+  max-still: "0.8 s"
 
 transitions:
-  allowed: ["yellow highlighter wipe (signature)", "card slide (footage shrinks to a card and slides away to reveal a graphic scene)"]
-  never: ["glitch", "light leaks", "spins"]
-  rule: "alternate; never the same twice in a row; start between words, never inside one"
-  speed: "0.45 s"
-  sound: "soft whoosh on transitions"
+  allowed: ["zoom-blur match cut", "sheet rise (لمشهد رسومي)", "band/card morph", "card flip", "number roll"]
+  never: ["glitch", "تلاشي بطيء"]
+  rule: "بالتناوب؛ لا تتكرر مرتين متتاليتين"
+  speed: "0.3–0.5 s"
+  sound: "whoosh على كل انتقال"
 
 layouts:
-  full: "DEFAULT: teacher full frame, captions at chest height"
-  cards: "step / term cards over the footage, top area (y 300–900) so the face and hands stay clear"
-  full-graphic: "full-screen explanation scene on dark ground (like the carousel slides), voice continues"
-  behind-subject: "big title behind the teacher (needs cut-out): 1–2 times per video"
-  split: "graphic card on top (y 260–1000) + teacher footage below, for step explanations (ref2)"
-  pip: "face in a 220 px circle, bottom-left, on full-graphic scenes (ref2)"
+  full: "الافتراضي: الأستاذ في كامل الإطار، الترجمة أسفل الصدر"
+  full-graphic: "مشهد رسومي على الأخضر الغامق أو الأسود: بطاقات مرقمة / خطوات"
+  band: "اللقطة داخل بطاقة بحواف دائرية وإطار أصفر 4px فوق خلفية خضراء"
+  behind-subject: "عناوين/أرقام كبيرة خلف الأستاذ (cut-out) في اللحظات القوية — طلب صريح من صاحب القناة"
 
 graphics:
-  icons: "line icons 2.5 px, paper white"
-  containers: "rounded cards #1E1C1A radius 36, yellow chips for levels"
-  lists: "one row per spoken item, numbered yellow chips"
-  3d: "never"
-  chapter-marker: "numbered marker top-right: big \"01\" + label (e.g. القراءة) for each tip (ref2)"
-  index-card: "after the hook: \"خطوة بخطوة\" card listing the 5 tips 01–05 (ref2)"
-  annotations: "handwritten yellow scribbles (circle, arrow, underline) on key graphics (ref1)"
-  kinetic-word: "one big word with yellow brush swoosh per video, e.g. «الجهوي» (ref3)"
-  hook: "first 3 s: hook title with the yellow marker + level chip (e.g. 2ème BAC · اللغة العربية)"
-  end-card: "احفظ وتابع + @zakaria.faykhi"
-  b-roll: "none; recreated as graphics"
+  icons: "خطوط 2px بلون الورق"
+  containers: "مستطيل بحواف 28–32px"
+  numbers: "رقم كبير Alexandria Black خلف الأستاذ عند ذكر عدد"
+  lists: "بطاقات مرقمة على الأخضر"
+  chips: "شارة المستوى (1ère BAC / 2ème BAC) بالأصفر + شارة المادة بإطار أبيض"
+  3d: "لا"
+  end-card: "ZF + @zakaria.faykhi + احفظ وتابع"
 
 sound:
-  deliver: "full mix"
-  voice: "-14 LUFS integrated, true peak -1.5 dBTP, light denoise + EQ"
-  music: "calm, focused bed (lo-fi / soft piano), ducked under voice; user supplies licensed track"
-  sfx: "soft whoosh on transitions, light pop on cards; user supplies or approves files"
+  deliver: "full mix: صوت + موسيقى هادئة (lofi/chill، CC0) تحت الصوت بـ -26dB مع ducking + مؤثرات (whoosh للانتقالات، pop للشارات، impact للكلمة القوية)"
+  voice: "-14 LUFS integrated, true peak -1.5 dBTP"
 
 workflow:
-  gates: ["plan preview", "script breakdown (your idea / Auto / no graphics)", "stills", "1080p draft", "final"]
-  delivery: "H.264 1080×1920 30fps, renders/<slug>_v<n>.mp4"
-  always: ["show options and let the user choose at every stage"]
-  never: ["cover the face with graphics", "more than one yellow word on screen"]
+  gates: ["plan preview", "script breakdown + اختيار اللقطات المعادة", "stills", "1080p draft", "4K final"]
+  delivery: "H.264 2160×3840 30fps"
+  always: ["حذف السكوت", "عرض اللقطات المعادة على صاحب القناة ليختار الأفضل", "الملاحظات والشرح بالعربية"]
+  never: ["ألوان خارج الهوية", "إيموجي"]
 ---
 
 # Prof Zakaria Faykhi: frame system
 
 ## Overview
-Talking-head Bac lessons in Darija from a dark studio desk. The look extends the existing
-visual identity (studio black, highlighter yellow, deep green, Alexandria titles) into motion:
-the yellow highlighter stroke is the signature, on captions, hooks and the main transition.
-
-## Captions
-Word by word at chest height, Alexandria ExtraBold, paper white with a tight dark edge.
-Example: «العلاقة بين **العنوان** والنص», where «العنوان» gets the yellow marker stroke.
-
-## Motion
-Balanced: quick pops with a slight bounce, smooth moves. The locked camera gets a 12% punch-in on
-each new idea, which also hides the cuts where silences are removed.
-
-## Transitions
-- Highlighter wipe: a thick yellow stroke sweeps right→left and reveals the next scene.
-- Card slide: the footage shrinks into a rounded card and slides out to reveal a graphic scene.
-Alternate them; never the same one twice in a row.
-
-## Layouts
-```
- full          cards          graphic        behind
-┌───────┐    ┌───────┐      ┌───────┐      ┌───────┐
-│       │    │[1 ...]│      │ TITLE │      │ BIG ☺ │
-│   ☺   │    │[2 ...]│      │ ▬▬▬▬  │      │ TXT|  │
-│  /|\  │    │   ☺   │      │ • ... │      │  /|\  │
-│ caps  │    │ caps  │      │ • ... │      │ caps  │
-│═desk══│    │═desk══│      │       │      │═desk══│
-└───────┘    └───────┘      └───────┘      └───────┘
-```
-
-## Do / Don't
-- Do: one yellow word per caption; keep the face and hands clear; level chip in the hook.
-- Don't: extra colours, emoji, glitch effects, per-letter Arabic animation.
+مأخوذ من دليل الهوية البصرية (canvas «هوية Prof Zakaria Faykhi»): أسود الاستوديو، أصفر القلم، أخضر غامق، أبيض الورق؛
+Alexandria للعناوين و IBM Plex Sans Arabic للنص. العنصر المميز: خط القلم الأصفر تحت الكلمة المفتاحية.
+من المقطع المرجعي (references/ref1.mp4): بطاقات مرقمة 1-2-3، تصغير الفيديو داخل بطاقة، رقم ضخم خلف الشخص، وأسلوب الترجمة (سطر صغير + كلمة كبيرة).
 
 ## Decisions log
-| Date | Decision | Why |
+| Date | Decision | Why (user's words) |
 |---|---|---|
-| 2026-11-25 | 9:16 reels, Arabic captions, educational/trust | round 1 |
-| 2026-11-25 | Brand identity colours adapted to the studio | "استعن بهذه الهوية البصرية… غيير حسب الغرفة" |
-| 2026-11-25 | Cinematic dark grade, flat clean graphics | round 2 |
-| 2026-11-25 | Word-by-word + yellow marker, chest height, thin edge, 2–4 words | round 3 |
-| 2026-11-25 | Punch-in zooms, balanced motion, marker wipe + card slide, full mix | round 4 |
-| 2026-11-25 | Key word = full yellow box (stroke-under was unreadable on dark footage) | brand-book check |
-| 2026-11-25 | From refs: chapter markers 01–05, index card, graphic-top/footage-bottom, circle PiP, yellow scribbles, kinetic word with swoosh | "استلهم من هذو" |
-| 2026-11-25 | Cards, full graphic scenes, text behind subject; hook + CTA; 1080p | round 5 |
+| 2026-11-25 | ألوان الهوية من canvas الهوية | «الألوان اعتمد على الوان هويتي البصرية» |
+| 2026-11-25 | الكتابات الكبيرة خلف الأستاذ | «الكتابات الكبيرة اريدها ان تظهر من الخلف» |
+| 2026-11-25 | حذف السكوت + اختيار اللقطات المعادة | «تقطيع النص و حذف السكوت و ايضا اللقطات المعادى اعطني انا اختار افضلها» |
+| 2026-11-25 | من المرجع: بطاقات وانتقالات + أسلوب الترجمة + ستايل خاص | جواب السؤال |
+| 2026-11-25 | الترجمة بالدارجة بالحروف العربية | جواب السؤال |
+| 2026-11-25 | حذف السكوت بدقة: أي توقف أطول من 0.16 ثانية | «مازال هناك الكثير من لحظات السكوت دقق اكثر» |
+| 2026-11-25 | Claude يقرر الرسوم بحرية ويستلهم من مصادر أخرى | «ابدع انت و استلهم من مصادر اخرى من عندك» |
+| 2026-11-25 | الموسيقى والمؤثرات يضيفها Claude | «أضفها أنت» |
+| 2026-11-25 | الكتابات الكبيرة خلف الأستاذ والأيقونات الجانبية مرفوعة لأعلى الإطار (المستوى 4: +240px فوق المسودة الثانية) | «زيد رفعهم» ثم اختيار المستوى 4 |
+| 2026-11-25 | تلوين الخيار 3: أغمق قليلاً + تقليل الميلان الأصفر | «خفف السطوع قليلا و تأكد من صحة الألوان» |
+| 2026-11-25 | السطوع: أغمق بـ 22% (الخيار 4) | «خفف السطوع أكثر» |
+| 2026-11-25 | فيديو الجهوي: رفع الكتابة الخلفية أكثر (LIFT 360) | «ارفع الكتابة الخلفية اكثر» ← الخيار 2 |
+| 2026-11-25 | الكتابة الخلفية فوق الرأس كاملة (LIFT 450، حجم ×0.85) باش ما يبانش القص كيراقص ملي كيتحرك الرأس | «مازال هناك المشكل… ارفعهم قليلا أكثر» ← الخيار 2 |
+| 2026-11-25 | الملاحظات والشرح بالعربية | «الملاحظات و ماذا تعمل اريدها بالعربية» |
+| 2026-12-01 | الأشكال كتتحرك بسلاسة وما كتزعجش: expo.out / power3.inOut، بلا اهتزاز ولا ارتداد قوي، مدة 0.5–0.8 ث | «اريد الأشكال تتحرك بطريقة سلسة ولا تزعج المشاهد» |
+| 2026-12-01 | فيديو أخطاء الفلسفة: الفكرة الكبرى «عدّاد النقطة» /20 كينقص مع كل غلط وكيرجع فالأخير | اختيار الخيار 2 |
