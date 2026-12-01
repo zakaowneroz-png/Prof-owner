@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>دليل الجهوي · Prof Zakaria Faykhi</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/kit.js"></script>
+    <script src="assets/captions.js"></script>
+    <script src="assets/edit.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); direction: rtl; }
+      .layer { position: absolute; inset: 0; }
+      #cam { position: absolute; inset: 0; overflow: hidden; }
+      .hide { display: none; }
+      .paper { background-color: var(--paper);
+        background-image: linear-gradient(90deg, transparent 1036px, rgba(255,196,0,.75) 1036px, rgba(255,196,0,.75) 1040px, transparent 1040px),
+          repeating-linear-gradient(180deg, transparent 0 70px, #E3DED3 70px 72px); }
+      #bgGreen { background: radial-gradient(120% 70% at 50% 38%, #165440 0%, var(--green) 55%, #092a1f 100%); }
+      #bgDark { background: radial-gradient(110% 60% at 50% 40%, #1E1E21 0%, var(--ground) 70%); border-top: 6px solid var(--accent); }
+      .fbox { position: absolute; overflow: hidden; transform-origin: 50% 50%; }
+      .fbox video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      #footBox { box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+      #footBorder { position: absolute; inset: 0; border: 5px solid var(--accent); border-radius: inherit; pointer-events: none; }
+      #footDim { position: absolute; inset: 0; background: #000; }
+
+      .bw { position: absolute; left: 0; right: 0; text-align: center; font: 900 300px/1.25 var(--font-title); color: var(--paper); white-space: nowrap; }
+      .bw .in { position: relative; display: inline-block; padding: 0 30px; isolation: isolate; }
+      .bw .mk { position: absolute; left: 10px; right: 10px; bottom: 0.2em; height: 0.26em; background: var(--accent); transform-origin: 100% 50%; z-index: -1; }
+      .bw .tx { position: relative; }
+      .bw.yellow { color: var(--accent); }
+
+      .el { position: absolute; }
+      .chip { display: inline-flex; align-items: center; gap: 12px; font: 800 40px/1 var(--font-title); padding: 16px 30px; border-radius: 999px; white-space: nowrap; }
+      .chip.y { background: var(--accent); color: var(--ink); }
+      .chip.o { border: 3px solid var(--paper); color: var(--paper); }
+      .chip.p { background: var(--paper); color: var(--ink); }
+      .chip.k { background: var(--ink); color: var(--paper); }
+      .mkw { position: relative; display: inline-block; padding: 0 14px; isolation: isolate; }
+      .mkw > .mk { position: absolute; left: 0; right: 0; bottom: 0.08em; height: 0.42em; background: var(--accent); transform-origin: 100% 50%; border-radius: 4px; z-index: -1; }
+      .mkw.full > .mk { top: 0.14em; bottom: 0.04em; height: auto; border-radius: 10px; }
+      .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-title); }
+      #chips { top: 210px; left: 0; right: 0; display: flex; justify-content: center; gap: 14px; }
+
+      /* tracker */
+      #tracker { top: 150px; left: 60px; right: 60px; display: flex; gap: 10px; }
+      .tk { flex: 1; height: 64px; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 800 24px/1 var(--font-title); white-space: nowrap; border: 2px solid rgba(128,128,128,.45); color: #8A8780; }
+      .tk b { font: 900 22px/1 var(--font-title); }
+      .tk.done { background: rgba(128,128,128,.18); color: inherit; }
+      .tk.cur { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+      .onpaper .tk.done { color: var(--ink); } .ongreen .tk.done, .ondark .tk.done { color: var(--paper); }
+
+      /* tip titles */
+      .ttl { top: 300px; right: 72px; left: 410px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+      .ttl .num { font: 900 34px/1 var(--font-title); padding: 12px 22px; border-radius: 14px; background: var(--ink); color: var(--accent); direction: ltr; }
+      .ttl h2 { font: 900 var(--h, 92px)/1.25 var(--font-title); color: var(--ink); white-space: nowrap; }
+      .ttl.light h2 { color: var(--paper); } .ttl.light .num { background: var(--accent); color: var(--ink); }
+      .ttl.light .mkw > span:last-child { color: var(--ink); }
+
+      /* T1 */
+      #t1Box { top: 720px; left: 72px; right: 72px; background: #fff; border: 4px solid var(--ink); border-radius: 32px; padding: 34px 40px; display: flex; flex-direction: column; gap: 20px; }
+      #t1Box .lbl { position: absolute; top: -26px; right: 34px; }
+      .qline { font: 800 46px/1.5 var(--font-title); color: var(--ink); display: flex; flex-wrap: nowrap; white-space: nowrap; gap: 14px; align-items: center; }
+      .blank { position: relative; display: inline-flex; min-width: 150px; height: 74px; border-bottom: 5px dashed #8A8780; justify-content: center; align-items: center; }
+      .blank span { font: 900 40px/1 var(--font-title); background: var(--accent); color: var(--ink); padding: 8px 18px; border-radius: 12px; }
+      #t1Check { top: 1090px; left: 72px; right: 72px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font: 800 48px/1.3 var(--font-title); color: var(--ink); }
+      .ck { display: inline-flex; align-items: center; gap: 12px; font: 800 46px/1 var(--font-title); background: var(--ink); color: var(--paper); padding: 16px 28px; border-radius: 999px; }
+      .ck svg { width: 40px; height: 40px; }
+      #t1Stamp { top: 1290px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 40px; }
+      #t1No { position: relative; font: 900 84px/1.2 var(--font-title); color: #8A8780; }
+      #t1Strike { position: absolute; left: -10px; right: -10px; top: 52%; height: 10px; background: var(--ink); transform-origin: 100% 50%; border-radius: 5px; }
+      #t1Yes { font: 900 104px/1.2 var(--font-title); color: var(--ink); background: var(--accent); padding: 4px 40px 14px; border-radius: 26px; transform: rotate(-3deg); }
+
+      /* T3 */
+      #t3Fields { top: 730px; left: 72px; right: 72px; display: grid; grid-template-columns: 1fr 140px 1fr; align-items: center; }
+      .fcard { background: rgba(245,243,238,.07); border: 2px solid rgba(245,243,238,.2); border-radius: 30px; padding: 26px 22px; display: flex; flex-direction: column; gap: 16px; }
+      .fcard h3 { font: 900 44px/1.2 var(--font-title); color: var(--paper); text-align: center; }
+      .slot { height: 70px; border-radius: 16px; border: 2px dashed rgba(245,243,238,.3); display: flex; align-items: center; justify-content: center; }
+      .slot span { font: 800 34px/1 var(--font-title); color: var(--ink); background: var(--paper); border-radius: 12px; padding: 12px 18px; display: inline-flex; gap: 10px; }
+      .slot span b { color: var(--green); font-weight: 900; direction: ltr; }
+      #t3Fields > .fcard:first-child { grid-column: 1; grid-row: 1; } #t3Fields > .fcard:last-child { grid-column: 3; grid-row: 1; }
+      #t3Rel { grid-column: 2; grid-row: 1; justify-self: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+      #t3Rel svg { width: 110px; height: 60px; }
+      #t3Rel span { font: 900 30px/1 var(--font-title); color: var(--ink); background: var(--accent); padding: 10px 14px; border-radius: 12px; }
+      #t3Ctx { top: 1190px; left: 0; right: 0; text-align: center; font: 700 40px/1.3 var(--font-caption); color: #CFCBC2; }
+      #t3Ctx b { color: var(--paper); font-family: var(--font-title); font-weight: 900; }
+      #t3Types { top: 1260px; left: 60px; right: 60px; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+      #t3Types .chip { font-size: 36px; padding: 14px 24px; }
+      #t3Meter { top: 1380px; left: 72px; right: 72px; display: flex; flex-direction: column; gap: 14px; }
+      #t3Meter .lab { font: 800 36px/1.2 var(--font-title); color: var(--paper); display: flex; justify-content: space-between; }
+      #t3Meter .bar { height: 30px; border-radius: 15px; background: rgba(245,243,238,.14); overflow: hidden; }
+      #t3MeterFill { height: 100%; width: 75%; background: var(--accent); border-radius: 15px; transform-origin: 100% 50%; }
+      #t3Why { top: 1500px; left: 0; right: 0; display: flex; justify-content: center; }
+
+      /* T4 */
+      #t4Grid { top: 720px; left: 72px; right: 72px; background: #fff; border: 4px solid var(--ink); border-radius: 32px; padding: 30px 40px 20px; }
+      #t4Grid h3 { font: 900 50px/1.2 var(--font-title); color: var(--ink); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+      #t4Grid h3 small { font: 700 30px/1 var(--font-caption); color: #6B675F; }
+      .row { display: flex; align-items: center; gap: 22px; padding: 20px 0; border-top: 2px solid #E3DED3; }
+      .box { position: relative; width: 62px; height: 62px; flex: none; border-radius: 14px; border: 4px solid var(--ink); }
+      .box .tick { position: absolute; inset: -4px; border-radius: 14px; background: var(--accent); display: grid; place-items: center; }
+      .box .tick svg { width: 44px; height: 44px; }
+      .row .txt { font: 800 46px/1.3 var(--font-title); color: var(--ink); }
+
+      /* T5 */
+      #t5Title { top: 920px; left: 0; right: 0; text-align: center; font: 900 84px/1.25 var(--font-title); color: var(--paper); }
+      #t5Title small { display: block; font: 700 40px/1.3 var(--font-caption); color: #A9A6A0; }
+      #t5Bar { top: 1110px; left: 72px; right: 72px; }
+      .sbar { display: flex; height: 110px; border-radius: 26px; overflow: hidden; background: rgba(245,243,238,.08); border: 2px solid rgba(245,243,238,.2); }
+      .seg { position: relative; height: 100%; }
+      .seg i { position: absolute; inset: 0; transform-origin: 100% 50%; }
+      .seg em { position: absolute; inset: 0; display: grid; place-items: center; font: 900 40px/1 var(--font-title); font-style: normal; color: var(--ink); direction: ltr; }
+      .legend { margin-top: 30px; display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 22px 30px; }
+      .lg { display: flex; align-items: center; gap: 14px; white-space: nowrap; font: 800 34px/1.2 var(--font-title); color: var(--paper); }
+      .lg i { width: 34px; height: 34px; border-radius: 10px; flex: none; }
+      .lg b { color: #A9A6A0; font-weight: 800; direction: ltr; }
+
+      /* CTA + end */
+      .ic { top: 220px; font-size: 46px; padding: 18px 32px; }
+      .ic svg { width: 46px; height: 46px; }
+      #icSave { right: 80px; } #icSend { left: 80px; }
+      #endSheet { background: var(--ground); border-top: 8px solid var(--accent); }
+      #endLogo { top: 640px; left: 450px; width: 180px; height: 180px; border-radius: 44px; background: var(--accent); display: grid; place-items: center; }
+      #endLogo span { font: 900 86px/1 var(--font-title); color: var(--ink); letter-spacing: -4px; direction: ltr; }
+      #endName { top: 880px; left: 0; right: 0; text-align: center; font: 900 66px/1.2 var(--font-title); color: var(--paper); direction: ltr; }
+      #endHandle { top: 975px; left: 0; right: 0; text-align: center; font: 600 42px/1.2 var(--font-title); color: var(--text-2); direction: ltr; }
+      #endCta { top: 1120px; left: 0; right: 0; text-align: center; font: 900 70px/1.3 var(--font-title); color: var(--paper); }
+      #endCta .mkw > span:last-child { color: var(--ink); }
+
+      /* captions */
+      .cap { position: absolute; left: 40px; right: 40px; text-align: center; white-space: nowrap; font-family: var(--font-caption); color: var(--text); text-shadow: var(--cap-edge); direction: rtl; }
+      .cap .l1, .cap .l2 { position: relative; line-height: 1.4; }
+      .cap .w { display: inline-block; margin: 0 9px; font-weight: 700; font-size: 66px; }
+      .cap .w.s { font-family: var(--font-title); font-weight: 900; font-size: 86px; color: var(--ink); text-shadow: none; position: relative; padding: 0 14px; isolation: isolate; }
+      .cap .w.s .mk { position: absolute; left: 0; right: 0; top: 0.18em; bottom: 0.1em; background: var(--accent); border-radius: 10px; transform-origin: 100% 50%; z-index: -1; }
+      .cap .w.s .tx { position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="102.35" data-width="1080" data-height="1920">
+      <div id="cam">
+        <div id="bgPaper1" class="layer paper hide"></div>
+        <div id="bgGreen" class="layer hide"></div>
+        <div id="bgPaper2" class="layer paper hide"></div>
+        <svg id="irisEdge" class="layer" width="1080" height="1920" fill="none" style="display:none"><polygon id="irisPoly" stroke="#FFC400" stroke-width="12" stroke-linejoin="round"/></svg>
+        <div id="bgDark" class="layer hide"></div>
+
+        <div id="footBox" class="fbox">
+          <video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="100.0333" data-has-audio="true" playsinline></video>
+          <div id="footDim"></div><div id="footBorder"></div>
+        </div>
+        <div id="behind" class="layer" style="z-index:0"></div>
+
+        <div id="chips" class="el"><span class="chip y">الامتحان الجهوي</span><span class="chip o">اللغة العربية</span><span class="chip o ltr">1ère BAC</span></div>
+        <div id="tracker" class="el">
+          <div class="tk"><b class="ltr">1</b>الفرضية</div><div class="tk"><b class="ltr">2</b>الاستخراج</div><div class="tk"><b class="ltr">3</b>الحقول</div>
+          <div class="tk"><b class="ltr">4</b>الإنشاء</div><div class="tk"><b class="ltr">5</b>الوقت</div><div class="tk"><b class="ltr">6</b>الأجوبة</div>
+        </div>
+
+        <!-- T1 الفرضية -->
+        <div id="t1Title" class="el ttl"><span class="num">01</span><h2><span class="mkw"><i id="t1TitleMk" class="mk"></i><span>الفرضية</span></span></h2></div>
+        <div id="t1Box" class="el"><span class="chip y lbl" style="font-size:32px;padding:10px 24px">السؤال</span>
+          <div class="qline">انطلق من <span class="blank"><span id="t1f1">العنوان</span></span> و <span class="blank"><span id="t1f2">موضوع النص</span></span></div>
+          <div id="t1Line2" class="qline">ثم افترض <span class="blank"><span id="t1f3">العلاقة</span></span></div>
+        </div>
+        <div id="t1Check" class="el">المصحح كيقلب على:
+          <span id="t1c1" data-keep="1" class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>المؤشرات</span>
+          <span id="t1c2" data-keep="1" class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>فعل الافتراض</span></div>
+        <div id="t1Stamp" class="el"><span id="t1No">أحكم<i id="t1Strike"></i></span><span id="t1Yes">افترض</span></div>
+
+        <!-- T3 الحقول -->
+        <div id="t3Title" class="el ttl light" style="--h:70px"><span class="num">03</span><h2><span class="mkw full"><i id="t3TitleMk" class="mk"></i><span>الحقول الدلالية</span></span></h2></div>
+        <div id="t3Fields" class="el">
+          <div class="fcard"><h3>الحقل 1</h3>
+            <div class="slot"><span id="t3a1"><b>1</b>لفظ / عبارة</span></div><div class="slot"><span id="t3a2"><b>2</b>لفظ / عبارة</span></div><div class="slot"><span id="t3a3"><b>3</b>لفظ / عبارة</span></div></div>
+          <div id="t3Rel"><svg viewBox="0 0 110 60" fill="none" stroke="#FFC400" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20h82M78 6l18 14-18 14M96 42H14M32 28L14 42l18 14"/></svg><span>العلاقة</span></div>
+          <div class="fcard"><h3>الحقل 2</h3>
+            <div class="slot"><span id="t3b1"><b>1</b>لفظ / عبارة</span></div><div class="slot"><span id="t3b2"><b>2</b>لفظ / عبارة</span></div><div class="slot"><span id="t3b3"><b>3</b>لفظ / عبارة</span></div></div>
+        </div>
+        <div id="t3Ctx" class="el">كتستخرجها <b>حسب السياق</b> من النص</div>
+        <div id="t3Types" class="el"><span id="t3r1" data-keep="1" class="chip p">سببية</span><span id="t3r2" data-keep="1" class="chip p">تأثير وتأثر</span><span id="t3r3" data-keep="1" class="chip p">سبب ونتيجة</span><span id="t3r4" data-keep="1" class="chip p">تعليلية</span></div>
+        <div id="t3Meter" class="el"><div class="lab"><span>جزء كبير من نقطة الحقول</span></div><div class="bar"><div id="t3MeterFill"></div></div></div>
+        <div id="t3Why" class="el"><span class="chip y">+ علّل: علاش؟</span></div>
+
+        <!-- T4 الإنشاء -->
+        <div id="t4Title" class="el ttl"><span class="num">04</span><h2><span class="mkw"><i id="t4TitleMk" class="mk"></i><span>الإنشاء</span></span></h2></div>
+        <div id="t4Grid" class="el"><h3>شبكة التصحيح <small>المصحح كيصحح بها</small></h3>
+          <div class="row"><span class="box"><span id="t4k1" class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span class="txt mkw"><i id="t4k1Mk" class="mk"></i><span>انسجام الأفكار</span></span></div>
+          <div class="row"><span class="box"><span id="t4k2" class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span class="txt mkw"><i id="t4k2Mk" class="mk"></i><span>الألفاظ المناسبة</span></span></div>
+          <div class="row"><span class="box"><span id="t4k3" class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span class="txt mkw"><i id="t4k3Mk" class="mk"></i><span>مراحل المنهجية صحيحة</span></span></div>
+          <div class="row"><span class="box"><span id="t4k4" class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span class="txt mkw"><i id="t4k4Mk" class="mk"></i><span>الترتيب</span></span></div>
+          <div class="row"><span class="box"><span id="t4k5" class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span class="txt mkw"><i id="t4k5Mk" class="mk"></i><span>جمل قصيرة، واضحة ومباشرة</span></span></div>
+        </div>
+
+        <!-- T5 الوقت -->
+        <div id="t5Title" class="el"><span class="mkw full"><i class="mk" style="transform:none"></i><span style="color:#0B0B0C">ساعتين</span></span> = <span class="ltr">120</span> دقيقة<small>كيفاش تقسّم الوقت نهار الامتحان</small></div>
+        <div id="t5Bar" class="el">
+          <div class="sbar">
+            <div class="seg" style="width:41.667%"><i id="t5s1Fill" style="background:#F5F3EE"></i><em id="t5n1">50</em></div>
+            <div class="seg" style="width:16.667%"><i id="t5s2Fill" style="background:#A9A6A0"></i><em id="t5n2">20</em></div>
+            <div class="seg" style="width:33.333%"><i id="t5s3Fill" style="background:#CFCBC2"></i><em id="t5n3">40</em></div>
+            <div class="seg" style="width:8.333%"><i id="t5s4Fill" style="background:#FFC400"></i><em id="t5n4">10</em></div>
+          </div>
+          <div class="legend">
+            <div id="t5s1Lab" data-keep="1" class="lg"><i style="background:#F5F3EE"></i>النصوص <b>50 min</b></div>
+            <div id="t5s2Lab" data-keep="1" class="lg"><i style="background:#A9A6A0"></i>الدروس اللغوية <b>20 min</b></div>
+            <div id="t5s3Lab" data-keep="1" class="lg"><i style="background:#CFCBC2"></i>الإنشاء <b>40 min</b></div>
+            <div id="t5s4Lab" data-keep="1" class="lg"><i style="background:#FFC400"></i>مراجعة الأجوبة <b>10 min</b></div>
+          </div>
+        </div>
+
+        <div id="icSave" class="el chip p ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.5-6 4.5z"/></svg>سجّل</div>
+        <div id="icSend" class="el chip y ic"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l7 3 3 7z"/><path d="M10 13.5L21 3"/></svg>صيفط لصاحبك</div>
+      </div>
+
+      <div id="endSheet" class="layer hide"></div>
+      <div id="caps" class="layer"></div>
+      <div id="endLogo" class="el"><span>ZF</span></div>
+      <div id="endName" class="el">PROF ZAKARIA FAYKHI</div>
+      <div id="endHandle" class="el">@zakaria.faykhi</div>
+      <div id="endCta" class="el">احفظ الفيديو<br><span class="mkw full"><i id="endCtaMk" class="mk"></i><span>وصيفطو لصاحبك</span></span></div>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const blurF = (b) => (b > 0.2 ? `blur(${b.toFixed(2)}px)` : "none");
+      const FACES = ['900 300px "Alexandria"', '800 60px "Alexandria"', '600 40px "Alexandria"', '700 66px "Plex Arabic"', '600 40px "Plex Arabic"', '400 40px "Plex Arabic"'];
+      Promise.all(FACES.map((f) => document.fonts.load(f, "الاستفهام AB 0.5"))).then(() => document.fonts.ready).then(() => {
+        const E = window.EDIT;
+        const bws = E.BEHIND.map((B) => {
+          const el = document.createElement("div"); el.className = "bw" + (B.yellow ? " yellow" : "");
+          el.style.fontSize = B.size + "px"; el.style.top = B.y - E.LIFT - B.size * 0.62 + "px";
+          el.innerHTML = `<span class="in"${B.ltr ? ' dir="ltr"' : ""}>${B.mk ? '<i class="mk"></i>' : ""}<span class="tx"${B.ltr ? ' style="direction:ltr;unicode-bidi:isolate;display:inline-block"' : ""}>${B.ltr ? "\u2066" + B.text + "\u2069" : B.text}</span></span>`;
+          $("behind").appendChild(el); return { el, mk: el.querySelector(".mk") };
+        });
+        const word = (w) => { const s = w.startsWith("*"); w = w.replace(/^\*/, "");
+          return s ? `<span class="w s"><i class="mk"></i><span class="tx">${w}</span></span>` : `<span class="w">${w}</span>`; };
+        const caps = E.CAPS.map((c) => {
+          const el = document.createElement("div"); el.className = "cap";
+          el.innerHTML = `<div class="l1">${c.l1.map(word).join("")}</div><div class="l2">${c.l2.map(word).join("")}</div>`;
+          $("caps").appendChild(el);
+          const ws = (sel) => [...el.querySelectorAll(sel + " .w")].map((w) => ({ w, mk: w.querySelector(".mk") }));
+          return { el, l1: ws(".l1"), l2: ws(".l2") };
+        });
+        const tks = [...document.querySelectorAll("#tracker .tk")];
+        function place(box, vid, B, x) {
+          Object.assign(box.style, { left: B.x + "px", top: B.y + "px", width: B.w + "px", height: B.h + "px", borderRadius: B.r + "px",
+            scale: `${x.s || 1}`, opacity: x.o, clipPath: x.clip > 0.5 ? `inset(0 0 ${x.clip.toFixed(1)}px 0)` : "none" });
+          Object.assign(vid.style, { translate: `${(B.ax - B.fx * B.k).toFixed(2)}px ${(B.ay - B.fy * B.k).toFixed(2)}px`, scale: `${B.k}` });
+        }
+        const paint = (id, st) => { const el = $(id); if (!el) return;
+          if (st.p !== undefined && st.on === undefined) { el.style.transform = `scaleX(${st.p})`; return; }
+          if (el.dataset.keep) { el.style.display = ""; el.style.visibility = st.on ? "visible" : "hidden"; } else el.style.display = st.on ? "" : "none";
+          if (!st.on) return;
+          Object.assign(el.style, { translate: `0px ${(st.y || 0).toFixed(2)}px`, opacity: st.o, filter: blurF(st.blur || 0), scale: `${st.s ?? 1}` }); };
+
+        function render(f) {
+          const S = E.sceneAt(f), F = S.foot, C = S.cam, B = S.bg;
+          Object.assign($("cam").style, { transformOrigin: `${C.f.x}px ${C.f.y}px`, scale: `${C.s}`, filter: blurF(C.blur) });
+          $("bgPaper1").classList.toggle("hide", !B.paper1); $("bgGreen").classList.toggle("hide", !B.green);
+          $("bgPaper2").classList.toggle("hide", !B.paper2); $("bgDark").classList.toggle("hide", !B.dark);
+          { const r = B.paper2R, c = { x: 540, y: 1500 }, q = r + 5, on = B.paper2 && r < 2650;
+            $("bgPaper2").style.clipPath = on ? `polygon(${c.x}px ${c.y - r}px, ${c.x + r}px ${c.y}px, ${c.x}px ${c.y + r}px, ${c.x - r}px ${c.y}px)` : "none";
+            $("irisEdge").style.display = on && r > 1 ? "" : "none";
+            if (on) { $("irisPoly").setAttribute("points", `${c.x},${c.y - q} ${c.x + q},${c.y} ${c.x},${c.y + q} ${c.x - q},${c.y}`); $("irisEdge").style.opacity = 1 - clamp((r - 900) / 900); } }
+          if (B.dark) $("bgDark").style.translate = `0px ${B.darkY.toFixed(1)}px`;
+          $("footBox").style.display = F.o > 0.001 ? "" : "none";
+          place($("footBox"), $("foot"), F.box, F);
+          $("footDim").style.opacity = F.dim; $("footBorder").style.opacity = clamp(F.box.bw / 5);
+          S.subj.forEach((on, i) => { const b = $("subjBox" + (i + 1)), show = on && F.full; b.style.display = show ? "" : "none"; if (show) place(b, $("subj" + (i + 1)), F.box, F); });
+          S.behind.forEach((W, i) => { const D = bws[i]; D.el.style.display = W.on && F.full ? "" : "none"; if (!W.on) return;
+            Object.assign(D.el.style, { translate: `0px ${W.y.toFixed(2)}px`, opacity: W.o, filter: blurF(W.blur), scale: `${W.sc.toFixed(4)}` });
+            if (D.mk) D.mk.style.transform = `scaleX(${W.mk})`; });
+          for (const id in S.ui) paint(id, S.ui[id]);
+          const tr = $("tracker"); tr.className = "el " + (B.green ? "ongreen" : B.dark ? "ondark" : "onpaper");
+          tks.forEach((k, i) => { k.classList.toggle("cur", i === S.tip); k.classList.toggle("done", S.tip >= 0 && i < S.tip); });
+          const es = S.ui.endSheet; $("endSheet").classList.toggle("hide", !es.on); if (es.on) $("endSheet").style.translate = `0px ${es.y}px`;
+          const zone = S.zone;
+          S.caps.forEach((c, i) => { const D = caps[i], vis = c.visible && zone && (zone !== "end" || i === caps.length - 1);
+            D.el.style.display = vis ? "" : "none"; if (!vis) return;
+            D.el.style.top = `${E.ZONE_TOP[zone === "band" ? "band" : "full"]}px`;
+            Object.assign(D.el.style, { translate: `0px ${c.exit.y}px`, opacity: c.exit.o, filter: blurF(c.exit.blur) });
+            const pw = (els, st) => els.forEach((w, k) => { const s = st[k]; Object.assign(w.w.style, { translate: `0px ${s.y.toFixed(2)}px`, opacity: s.o, filter: blurF(s.blur) }); if (w.mk) w.mk.style.transform = `scaleX(${s.mk})`; });
+            pw(D.l1, c.l1); pw(D.l2, c.l2); });
+        }
+        const tl = gsap.timeline({ paused: true }), proxy = { f: 0 }, FR = Math.round(E.DUR * E.FPS);
+        tl.to(proxy, { f: FR, duration: E.DUR, ease: "none", onUpdate: () => render(Math.min(FR - 1, Math.round(proxy.f))) }, 0);
+        render(0);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>

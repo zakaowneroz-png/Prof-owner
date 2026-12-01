@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>الشخص بين الضرورة والحرية · v4</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/kit.js"></script>
+    <script src="assets/words.js"></script>
+    <script src="assets/cuts.js"></script>
+    <script src="assets/captions.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-arabic-600-normal.woff2") format("woff2"); font-weight: 600; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+      @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-arabic-800-normal.woff2") format("woff2"); font-weight: 800; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+      @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-arabic-900-normal.woff2") format("woff2"); font-weight: 900; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E; }
+      @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-latin-600-normal.woff2") format("woff2"); font-weight: 600; unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-latin-800-normal.woff2") format("woff2"); font-weight: 800; unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "Alexandria"; src: url("assets/fonts/alexandria-latin-900-normal.woff2") format("woff2"); font-weight: 900; unicode-range: U+0000-00FF, U+2000-206F; }
+      @font-face { font-family: "IBM Plex Sans Arabic"; src: url("assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "IBM Plex Sans Arabic"; src: url("assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2"); font-weight: 600; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      :root { --glass: rgba(245, 243, 238, 0.06); --glass-line: rgba(245, 243, 238, 0.16); --dimtext: rgba(245, 243, 238, 0.62); }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); color: var(--text); font-family: var(--font-body); }
+      .layer { position: absolute; inset: 0; }
+      #cam { position: absolute; inset: 0; overflow: hidden; }
+      #stage { position: absolute; inset: 0; transform-origin: 540px 600px; }
+      .vid { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #behind { z-index: 1; }
+      #subj { z-index: 2; }
+      .bt { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-title); font-weight: 900; color: var(--paper); line-height: 1.05; white-space: nowrap; text-shadow: 0 6px 30px rgba(0, 0, 0, 0.35); }
+      .bt small { display: block; font-size: 0.24em; font-weight: 800; color: var(--dimtext); letter-spacing: 0; margin-bottom: 8px; }
+      .y { color: var(--accent); }
+      /* graphic scenes: dark green-black field, glass cards */
+      .scene { position: absolute; inset: 0; z-index: 5; background: radial-gradient(circle at 50% 38%, #144a35 0%, #0d2219 38%, #0b0b0c 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 0 64px; }
+      .glass { background: var(--glass); border: 2px solid var(--glass-line); border-radius: 30px; }
+      .card { width: 100%; padding: 44px 44px; display: flex; gap: 28px; align-items: center; }
+      .tile { width: 150px; height: 150px; flex: none; border-radius: 26px; background: rgba(15, 59, 44, 0.9); border: 2px solid rgba(127, 196, 166, 0.35); display: grid; place-items: center; }
+      .tile svg { width: 82px; height: 82px; }
+      .ctitle { font-family: var(--font-title); font-weight: 900; font-size: 84px; line-height: 1.15; }
+      .cdef { font-size: 46px; font-weight: 600; color: var(--dimtext); line-height: 1.45; margin-top: 6px; }
+      .num { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; border: 2px solid var(--accent); color: var(--accent); font-family: var(--font-title); font-weight: 900; font-size: 30px; margin-left: 14px; vertical-align: middle; direction: ltr; }
+      .eyebrow { font-family: var(--font-title); font-weight: 800; font-size: 42px; color: var(--dimtext); display: flex; align-items: center; gap: 14px; }
+      .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+      .opt { width: 100%; height: 128px; border-radius: 24px; border: 2px solid var(--glass-line); display: flex; align-items: center; padding: 0 34px; font-family: var(--font-title); font-weight: 800; font-size: 56px; position: relative; overflow: hidden; }
+      .opt i { position: absolute; inset: 0; background: rgba(127, 196, 166, 0.18); transform-origin: right; }
+      .opt span { position: relative; }
+      .row { display: flex; align-items: center; gap: 24px; width: 100%; }
+      .cap { position: absolute; left: 40px; right: 40px; text-align: center; font-family: var(--font-caption); color: var(--text); text-shadow: var(--cap-edge); direction: rtl; z-index: 4; }
+      .cap .ln { line-height: 1.22; white-space: nowrap; }
+      .cap .w { display: inline-block; margin: 0 10px; font-weight: 800; font-size: 80px; }
+      .cap .w.s { font-size: 118px; font-weight: 900; color: var(--accent); margin: 0 18px; }
+      .cap .w[dir="ltr"] { font-family: var(--font-title); }
+      .logo { width: 70px; height: 70px; border-radius: 18px; background: var(--accent); display: grid; place-items: center; position: relative; }
+      .logo b { font-family: var(--font-title); font-weight: 900; font-size: 32px; letter-spacing: -2px; color: var(--ink); direction: ltr; line-height: 1; margin-bottom: 7px; }
+      .logo i { position: absolute; bottom: 13px; left: 18px; width: 34px; height: 4px; border-radius: 2px; background: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="67.97" data-width="1080" data-height="1920">
+      <div id="cam">
+        <div id="stage">
+          <video id="foot" class="vid" src="assets/source.mp4" data-start="0" data-duration="66.766" muted playsinline></video>
+          <div id="behind" class="layer"></div>
+          <video id="subj" class="vid" src="assets/subject.webm" data-start="0" data-duration="66.766" muted playsinline></video>
+          <svg id="claws" class="layer" width="1080" height="1920" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" style="z-index: 3" aria-hidden="true">
+            <path class="cl" d="M930 470 L790 780"></path><path class="cl" d="M985 500 L845 810"></path><path class="cl" d="M1040 530 L900 840"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- S1 definitions -->
+      <div id="s1" class="scene">
+        <div id="s1a" class="glass card">
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"></path><path d="M5 21V4h9v17"></path><path d="M14 4l5 2v15"></path><path d="M11 12h.01"></path></svg></div>
+          <div><div class="ctitle"><span class="num">1</span>الحرية</div><div id="s1ad" class="cdef">الفعل أو الامتناع عن الفعل<br>دون أي إكراه أو إجبار</div></div>
+        </div>
+        <div id="s1b" class="glass card">
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div>
+          <div><div class="ctitle"><span class="num">2</span>الضرورة</div><div id="s1bd" class="cdef"><span class="y">العكس</span>: مجبر ومحتوم عليك</div></div>
+        </div>
+      </div>
+
+      <!-- S2 central question as a poll -->
+      <div id="s2" class="scene">
+        <div class="glass" style="width: 100%; padding: 44px 40px; display: flex; flex-direction: column; gap: 30px">
+          <div class="eyebrow"><span class="dot"></span>السؤال المركزي</div>
+          <div id="s2q" class="ctitle" style="font-size: 88px; line-height: 1.3">هل الشخص حر<br>أم خاضع للضرورة؟</div>
+          <div id="s2o1" class="opt"><i></i><span>حر</span></div>
+          <div id="s2o2" class="opt"><i></i><span>خاضع للضرورة</span></div>
+        </div>
+      </div>
+
+      <!-- S3 natural necessities -->
+      <div id="s3" class="scene">
+        <div class="eyebrow" style="font-size: 38px"><span class="num" style="margin: 0">3</span>سبينوزا · أمثلة</div>
+        <div id="s3a" class="glass card">
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"></path><path d="M12 10v4"></path><path d="M12 17.5v.01"></path></svg></div>
+          <div><div class="ctitle">الخوف</div><div class="cdef">كيخليك تهرب</div></div>
+        </div>
+        <div id="s3b" class="glass card">
+          <div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#f5f3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></div>
+          <div><div class="ctitle">النوم</div><div class="cdef">النعاس كيغلبك</div></div>
+        </div>
+        <div id="s3c" class="ctitle" style="font-size: 72px">= ضرورات <span class="y">طبيعية</span></div>
+      </div>
+
+      <!-- S4 Spinoza vs Sartre -->
+      <div id="s4" class="scene">
+        <div class="row" style="align-items: stretch">
+          <div id="s4a" class="glass" style="flex: 1; padding: 40px 30px; text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center">
+            <div class="ctitle" style="font-size: 72px">سبينوزا</div>
+            <div class="cdef" style="font-size: 44px">الإنسان<br>يتوهم الحرية</div>
+            <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="rgba(245,243,238,.6)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+          </div>
+          <div id="s4vs" style="align-self: center; font-family: var(--font-title); font-weight: 900; font-size: 44px; color: var(--dimtext); direction: ltr">VS</div>
+          <div id="s4b" class="glass" style="flex: 1; padding: 40px 30px; text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; border-color: rgba(255, 196, 0, 0.55)">
+            <div class="ctitle" style="font-size: 72px">سارتر</div>
+            <div class="cdef" style="font-size: 44px; color: var(--paper)">الإنسان<br>حر حرية مطلقة</div>
+            <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- S5 the human is a project open to the future -->
+      <div id="s5" class="scene" style="justify-content: flex-start; padding-top: 520px">
+        <div id="s5t" class="ctitle" style="font-size: 92px; text-align: center">الإنسان <span class="y">مشروع</span></div>
+        <svg id="s5svg" width="920" height="420" viewBox="0 0 920 420" fill="none" aria-hidden="true" style="margin-top: 40px; overflow: visible">
+          <path d="M40 330 H880" stroke="rgba(245,243,238,.25)" stroke-width="3"></path>
+          <path id="s5line" d="M820 310 C 640 300, 520 200, 360 170 S 140 90, 90 60" stroke="#f5f3ee" stroke-width="10" stroke-linecap="round"></path>
+          <path id="s5head" d="M90 60 L150 62 M90 60 L112 116" stroke="#f5f3ee" stroke-width="10" stroke-linecap="round"></path>
+          <circle cx="820" cy="310" r="22" fill="#7fc4a6"></circle>
+          <circle id="s5end" cx="90" cy="60" r="26" fill="var(--accent)"></circle>
+        </svg>
+        <div style="width: 920px; display: flex; justify-content: space-between; margin-top: -10px; font-family: var(--font-title); font-weight: 800; font-size: 40px">
+          <span style="color: #7fc4a6">اليوم</span><span id="s5f" class="y">المستقبل</span>
+        </div>
+      </div>
+
+      <div id="caps" class="layer" style="z-index: 4"></div>
+
+      <div id="brand" class="layer" style="z-index: 6">
+        <div class="logo" style="position: absolute; left: 64px; top: 230px"><b>ZF</b><i></i></div>
+        <div dir="ltr" style="position: absolute; right: 64px; top: 250px; font-family: var(--font-title); font-weight: 800; font-size: 28px; color: var(--dimtext)">@zakaria.faykhi</div>
+      </div>
+      <div id="tag" style="position: absolute; left: 0; right: 0; top: 330px; z-index: 6; display: flex; justify-content: center; gap: 12px">
+        <div dir="ltr" style="height: 58px; padding: 0 24px; border-radius: 999px; border: 2px solid rgba(245,243,238,.7); display: flex; align-items: center; font-family: var(--font-title); font-weight: 800; font-size: 28px; background: rgba(11,11,12,.45)">2ème BAC · الفلسفة</div>
+      </div>
+      <div id="follow" style="position: absolute; left: 150px; right: 150px; top: 1450px; z-index: 6; display: flex; align-items: center; justify-content: space-between; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 12px 14px 12px 28px">
+        <div style="display: flex; align-items: center; gap: 16px"><div class="logo" style="width: 64px; height: 64px; border-radius: 999px"><b style="font-size: 28px">ZF</b><i style="bottom: 11px; left: 16px; width: 32px"></i></div>
+          <div dir="ltr" style="font-family: var(--font-title); font-weight: 800; font-size: 34px">@zakaria.faykhi</div></div>
+        <div dir="ltr" style="height: 64px; padding: 0 26px; border-radius: 999px; background: var(--ink); color: var(--paper); display: flex; align-items: center; font-family: var(--font-title); font-weight: 800; font-size: 30px">Abonne-toi</div>
+      </div>
+      <div id="endCard" class="scene" style="z-index: 8; gap: 40px">
+        <div class="logo" style="width: 170px; height: 170px; border-radius: 42px"><b style="font-size: 78px; margin-bottom: 14px">ZF</b><i style="bottom: 32px; left: 44px; width: 82px; height: 8px"></i></div>
+        <div class="ctitle" style="font-size: 104px">احفظ و<span class="y">تابع</span></div>
+        <div dir="ltr" style="font-family: var(--font-title); font-weight: 800; font-size: 40px; color: var(--dimtext)">@zakaria.faykhi</div>
+      </div>
+    </div>
+    <script src="assets/edit.js"></script>
+  </body>
+</html>
