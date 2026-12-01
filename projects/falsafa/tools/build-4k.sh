@@ -15,8 +15,9 @@ PY
 ffmpeg -nostdin -v error -y -f concat -i work/segs4k/list.txt -c copy -movflags +faststart work/source-4k.mp4
 echo "4k frames: $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 work/source-4k.mp4)"
 mkdir -p work/media-1080 && cp -f comp/assets/media/source.mp4 work/media-1080/source.mp4
-ln -f work/source-4k.mp4 comp/assets/media/source.mp4
-cd comp && npx hyperframes render . -o ../renders/final-4k-raw.mp4 --resolution portrait-4k --fps 30 --video-bitrate 45M --video-frame-format png 2>&1 | tail -3
+ffmpeg -nostdin -v error -y -i work/source-4k.mp4 -i work/voice-true.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest work/source-4k-a.mp4
+ln -f work/source-4k-a.mp4 comp/assets/media/source.mp4  # the composition expects an audio track
+cd comp && npx hyperframes render . -o ../renders/final-4k-raw.mp4 --resolution portrait-4k --fps 30 --video-bitrate 45M --video-frame-format png > ../work/render4k.log 2>&1
 cd .. && ffmpeg -nostdin -v error -y -i renders/final-4k-raw.mp4 -i work/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart renders/falsafa-final-4k.mp4
 ffmpeg -nostdin -v error -y -i renders/falsafa-final-4k.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset slow -b:v 16M -maxrate 20M -bufsize 32M -pix_fmt yuv420p -c:a copy -movflags +faststart renders/falsafa-final-1080.mp4
 ffmpeg -nostdin -v error -y -i renders/falsafa-final-4k.mp4 -c:v libx264 -preset slow -b:v 13.5M -maxrate 16M -bufsize 27M -pix_fmt yuv420p -c:a copy -movflags +faststart renders/falsafa-final-4k-share.mp4
