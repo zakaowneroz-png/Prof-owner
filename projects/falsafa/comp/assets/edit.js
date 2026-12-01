@@ -27,8 +27,6 @@ window.EDIT = (() => {
   function footage(t) {
     const F = FULL(punch(t)), mo = (a, b, A, B) => lerpBox(A, B, ease(prog(t, a, b)));
     const base = { o: 1, full: false, bg: 0 };
-    if (t < 4.95) return { ...base, box: HOOKC, bg: 1 };
-    if (t < 5.4) return { ...base, box: mo(4.95, 5.4, HOOKC, F), bg: 1 - prog(t, 4.95, 5.4) };
     if (t < 9.867) return { ...base, box: F, full: true };
     if (t < 10.35) return { ...base, box: mo(9.867, 10.35, F, CARD) };
     if (t < 19.42) return { ...base, box: CARD };
@@ -77,7 +75,7 @@ window.EDIT = (() => {
     for (const k in els) delete els[k];
     // HOOK — the national-exam sheet rises, the red pen marks three mistakes and writes 7/20
     { const pIn = easeOutExpo(prog(t, 0.05, 0.85)), pOut = easeInOutCubic(prog(t, 4.95, 5.35));
-      S("sheet", { on: t < 5.35, y: lerp(1300, 0, pIn) + 1400 * pOut, o: 1, blur: 0, s: 1 }); }
+      S("sheet", { on: t < 5.35, y: lerp(1300, 0, pIn) + 1400 * pOut, o: 1, blur: 0, s: 0.86 }); }
     S("hx1", draw(t, 1.0 - L, 0.28)); S("hx2", draw(t, 1.2 - L, 0.28)); S("hx3", draw(t, 1.36 - L, 0.28));
     S("hu1", draw(t, 0.95, 0.3)); S("hu2", draw(t, 1.15, 0.3)); S("hu3", draw(t, 1.31, 0.3));
     S("hCircle", draw(t, 3.34 - L, 0.5)); S("h7", draw(t, 3.5, 0.4)); S("hSubjMk", draw(t, 4.66 - L, 0.3));
@@ -143,7 +141,7 @@ window.EDIT = (() => {
   }
 
   // ---------- captions ----------
-  const ZONE_TOP = { hook: 660, full: 1190 };
+  const ZONE_TOP = { hook: 170, full: 1190 };
   const zoneAt = (t) => (t < 5.3 ? "hook" : t < 9.867 ? "full" : t < 19.567 ? null : t < 22.833 ? "full" : t < 33.333 ? null : t < CLIP ? "full" : null);
   function wordState(t, start) {
     const d = t - (start - L), s = spring(d, { freq: 1.9, damping: 0.82 });
