@@ -9,6 +9,13 @@ Companion to `video-editor-skill`. That skill holds the general method; this one
 **this** creator, with the scripts. The rules themselves live in `brand/frame.md` (approved, with a decisions log).
 Reference project: `edits/video1b/` (final: `renders/video1-v6-1080p.mp4`, cover: `thumb/cover-reel-1080x1920.png`).
 
+## v2 (2026-12-01, «أخطاء الفلسفة») — read first
+The current method is `kit/دليل-العمل.md` (Arabic); the prompt is `kit/PROMPT.md`. Highlights: talk only in Arabic; every visual
+choice = 4 numbered options in one image; transcribe without VAD (VAD dropped the start/end); look for false starts per speech island;
+`apad` the voice to the full duration before mixing; cut audio snippets with `-ss` BEFORE `-i`; the 4K source needs an audio track;
+soft pen SFX only; synthesised music beds (`tools/music.py`, `tools/trailer_music.py`); finals 1080 + true 4K; publish pack =
+cover (4 shot options) + caption + WhatsApp + 3 story images; the day before: a cinematic story trailer (`kit/templates/trailer-cinema`).
+
 ## The look (v6, approved direction)
 - Footage untouched (office, yellow wall). Jump cuts with alternating zoom per segment (1.0 / 1.13 / 1.05 / 1.2).
 - **Words behind the teacher**: big Alexandria 900 words rise from behind the shoulders; the person cut-out sits on top.

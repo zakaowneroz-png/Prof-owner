@@ -1,0 +1,65 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(alexandria-arabic-900-normal.woff2);font-weight:900;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+00AB,U+00BB,U+061F}
+@font-face{font-family:A;src:url(alexandria-arabic-800-normal.woff2);font-weight:800;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+00AB,U+00BB,U+061F}
+@font-face{font-family:A;src:url(alexandria-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00AA,U+00AC-00BA,U+00BC-00FF}
+@font-face{font-family:A;src:url(alexandria-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00AA,U+00AC-00BA,U+00BC-00FF}
+@font-face{font-family:P;src:url(ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:A,sans-serif;color:#F5F3EE;background:#0B0B0C}
+.s{position:absolute;inset:0;display:none}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.hl{position:relative;display:inline-block;padding:0 16px;color:#0B0B0C;isolation:isolate}
+.hl::before{content:"";position:absolute;left:0;right:0;top:.14em;bottom:.04em;background:#FFC400;border-radius:12px;z-index:-1}
+.zf{position:absolute;top:150px;right:70px;width:84px;height:84px;border-radius:20px;background:#FFC400;display:grid;place-items:center;font:900 38px A;color:#0B0B0C;letter-spacing:-2px;direction:ltr}
+.chip{position:absolute;top:166px;left:70px;font:800 30px A;padding:12px 28px;border:2.5px solid #F5F3EE;border-radius:999px}
+.red{color:#E10600}
+.paper{background:#F5F3EE repeating-linear-gradient(to bottom,transparent 0 71px,#DDD8CD 71px 72px);color:#0B0B0C}
+.paper::after{content:"";position:absolute;top:0;bottom:0;left:1036px;width:4px;background:#FFC400}
+/* 1 */
+#s1 .bg{position:absolute;inset:0;background:url(frame.jpg) 50% 0/cover}
+#s1 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.5) 0%,rgba(11,11,12,0) 20%,rgba(11,11,12,0) 40%,rgba(11,11,12,.9) 52%,#0B0B0C 64%)}
+#s1 .t{position:absolute;top:1000px;left:60px;right:60px;text-align:center}
+#s1 h1{font:900 96px/1.3 A}
+#s1 .g{position:relative;display:inline-block;padding:0 34px;margin:0 10px}
+#s1 .g svg{position:absolute;left:-6px;top:-4px;width:calc(100% + 12px);height:calc(100% + 8px);overflow:visible}
+#s1 p{margin-top:26px;font:800 46px/1.4 A;color:#D9D6CF}
+#s1 .cta{position:absolute;bottom:110px;left:0;right:0;text-align:center;font:800 40px A;color:#A9A6A0}
+#s1 .cta b{display:inline-block;margin-top:18px;font:900 56px A;color:#0B0B0C;background:#FFC400;padding:18px 44px;border-radius:999px}
+/* 2 */
+#s2 .k{position:absolute;top:330px;right:80px;font:800 40px A;background:#0B0B0C;color:#FFC400;padding:14px 30px;border-radius:16px}
+#s2 h1{position:absolute;top:460px;left:80px;right:80px;font:900 94px/1.35 A}
+#s2 .ans{position:absolute;top:900px;left:80px;right:80px;display:flex;flex-direction:column;gap:26px}
+#s2 .a{background:#fff;border:4px solid #0B0B0C;border-radius:30px;padding:30px 40px;font:800 50px A;display:flex;align-items:center;gap:26px}
+#s2 .a i{font:900 44px A;font-style:normal;width:76px;height:76px;border-radius:20px;background:#0B0B0C;color:#F5F3EE;display:grid;place-items:center;flex:none}
+#s2 .hint{position:absolute;bottom:200px;left:0;right:0;text-align:center;font:700 40px P;color:#6B675F}
+/* 3 */
+#s3{background:radial-gradient(120% 70% at 50% 38%,#165440 0%,#0F3B2C 55%,#092a1f 100%)}
+#s3 h1{position:absolute;top:400px;left:80px;right:80px;font:900 100px/1.35 A;text-align:center}
+#s3 .box{position:absolute;top:960px;left:110px;right:110px;height:440px;border:5px dashed rgba(245,243,238,.45);border-radius:44px;display:grid;place-items:center;text-align:center;font:800 44px/1.5 A;color:rgba(245,243,238,.55)}
+#s3 .tags{position:absolute;top:1500px;left:0;right:0;display:flex;justify-content:center;gap:20px}
+#s3 .tag{font:800 42px A;padding:14px 32px;border-radius:22px;border:3px solid rgba(245,243,238,.4)}
+#s3 .tag.x{color:#E10600;border-color:#E10600;background:rgba(245,243,238,.95)}
+</style></head><body>
+<section id="s1" class="s"><div class="bg"></div><div class="sh"></div>
+ <div class="chip"><span class="ltr">2 BAC</span> · الفلسفة</div><div class="zf">ZF</div>
+ <div class="t"><h1>علاش كتجيب<br><span class="g ltr red">7/20<svg viewBox="0 0 300 160" preserveAspectRatio="none"><path d="M160 8 C30 4 10 152 150 156 C292 160 294 10 140 14" fill="none" stroke="#E10600" stroke-width="7" stroke-linecap="round"/></svg></span> <span class="hl">فالفلسفة؟</span></h1>
+ <p>3 أخطاء كتديرها فالوطني<br>وكتضيّع ليك النقطة</p></div>
+ <div class="cta">فيديو جديد<br><b>شوف الريل</b></div></section>
+
+<section id="s2" class="s paper"><div class="zf">ZF</div>
+ <div class="k">سؤال سريع</div>
+ <h1>شنو اللي باغي يشوف <span class="hl">المصحح</span> فالمقالة ديالك؟</h1>
+ <div class="ans">
+  <div class="a"><i>أ</i>واش حافظ المنهجية</div>
+  <div class="a"><i>ب</i>واش فاهم الإشكال</div>
+  <div class="a"><i>ج</i>شحال من صفحة كتبتي</div>
+  <div class="a"><i>د</i>بزاف ديال أقوال الفلاسفة</div></div>
+ <div class="hint">جاوب فالـ Quiz… والجواب فالريل</div></section>
+
+<section id="s3" class="s"><div class="zf">ZF</div>
+ <h1>شمن غلط من <span class="ltr">3</span><br>كتديرو <span class="hl">أنت</span>؟</h1>
+ <div class="box">حط هنا ملصق «أسئلة»<br>وكتب لي الجواب ديالك</div>
+ <div class="tags"><span class="tag">التأطير</span><span class="tag">الربط</span><span class="tag">الخاتمة</span></div></section>
+<script>const id=location.hash.slice(1)||'s1';document.getElementById(id).style.display='block';</script>
+</body></html>
