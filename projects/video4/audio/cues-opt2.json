@@ -1,0 +1,257 @@
+[
+{
+"t": 3.36,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 4.48,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 6.92,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 8.56,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 11.42,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 14.54,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 15.7,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 16.44,
+"file": "sfx/impact-bass-1.mp3",
+"gain": -11
+},
+{
+"t": 19.6,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 21.18,
+"file": "sfx/pop.mp3",
+"gain": -17
+},
+{
+"t": 22.6,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 23.66,
+"file": "sfx/click.mp3",
+"gain": -20
+},
+{
+"t": 23.78,
+"file": "sfx/click.mp3",
+"gain": -20
+},
+{
+"t": 23.9,
+"file": "sfx/click.mp3",
+"gain": -20
+},
+{
+"t": 24.0,
+"file": "sfx/click.mp3",
+"gain": -20
+},
+{
+"t": 24.6,
+"file": "sfx/pop.mp3",
+"gain": -17
+},
+{
+"t": 27.74,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 29.4,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 30.05,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 30.65,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 31.1,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 39.92,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 41.75,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 42.15,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 42.75,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 43.2,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 51.74,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 55.9,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 57.74,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 58.34,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 59.22,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 60.72,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 63.66,
+"file": "sfx/impact-bass-2.mp3",
+"gain": -13
+},
+{
+"t": 64.24,
+"file": "sfx/pop.mp3",
+"gain": -18
+},
+{
+"t": 64.65,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 64.85,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 65.28,
+"file": "sfx/pop.mp3",
+"gain": -18
+},
+{
+"t": 65.65,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 65.85,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 66.04,
+"file": "sfx/pop.mp3",
+"gain": -18
+},
+{
+"t": 66.4,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 66.6,
+"file": "sfx/pop.mp3",
+"gain": -19
+},
+{
+"t": 66.78,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 71.3,
+"file": "sfx/pop.mp3",
+"gain": -18
+},
+{
+"t": 72.78,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 76.14,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 77.5,
+"file": "sfx/impact-bass-1.mp3",
+"gain": -11
+},
+{
+"t": 79.36,
+"file": "sfx/pop.mp3",
+"gain": -17
+},
+{
+"t": 80.42,
+"file": "sfx/pop.mp3",
+"gain": -17
+},
+{
+"t": 83.9,
+"file": "sfx/soft-bell.wav",
+"gain": -25
+},
+{
+"t": 84.6,
+"file": "sfx/sparkle.mp3",
+"gain": -15
+}
+]

@@ -11,8 +11,8 @@ window.EDIT = (() => {
     42.14, 43.85, 45.42, 48.22, 50.64, 51.84, 56.03, 57.86, 63.81, 69.24, 72.95, 78.84, 79.66, 82.07];
 
   // ---------- windows ----------
-  const BROLL = { house: [0, 3.5, 1.1, 1.3], alone: [4.4, 7.02, 1.06, 1.16], eye: [6.9, 8.64, 1.25, 1.42],
-    crowd: [11.34, 13.82, 1.08, 1.2], hands: [55.88, 59.34, 1.06, 1.18], duel: [59.22, 63.72, 1.1, 1.24] };
+  const BROLL = { house: [0, 3.5, 1.1, 1.2], alone: [4.4, 7.02, 1.04, 1.1], eye: [6.9, 8.64, 1.22, 1.3],
+    crowd: [11.34, 13.82, 1.05, 1.12], hands: [55.88, 59.34, 1.04, 1.1], duel: [59.22, 63.72, 1.08, 1.15] };
   const CH = { ch1: [27.74, 28.95], ch2: [39.92, 41.3], ch3: [51.74, 53.2] };
   const WALL = { w1: [28.85, 34.58], w2: [41.2, 48.2] };
   const SUM = [63.6, 72.82];
@@ -23,7 +23,7 @@ window.EDIT = (() => {
   // ---------- footage ----------
   const FULL = (k) => ({ x: 0, y: 0, w: 1080, h: 1920, r: 0, k, ax: 540, ay: 600, fx: 540, fy: 600, pol: 0 });
   const POLA = { x: 330, y: 1300, w: 420, h: 500, r: 6, k: 0.5, ax: 210, ay: 230, fx: 540, fy: 640, pol: 1 };
-  function punch(t) { let i = 0; while (i < JUMPS.length && t >= JUMPS[i]) i++; return (i % 2 ? 1.07 : 1.0) + 0.008 * Math.sin(t * 0.45); }
+  function punch(t) { let i = 0; while (i < JUMPS.length && t >= JUMPS[i]) i++; return (i % 2 ? 1.035 : 1.0) + 0.004 * Math.sin(t * 0.3); }
   function footage(t) {
     const F = FULL(punch(t));
     if (t >= CLIP) return { box: F, o: 0, rot: 0 };
@@ -43,7 +43,7 @@ window.EDIT = (() => {
     const out = {};
     for (const k in BROLL) { const [a, b, s0, s1] = BROLL[k];
       const on = t >= a && t < b + 0.01;
-      out[k] = { on, o: k === "house" ? 1 - prog(t, 3.2, 3.5) : env(t, a, b, 0.3, 0.25), s: lerp(s0, s1, easeInOutCubic(prog(t, a, b))), x: lerp(-14, 14, prog(t, a, b)) }; }
+      out[k] = { on, o: k === "house" ? 1 - prog(t, 3.2, 3.5) : env(t, a, b, 0.3, 0.25), s: lerp(s0, s1, prog(t, a, b)), x: lerp(-8, 8, prog(t, a, b)) }; }
     return out;
   }
   function bars(t) {
@@ -77,9 +77,9 @@ window.EDIT = (() => {
   // chapter card: number + title rise, rule draws, then a slow push and fade
   function chapter(t, a, b, el) {
     const on = t >= a && t < b, x = easeInCubic(prog(t, b - 0.3, b));
-    el[el.id + "Bg"] = { on, y: 0, o: env(t, a, b, 0.22, 0.3), blur: 0, s: 1 + 0.06 * prog(t, a, b) };
-    el[el.id + "N"] = { ...rise(t, a + 0.1, b, { dy: 30 }), s: 1 + 0.06 * x };
-    el[el.id + "T"] = { ...rise(t, a + 0.22, b, { dy: 60, blur: 14 }), s: 1 + 0.08 * x };
+    el[el.id + "Bg"] = { on, y: 0, o: env(t, a, b, 0.22, 0.3), blur: 0, s: 1 + 0.03 * prog(t, a, b) };
+    el[el.id + "N"] = { ...rise(t, a + 0.1, b, { dy: 30 }), s: 1 + 0.03 * x };
+    el[el.id + "T"] = { ...rise(t, a + 0.22, b, { dy: 60, blur: 14 }), s: 1 + 0.04 * x };
     el[el.id + "R"] = draw(t, a + 0.4, 0.5);
     el[el.id + "L"] = { on, y: 0, o: 1 - x, blur: 0, s: 1 };
   }
@@ -90,7 +90,7 @@ window.EDIT = (() => {
     for (const k in els) delete els[k];
     // big title «الغير» on black
     S("bigG", { on: inW(t, BIGG), y: 0, o: env(t, BIGG[0], BIGG[1], 0.15, 0.25), blur: 0, s: 1 });
-    S("bigGT", { ...rise(t, BIGG[0] + 0.1, BIGG[1], { dy: 80, blur: 16, out: 0.22 }), s: 1 + 0.05 * prog(t, BIGG[0], BIGG[1]) });
+    S("bigGT", { ...rise(t, BIGG[0] + 0.1, BIGG[1], { dy: 80, blur: 16, out: 0.22 }), s: 1 + 0.03 * prog(t, BIGG[0], BIGG[1]) });
     S("bigGMk", draw(t, BIGG[0] + 0.3, 0.32));
     // the secret file rises in front of the teacher
     { const a = 15.62, b = 19.84, pIn = easeOutExpo(prog(t, a, a + 0.8)), pOut = easeInOutCubic(prog(t, b - 0.4, b));
@@ -105,7 +105,7 @@ window.EDIT = (() => {
     for (const k in CH) { const e = {}; e.id = k; chapter(t, CH[k][0], CH[k][1], e); delete e.id; for (const j in e) S(j, e[j]); }
     // wall 1 — existence
     { const [a, b] = WALL.w1;
-      S("wall1", { on: t >= a && t < b, y: 0, o: env(t, a, b, 0.25, 0.3), blur: 0, s: 1.04 - 0.04 * prog(t, a, b) });
+      S("wall1", { on: t >= a && t < b, y: 0, o: env(t, a, b, 0.25, 0.3), blur: 0, s: 1.02 - 0.02 * prog(t, a, b) });
       S("n1", { ...rise(t, a + 0.15, b, { dy: 40 }), r: -2 });
       S("n1pre", wd(t, 28.84, b));
       const Q = [[31.84, "n1q1"], [32.54, "n1q2"], [32.88, "n1q3"], [33.16, "n1q4"], [33.74, "n1q5"], [34.3, "n1q6"]];
@@ -114,7 +114,7 @@ window.EDIT = (() => {
       S("p1a", pin(t, 29.9, b, -16, -6)); S("p1b", pin(t, 30.5, b, 14, 5)); S("s1", draw(t, 31.1, 0.55)); }
     // wall 2 — knowledge
     { const [a, b] = WALL.w2;
-      S("wall2", { on: t >= a && t < b, y: 0, o: env(t, a, b, 0.25, 0.3), blur: 0, s: 1.04 - 0.04 * prog(t, a, b) });
+      S("wall2", { on: t >= a && t < b, y: 0, o: env(t, a, b, 0.25, 0.3), blur: 0, s: 1.02 - 0.02 * prog(t, a, b) });
       S("n2", { ...rise(t, a + 0.15, b, { dy: 40 }), r: 2 });
       S("n2pre", wd(t, 42.1, b));
       const Q = [[43.52, "n2q1"], [43.98, "n2q2"], [44.38, "n2q3"], [44.7, "n2q4"]];
@@ -126,7 +126,7 @@ window.EDIT = (() => {
     S("p3c", pin(t, 60.72 - L, 63.66, 14, 5));
     // summary wall
     { const [a, b] = SUM;
-      S("wallS", { on: t >= a && t < b, y: 0, o: env(t, a, b, 0.3, 0.3), blur: 0, s: 1.1 - 0.1 * easeInOutCubic(prog(t, a, a + 4)) });
+      S("wallS", { on: t >= a && t < b, y: 0, o: env(t, a, b, 0.3, 0.3), blur: 0, s: 1.04 - 0.04 * easeInOutCubic(prog(t, a, a + 5)) });
       S("sC", popIn(t, 63.66, b)); S("sCMk", draw(t, 63.9, 0.35));
       S("sN1", { ...rise(t, 64.24 - L, b, { dy: 40 }), r: -2 }); S("sN2", { ...rise(t, 65.28 - L, b, { dy: 40 }), r: 2 }); S("sN3", { ...rise(t, 66.04 - L, b, { dy: 40 }), r: -1.5 });
       S("sP1", pin(t, 64.5, b, -14, -7)); S("sP2", pin(t, 64.7, b, 14, 6));
