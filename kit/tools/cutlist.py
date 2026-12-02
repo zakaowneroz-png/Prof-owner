@@ -1,8 +1,8 @@
 # v2: energy-based cuts at 10 ms resolution. Keep ranges = chosen takes; inside them drop pauses > MAXGAP.
 import wave, struct, math, json
-KEEP = [(16.6,22.4,'P0 hook'),(61.7,81.0,'P1 الفرضية'),(86.7,102.0,'P2 استخرج'),(120.2,126.3,'P3 الحقول'),(130.0,138.9,'P3 العلاقة'),(144.1,159.2,'P3 النقطة'),(188.5,201.35,'P4 الإنشاء'),(209.6,219.0,'P4 ترتيب'),(232.5,244.5,'P5 الوقت'),(247.3,253.0,'P5 مراجعة'),(281.85,290.9,'P6 ما تخلي'),(299.2,306.4,'P7 CTA')]
+KEEP = [(18.3,26.75,'P0 hook'),(31.25,36.5,'M1'),(48.9,56.75,'M1 correcteur'),(63.2,80.15,'M2'),(85.5,91.0,'M2 fahm'),(105.45,117.45,'M3'),(124.95,128.25,'M3 ray'),(152.35,158.95,'CTA')]
 THR, STEP, MAXGAP, PAD = -40.0, 0.01, 0.16, 0.05
-w = wave.open('work/transcript/audio16k.wav'); sr = w.getframerate()
+w = wave.open('work/audio16k.wav'); sr = w.getframerate()
 def frames(a, b):
     w.setpos(int(a*sr)); n = int((b-a)*sr); d = struct.unpack('<%dh' % n, w.readframes(n)); k = int(STEP*sr)
     return [20*math.log10(math.sqrt(sum(x*x for x in d[i:i+k])/k)/32768+1e-9) for i in range(0, n-k+1, k)]
