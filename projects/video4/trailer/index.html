@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" /><title>تريلر سينمائي · الغير</title>
+<script src="assets/vendor/gsap.min.js"></script><script src="assets/kit.js"></script>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;direction:rtl;font-family:var(--font-title);color:#F5F3EE}
+.l{position:absolute;inset:0}
+.im{position:absolute;inset:0;background-size:cover;background-position:center;transform-origin:50% 45%}
+.tx{position:absolute;left:60px;right:60px;text-align:center;white-space:nowrap}
+.tx .w{display:inline-block;margin:0 12px}
+.big{top:860px;font:800 84px/1.3 var(--font-title)}
+.hl{position:relative;display:inline-block;padding:0 24px;color:#0B0B0C;isolation:isolate}
+.hl i{position:absolute;left:0;right:0;top:.14em;bottom:.04em;background:#FFC400;border-radius:16px;z-index:-1;transform-origin:100% 50%}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+svg.pen{position:absolute;overflow:visible}
+svg.pen path{fill:none;stroke:#E10600;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+#vig{background:radial-gradient(120% 80% at 50% 48%,transparent 45%,rgba(0,0,0,.85) 100%);pointer-events:none}
+#grain{opacity:.10;mix-blend-mode:screen;pointer-events:none}
+#flash{background:#fff}
+#sub{top:1500px;font:700 56px/1.3 var(--font-caption);color:#F5F3EE;text-shadow:0 2px 8px #000}
+#lock{top:840px;left:440px;width:200px;height:200px}
+#fin1{top:720px;font:900 150px/1.2 var(--font-title)}
+.ch{display:inline-block;font:800 50px var(--font-title);padding:14px 30px;border:3px solid rgba(245,243,238,.5);border-radius:22px}
+#fin2{top:990px;font:900 104px/1.3 var(--font-title)}
+#tom1{top:560px;font:800 60px/1.3 var(--font-title);color:#A9A6A0}
+#tom2{top:660px;font:900 330px/1.15 var(--font-title)}
+#tom3{top:1130px;font:800 62px/1.3 var(--font-title)}
+#tom4{top:1560px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px}
+#tom4 .zf{width:96px;height:96px;border-radius:24px;background:#FFC400;display:grid;place-items:center;font:900 44px var(--font-title);color:#0B0B0C;letter-spacing:-2px;direction:ltr}
+#tom4 .h{font:600 44px var(--font-title);direction:ltr}
+</style></head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16.7" data-width="1080" data-height="1920">
+ <audio id="snd" src="assets/mix.wav" data-start="0" data-duration="16.7"></audio>
+ <div id="i_house" class="im" style="background-image:url(assets/img/house.jpg)"></div>
+ <div id="i_eye" class="im" style="background-image:url(assets/img/eye.jpg)"></div>
+ <div id="i_face" class="im" style="transform-origin:50% 32%;overflow:hidden"><video id="vface" src="assets/img/face1.mp4" data-start="6" data-duration="1.6" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video></div>
+ <div id="i_g1" class="im" style="background-image:url(assets/img/p-descartes.jpg)"></div>
+ <div id="i_g2" class="im" style="background-image:url(assets/img/p-sartre.jpg)"></div>
+ <div id="i_g3" class="im" style="background-image:url(assets/img/p-malebranche.jpg)"></div>
+ <div id="i_g4" class="im" style="background-image:url(assets/img/p-hegel.jpg)"></div>
+ <svg id="lock" class="pen" viewBox="0 0 24 24" style="position:absolute"><g fill="none" stroke="#F5F3EE" stroke-width="1.6" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" style="stroke:#F5F3EE;stroke-dasharray:none"/></g></svg>
+
+ <div id="t1" class="tx big"><span class="w">وانتا</span><span class="w">بوحدك</span><span class="w">فالدار…</span></div>
+ <div id="t2" class="tx big" style="top:800px"><span class="w">واش</span><span class="w">عمرك</span><br><span class="w">حشمتي؟</span></div>
+ <div id="t3" class="tx big" style="top:500px"><span class="w">الحشمة</span><br><span class="w">ما</span><span class="w">كتجيش</span><span class="w">بوحدها…</span></div>
+ <div id="folder" style="position:absolute;left:170px;top:840px;width:740px;height:520px;background:#c9a46a;border-radius:12px 34px 12px 12px;box-shadow:0 30px 80px rgba(0,0,0,.8);rotate:-2deg;color:#1a130a">
+  <div style="position:absolute;top:-50px;left:50px;width:260px;height:62px;background:#c9a46a;border-radius:18px 18px 0 0"></div>
+  <div style="position:absolute;top:44px;right:50px;font:900 52px var(--font-title);color:#3a2a14">ملف رقم <span class="ltr">01</span></div>
+  <div style="position:absolute;top:120px;right:46px;font:900 170px/1.15 var(--font-title)">؟؟؟</div>
+  <div id="stamp" style="position:absolute;top:330px;left:50px;padding:12px 30px;border:8px solid #FFC400;color:#FFC400;background:rgba(11,11,12,.88);font:900 70px var(--font-title);border-radius:10px;rotate:-10deg">سرّي</div></div>
+ <div id="sub" class="tx">«إلا بوجود طرف آخر»</div>
+ <div id="t4" class="tx big" style="font-size:110px">شكون هو؟</div>
+ <div id="t5" class="tx big" style="top:720px;font-size:200px">الغير</div>
+ <div id="xs" style="position:absolute;top:1080px;left:0;right:0;display:flex;justify-content:center;gap:22px">
+  <span id="x1" class="ch">الوجود</span><span id="x2" class="ch">المعرفة</span><span id="x3" class="ch">العلاقة</span></div>
+ <div id="i_hook" class="im" style="transform-origin:50% 30%;overflow:hidden"><video id="vhook" src="assets/img/face2.mp4" data-start="10.14" data-duration="2.16" muted playsinline style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover"></video></div>
+ <div id="t6" class="tx" style="top:1500px;font:700 54px/1.3 var(--font-caption);text-shadow:0 2px 8px #000">«سمّاوه الفلاسفة… الغير»</div>
+ <div id="fin1" class="tx">أخطر مفهوم</div>
+ <div id="fin2" class="tx"><span class="hl"><i id="fin2mk"></i>فالفلسفة</span></div>
+ <div id="tom1" class="tx">الريل كامل</div>
+ <div id="tom2" class="tx"><span class="hl"><i id="tom2mk"></i>غدا</span></div>
+ <div id="tom3" class="tx">فالحساب ديالي</div>
+ <div id="tom4" class="tx"><div class="zf">ZF</div><div class="h">@zakaria.faykhi</div></div>
+
+ <svg id="grain" class="l" width="1080" height="1920"><filter id="nf"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="1"/></filter><rect width="1080" height="1920" filter="url(#nf)"/></svg>
+ <div id="vig" class="l"></div>
+ <div id="flash" class="l"></div>
+</div>
+<script>
+const $=(i)=>document.getElementById(i), FPS=30, DUR=16.7;
+const blurF=(b)=>b>0.2?`blur(${b.toFixed(2)}px)`:"none";
+// text card: fade+rise in, hold, fade out (calm, cinematic)
+function card(t,a,b,{dy=24,inD=0.45,outD=0.3}={}){const p=easeOutCubic(prog(t,a,a+inD)),x=easeInCubic(prog(t,b-outD,b));
+ return{on:t>=a&&t<b,y:lerp(dy,0,p)-14*x,o:p*(1-x),blur:lerp(10,0,p)+8*x,s:lerp(1.04,1,p)}}
+function shot(t,a,b,{s0=1.12,s1=1.02,f="grayscale(.5) brightness(.6)",bl=0}={}){const p=prog(t,a,b),o=clamp((t-a)*14)*(1-prog(t,b-0.06,b));
+ return{on:t>=a&&t<b,y:0,o,blur:bl,s:lerp(s0,s1,easeOutCubic(p)),f}}
+const draw=(t,a,d)=>easeInOutCubic(prog(t,a,a+d));
+function scene(t){const E={},P={};
+ const pop=(a,b)=>({on:t>=a&&t<b,y:lerp(20,0,easeOutCubic(prog(t,a,a+0.25))),o:clamp((t-a)*6)*(1-prog(t,b-0.12,b)),blur:0,s:lerp(1.3,1,easeOutCubic(prog(t,a,a+0.25)))});
+ E.t1=card(t,0.3,1.55); E.i_house=shot(t,1.6,2.05,{s0:1.12,s1:1.04,f:"grayscale(.4) brightness(.65)"});
+ E.t2=card(t,2.1,3.55); E.i_eye=shot(t,3.6,4.0,{s0:1.3,s1:1.22,f:"grayscale(.6) brightness(.7)"});
+ E.t3=card(t,4.05,5.9); E.folder={on:t>=4.45&&t<5.9,y:lerp(500,0,easeOutCubic(prog(t,4.45,4.9))),o:clamp((t-4.45)*5)*(1-prog(t,5.6,5.9)),blur:0,s:1};
+ E.stamp=pop(5.05,5.9);
+ E.i_face=shot(t,6.0,7.6,{s0:1.0,s1:1.08,f:"grayscale(.92) contrast(1.15) brightness(.6)"}); E.sub=card(t,6.05,7.6,{dy:10,inD:0.2});
+ E.t4=card(t,7.6,8.15,{inD:0.2,outD:0.15}); E.t5=card(t,8.2,8.98,{inD:0.2,outD:0.15});
+ E.xs={on:t>=8.2&&t<8.98,y:0,o:1-prog(t,8.83,8.98),blur:0,s:1}; E.x1=pop(8.25,8.98); E.x2=pop(8.55,8.98); E.x3=pop(8.85,8.98);
+ const G=[["i_g1",9.0],["i_g2",9.28],["i_g3",9.56],["i_g4",9.84]];G.forEach(([k,a])=>E[k]=shot(t,a,a+0.28,{s0:1.2,s1:1.1,f:"grayscale(1) brightness(.5)",bl:12}));
+ E.lock={on:t>=9.0&&t<10.12,y:0,o:1-prog(t,10.0,10.12),blur:0,s:1};
+ E.i_hook=shot(t,10.14,12.3,{s0:1.0,s1:1.08,f:"grayscale(.92) contrast(1.15) brightness(.6)"}); E.t6=card(t,10.2,12.3,{dy:10,inD:0.2,outD:0.12});
+ E.fin1=card(t,12.3,13.8,{dy:0,inD:0.12}); E.fin2=card(t,12.45,13.8,{dy:30}); P.fin2mk=draw(t,12.7,0.3);
+ E.tom1=card(t,14.0,99); E.tom2=card(t,13.9,99,{dy:40,inD:0.3}); P.tom2mk=draw(t,14.15,0.35); E.tom3=card(t,14.25,99); E.tom4=card(t,14.6,99);
+ const fl=(a,d,m)=>t>=a&&t<a+d?m*(1-prog(t,a,a+d)):0;
+ E.flash={on:true,y:0,o:Math.max(fl(1.6,0.12,0.6),fl(3.6,0.1,0.45),fl(12.3,0.18,0.8),fl(7.6,0.08,0.3)),blur:0,s:1};
+ return{E,P}}
+function paint(id,st){const el=$(id);el.style.display=st.on?"":"none";if(!st.on)return;
+ const f=(st.f?st.f+" ":"")+(st.blur>0.2?`blur(${st.blur.toFixed(2)}px)`:"");
+ Object.assign(el.style,{translate:`0px ${st.y.toFixed(2)}px`,opacity:st.o,filter:f.trim()||"none",scale:`${st.s}`})}
+document.fonts.ready.then(()=>{function render(f){const t=f/FPS,{E,P}=scene(t);for(const k in E)paint(k,E[k]);
+  for(const k in P){const el=$(k);if(el.tagName==="path")el.style.strokeDashoffset=(1-P[k]).toFixed(4);else el.style.transform=`scaleX(${P[k]})`} $("turb").setAttribute("seed",String(f%97+1));}
+ const tl=gsap.timeline({paused:true}),p={f:0},FR=Math.round(DUR*FPS);
+ tl.to(p,{f:FR,duration:DUR,ease:"none",onUpdate:()=>render(Math.min(FR-1,Math.round(p.f)))},0);render(0);
+ window.__timelines=window.__timelines||{};window.__timelines.main=tl;});
+</script></body></html>
