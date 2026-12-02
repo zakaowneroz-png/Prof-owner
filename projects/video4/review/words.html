@@ -1,0 +1,73 @@
+<title>كلمات فيديو الغير</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Alexandria:wght@800;900&display=swap">
+<style>
+/* layout: one reading column of numbered lines, each with its own correction field */
+:root{--bg:#F5F3EE;--fg:#0B0B0C;--muted:#6B675F;--card:#FFFFFF;--line:#E2DDD2;--accent:#FFC400;--ok:#1F7A4D;
+--display:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0B0C;--fg:#F5F3EE;--muted:#A9A6A0;--card:#1E1E21;--line:#2F2F33;--accent:#FFC400;--ok:#5BC98E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0B0C;--fg:#F5F3EE;--muted:#A9A6A0;--card:#1E1E21;--line:#2F2F33;--accent:#FFC400;--ok:#5BC98E;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--body);direction:rtl}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:900 clamp(28px,6vw,40px)/1.2 var(--display);margin:0 0 6px;text-wrap:balance}
+h1 span{background:linear-gradient(transparent 55%,var(--accent) 55%,var(--accent) 92%,transparent 92%);padding:0 6px}
+.lead{color:var(--muted);margin:0 0 22px}
+h2{font:800 20px/1.3 var(--display);margin:34px 0 12px}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.tc{font:600 13px/1 var(--body);color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.txt{font:600 19px/1.5 var(--body);flex:1;min-width:0}
+.txt mark{background:var(--accent);color:#0B0B0C;border-radius:4px;padding:0 4px}
+.fix{display:flex;gap:8px;align-items:center}
+.fix input{flex:1;min-width:0;font:400 17px/1.4 var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;direction:rtl}
+.fix input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.st{font:600 13px/1 var(--body);color:var(--ok);min-width:56px}
+textarea{width:100%;box-sizing:border-box;min-height:110px;font:400 17px/1.5 var(--body);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;direction:rtl}
+.bar{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+button{font:700 16px/1 var(--body);background:var(--accent);color:#0B0B0C;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.note{color:var(--muted);font-size:14px}
+</style>
+<div class="wrap">
+<h1>كلمات فيديو <span>الغير</span></h1>
+<p class="lead">كل سطر هو ترجمة كتبان فالفيديو، والكلمة الصفرا هي اللي عليها القلم. إلا كاين غلط، كتب الصحيح فالخانة اللي تحتو، وكيتسجل بوحدو ملي تخرج من الخانة. خلي الخانة خاوية إلا السطر مزيان.</p>
+<p class="note" id="conn">كنتصل باش نحفظ تصحيحاتك…</p>
+<h2>الترجمة (كلامك)</h2><div class="list" id="caps"></div>
+<h2>الكتابة اللي فوق الشاشة</h2><div class="list" id="screen"></div>
+<h2>ملاحظات أخرى (بالثواني)</h2>
+<textarea id="notes" placeholder="مثلاً: 12.5 ث بدّل الصورة · 40 ث الفصل طويل شوية"></textarea>
+<div class="bar"><button id="saveNotes" type="button">حفظ الملاحظات</button><span class="st" id="notesSt"></span></div>
+</div>
+<script id="data" type="application/json">{"caps": [{"id": "c01", "t": 0, "text": "وش عمرك حسيتي بشعور الحشمة / وانتا بوحدك فالدار؟", "hl": "الحشمة"}, {"id": "c02", "t": 3.36, "text": "لا. / عرفتي علاش؟", "hl": ""}, {"id": "c03", "t": 4.48, "text": "حيت شعور الحشمة / ما يمكنش تحس بيه", "hl": "الحشمة"}, {"id": "c04", "t": 6.92, "text": "إلا بوجود / طرف آخر", "hl": "طرف"}, {"id": "c05", "t": 8.56, "text": "وكذلك الحب / وبزاف ديال المشاعر الأخرى", "hl": "الحب"}, {"id": "c06", "t": 11.42, "text": "هاد الآخر / سمّاوه الفلاسفة…", "hl": ""}, {"id": "c07", "t": 14.54, "text": "واليوم غنبداو / أخطر مفهوم", "hl": "أخطر"}, {"id": "c08", "t": 17.28, "text": "من مفاهيم / الوضع البشري", "hl": "البشري"}, {"id": "c09", "t": 19.2, "text": "اللي هو الغير", "hl": "الغير"}, {"id": "c10", "t": 19.9, "text": "ما تنساش تبارطاجي / وصيفط الفيديو لصاحبك", "hl": "لصاحبك"}, {"id": "c11", "t": 22.6, "text": "وكتب ليا فالكومنتير / الغير", "hl": "الغير"}, {"id": "c12", "t": 24.04, "text": "وغيوصلك ملخص / للمحاور التلاتة", "hl": "ملخص"}, {"id": "c13", "t": 26.34, "text": "باش تبريباري بيهم / للوطني", "hl": "للوطني"}, {"id": "c14", "t": 34.52, "text": "ولكن واخا الغير ضروري…", "hl": ""}, {"id": "c15", "t": 37.3, "text": "واش ممكن نعرفوه / بالصح؟", "hl": "بالصح؟"}, {"id": "c16", "t": 39.16, "text": "وهنا نوصلو…", "hl": ""}, {"id": "c17", "t": 48.16, "text": "ولنفترض أنني عرفتو / بالصح", "hl": "بالصح"}, {"id": "c18", "t": 50.56, "text": "وعرفتو على حقيقتو", "hl": "حقيقتو"}, {"id": "c19", "t": 53.2, "text": "وما طبيعة العلاقة / اللي غتربطني بيه؟", "hl": "طبيعة"}, {"id": "c20", "t": 55.94, "text": "وش غتكون بيناتنا / علاقة الحب", "hl": "الحب"}, {"id": "c21", "t": 57.74, "text": "والصداقة / والفضيلة؟", "hl": ""}, {"id": "c22", "t": 59.26, "text": "ولا غتكون بيناتنا / علاقة الصراع", "hl": "الصراع"}, {"id": "c23", "t": 61.5, "text": "والتطاحن / والهيمنة؟", "hl": ""}, {"id": "c24", "t": 72.78, "text": "فالفيديوهات الجايين / غنخدمو محور بمحور", "hl": "محور"}, {"id": "c25", "t": 75.66, "text": "وغنشوفو الأطروحات / وكيفاش نوظفوهم فالمنهجية", "hl": "الأطروحات"}, {"id": "c26", "t": 78.76, "text": "إلى اللقاء", "hl": ""}, {"id": "c27", "t": 79.36, "text": "ما تنساش تبارطاجي / وصيفط هاد الفيديو لصاحبك", "hl": "لصاحبك"}, {"id": "c28", "t": 81.98, "text": "وغنشوفك ناجح فالوطني / إن شاء الله", "hl": "الله"}], "screen": [{"id": "s01", "t": 13.7, "text": "العنوان الكبير: الغير", "hl": ""}, {"id": "s02", "t": 15.6, "text": "الملف: ملف رقم 01 · الغير · سرّي · مجزوءة الوضع البشري", "hl": ""}, {"id": "s03", "t": 24.6, "text": "شارة: ملخص المحاور التلاتة", "hl": ""}, {"id": "s04", "t": 27.8, "text": "فصل: المحور 01 · الوجود", "hl": ""}, {"id": "s05", "t": 29, "text": "الحيط 1: سؤال بسيط فالظاهر… واش وجود الغير ضروري لوجودي أنا؟ (ديكارت · سارتر)", "hl": ""}, {"id": "s06", "t": 40, "text": "فصل: المحور 02 · المعرفة", "hl": ""}, {"id": "s07", "t": 41.3, "text": "الحيط 2: والإشكال ديالو: هل معرفة الغير ممكنة؟ شنو كيدور فراسو؟ (مالبرانش · ميرلوبونتي)", "hl": ""}, {"id": "s08", "t": 51.8, "text": "فصل: المحور 03 · العلاقة", "hl": ""}, {"id": "s09", "t": 57.7, "text": "صور: أرسطو · كانط (الحب والصداقة) · هيغل (الصراع)", "hl": ""}, {"id": "s10", "t": 63.7, "text": "الخلاصة: 01 الوجود · 02 المعرفة · 03 العلاقة ← الغير · مجزوءة الوضع البشري", "hl": ""}, {"id": "s11", "t": 76.1, "text": "الملف: يتبع… · الأطروحات · محور بمحور", "hl": ""}]}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const fmt=t=>t.toFixed(1)+' s';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null;const inputs={};
+function build(list,el){for(const r of list){const row=document.createElement('div');row.className='row';
+ let t=esc(r.text);if(r.hl)t=t.replace(esc(r.hl),'<mark>'+esc(r.hl)+'</mark>');
+ row.innerHTML='<div class="top"><span class="tc">'+fmt(r.t)+'</span><span class="txt">'+t+'</span></div><div class="fix"><input id="in-'+r.id+'" type="text" placeholder="التصحيح (إلا كان)" aria-label="تصحيح السطر '+fmt(r.t)+'"><span class="st" id="st-'+r.id+'"></span></div>';
+ el.appendChild(row);const inp=row.querySelector('input');inputs[r.id]=inp;
+ try{const v=localStorage.getItem('fix-'+r.id);if(v)inp.value=v}catch(e){}
+ inp.addEventListener('change',()=>save(r,inp.value));}}
+build(D.caps,document.getElementById('caps'));build(D.screen,document.getElementById('screen'));
+async function save(r,v){const st=document.getElementById('st-'+r.id);try{localStorage.setItem('fix-'+r.id,v)}catch(e){}
+ if(!db){st.textContent='محفوظ هنا';return}
+ st.textContent='كنحفظ…';
+ try{await db.doc('fixes/'+r.id).set({t:r.t,original:r.text,fix:v.trim()});st.textContent=v.trim()?'تسجّل':'تمسح'}catch(e){st.textContent='ما تسجلش'}}
+document.getElementById('saveNotes').addEventListener('click',async()=>{const v=document.getElementById('notes').value,st=document.getElementById('notesSt');
+ try{localStorage.setItem('fix-notes',v)}catch(e){}
+ if(!db){st.textContent='محفوظ هنا';return}
+ st.textContent='كنحفظ…';try{await db.doc('fixes/notes').set({notes:v});st.textContent='تسجّل'}catch(e){st.textContent='ما تسجلش'}});
+try{const v=localStorage.getItem('fix-notes');if(v)document.getElementById('notes').value=v}catch(e){}
+(async()=>{const conn=document.getElementById('conn');
+ try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db){conn.textContent='التصحيحات كتتحفظ غير فهاد الجهاز. ملي تسالي، قول ليا «ساليت» فالمحادثة.';return}
+ conn.textContent='التصحيحات كتوصلني مباشرة ملي تكتبها.';
+ const timer=setTimeout(()=>{},10000);
+ db.collection('fixes').onSnapshot(s=>{clearTimeout(timer);for(const d of s.docs){const x=d.data();
+  if(d.id==='notes'){const n=document.getElementById('notes');if(document.activeElement!==n&&x.notes)n.value=x.notes;continue}
+  const inp=inputs[d.id];if(inp&&document.activeElement!==inp&&x.fix!==undefined)inp.value=x.fix}},()=>clearTimeout(timer));
+})();
+</script>
