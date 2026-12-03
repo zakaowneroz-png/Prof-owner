@@ -1,0 +1,81 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(alexandria-arabic-900-normal.woff2);font-weight:900;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+00AB,U+00BB,U+061F}
+@font-face{font-family:A;src:url(alexandria-arabic-800-normal.woff2);font-weight:800;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+00AB,U+00BB,U+061F}
+@font-face{font-family:A;src:url(alexandria-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00AA,U+00AC-00BA,U+00BC-00FF}
+@font-face{font-family:A;src:url(alexandria-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00AA,U+00AC-00BA,U+00BC-00FF}
+@font-face{font-family:P;src:url(ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:A,sans-serif;color:#F5F3EE;background:#0B0B0C}
+.s{position:absolute;inset:0;display:none}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.hl{position:relative;display:inline-block;padding:0 16px;color:#0B0B0C;isolation:isolate}
+.hl::before{content:"";position:absolute;left:0;right:0;top:.14em;bottom:.04em;background:#FFC400;border-radius:12px;z-index:-1}
+.zf{position:absolute;top:150px;right:70px;width:84px;height:84px;border-radius:20px;background:#FFC400;display:grid;place-items:center;font:900 38px A;color:#0B0B0C;letter-spacing:-2px;direction:ltr}
+.chip{position:absolute;top:166px;left:70px;font:800 30px A;padding:12px 28px;border:2.5px solid #F5F3EE;border-radius:999px}
+.red{color:#E10600}
+.paper{background:#F5F3EE repeating-linear-gradient(to bottom,transparent 0 71px,#DDD8CD 71px 72px);color:#0B0B0C}
+.paper::after{content:"";position:absolute;top:0;bottom:0;left:1036px;width:4px;background:#FFC400}
+/* 1 */
+#s1 .bg{position:absolute;inset:0;background:url(frame.jpg) 50% 0/cover}
+#s1 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.5) 0%,rgba(11,11,12,0) 20%,rgba(11,11,12,0) 40%,rgba(11,11,12,.9) 52%,#0B0B0C 64%)}
+#s1 .t{position:absolute;top:1000px;left:60px;right:60px;text-align:center}
+#s1 h1{font:900 96px/1.3 A}
+#s1 .g{position:relative;display:inline-block;padding:0 34px;margin:0 10px}
+#s1 .g svg{position:absolute;left:-6px;top:-4px;width:calc(100% + 12px);height:calc(100% + 8px);overflow:visible}
+#s1 p{margin-top:26px;font:800 46px/1.4 A;color:#D9D6CF}
+#s1 .cta{position:absolute;bottom:110px;left:0;right:0;text-align:center;font:800 40px A;color:#A9A6A0}
+#s1 .cta b{display:inline-block;margin-top:18px;font:900 56px A;color:#0B0B0C;background:#FFC400;padding:18px 44px;border-radius:999px}
+/* 2 */
+#s2 .k{position:absolute;top:330px;right:80px;font:800 40px A;background:#0B0B0C;color:#FFC400;padding:14px 30px;border-radius:16px}
+#s2 h1{position:absolute;top:460px;left:80px;right:80px;font:900 94px/1.35 A}
+#s2 .ans{position:absolute;top:900px;left:80px;right:80px;display:flex;flex-direction:column;gap:26px}
+#s2 .a{background:#fff;border:4px solid #0B0B0C;border-radius:30px;padding:30px 40px;font:800 50px A;display:flex;align-items:center;gap:26px}
+#s2 .a i{font:900 44px A;font-style:normal;width:76px;height:76px;border-radius:20px;background:#0B0B0C;color:#F5F3EE;display:grid;place-items:center;flex:none}
+#s2 .hint{position:absolute;bottom:200px;left:0;right:0;text-align:center;font:700 40px P;color:#6B675F}
+/* 3 */
+#s3{background:radial-gradient(120% 70% at 50% 38%,#165440 0%,#0F3B2C 55%,#092a1f 100%)}
+#s3 h1{position:absolute;top:400px;left:80px;right:80px;font:900 100px/1.35 A;text-align:center}
+#s3 .box{position:absolute;top:960px;left:110px;right:110px;height:440px;border:5px dashed rgba(245,243,238,.45);border-radius:44px;display:grid;place-items:center;text-align:center;font:800 44px/1.5 A;color:rgba(245,243,238,.55)}
+#s3 .tags{position:absolute;top:1500px;left:0;right:0;display:flex;justify-content:center;gap:20px}
+#s3 .tag{font:800 42px A;padding:14px 32px;border-radius:22px;border:3px solid rgba(245,243,238,.4)}
+#s3 .tag.x{color:#E10600;border-color:#E10600;background:rgba(245,243,238,.95)}
+
+#s1 .bg{background-image:url(house.jpg)}
+.pin{position:absolute;background:#F5F3EE;padding:12px 12px 52px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.pin i{display:block;background-size:cover;background-position:center 20%}
+.pin b{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:800 30px A;color:#0B0B0C}
+.pin::before{content:"";position:absolute;top:-12px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#FFC400}
+#s1 .file{display:inline-block;margin-bottom:26px;font:800 36px A;color:#c9a46a;border:3px solid #c9a46a;padding:10px 26px;border-radius:12px}
+#s2.wall{background:#6b4f33 url(cork.png) 0 0/1080px 1920px}
+#s2.wall::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.7) 100%)}
+#s2 .card{position:absolute;top:300px;left:70px;right:70px;background:#F5F3EE;color:#0B0B0C;border-radius:8px;padding:40px;box-shadow:0 22px 50px rgba(0,0,0,.55);rotate:-1.5deg}
+#s2 .card .k{position:static;display:inline-block;margin-bottom:20px}
+#s2 .card h1{position:static;font:900 78px/1.35 A}
+#s2 .ans{top:820px}
+#s2 .a{font-size:46px;padding:24px 34px;color:#0B0B0C}
+#s2 .hint{color:#F5F3EE;bottom:150px}
+</style></head><body>
+<section id="s1" class="s"><div class="bg" style="background:#000 url(eye.jpg) no-repeat;background-size:600px auto;background-position:center 380px;filter:brightness(1.5)"></div><div class="sh"></div>
+ <svg style="position:absolute;left:0;top:0;z-index:1" width="1080" height="1920"><defs><mask id="kh"><rect width="1080" height="1920" fill="#fff"/><circle cx="540" cy="560" r="200" fill="#000"/><path d="M440 650 L640 650 L720 1050 L360 1050 Z" fill="#000"/></mask></defs><rect width="1080" height="1920" fill="#050505" mask="url(#kh)"/></svg>
+ <div class="chip" style="z-index:2"><span class="ltr">2 BAC</span> · الفلسفة</div><div class="zf" style="z-index:2">ZF</div>
+ <div class="t" style="top:1150px;z-index:2"><div class="file">ملف رقم <span class="ltr">02</span> · المحور 1</div>
+ <h1>نتا كتظن أنك<br>كتعرف <span class="hl">راسك</span>…</h1>
+ <p>واش الغير ضروري لوجودك؟</p></div>
+ <div class="cta" style="z-index:2">فيديو جديد<br><b>شوف الريل</b></div></section>
+
+<section id="s2" class="s wall"><div class="zf" style="z-index:2">ZF</div>
+ <div class="card"><div class="k">سؤال سريع</div>
+ <h1>شكون قال: وجود الغير <span class="hl">غير ضروري</span>؟</h1></div>
+ <div class="ans">
+  <div class="a"><i>أ</i>ديكارت</div>
+  <div class="a"><i>ب</i>سارتر</div>
+  <div class="a"><i>ج</i>هيغل</div></div>
+ <div class="hint">جاوب فالـ Quiz… والجواب فالريل</div></section>
+
+<section id="s3" class="s"><div class="zf">ZF</div>
+ <h1>واش كتقدر<br>تعرف <span class="hl">راسك</span><br>بلا الآخر؟</h1>
+ <div class="box">حط هنا ملصق «أسئلة»<br>وكتب لي رأيك</div>
+ <div class="tags"><span class="tag">ديكارت</span><span class="tag">سارتر</span><span class="tag">هيغل</span></div></section>
+<script>const id=location.hash.slice(1)||'s1';document.getElementById(id).style.display='block';</script>
+</body></html>
