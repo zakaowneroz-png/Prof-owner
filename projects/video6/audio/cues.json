@@ -175,77 +175,77 @@
 "gain": -20
 },
 {
-"t": 66.8,
+"t": 66.817,
 "file": "sfx/pop.mp3",
 "gain": -20
 },
 {
-"t": 67.0,
+"t": 67.017,
 "file": "sfx/pop.mp3",
 "gain": -20
 },
 {
-"t": 67.2,
+"t": 67.217,
 "file": "sfx/pop.mp3",
 "gain": -20
 },
 {
-"t": 67.32,
+"t": 67.367,
 "file": "sfx/impact-bass-1.mp3",
 "gain": -17
 },
 {
-"t": 68.0,
+"t": 67.967,
 "file": "sfx/impact-bass-1.mp3",
 "gain": -17
 },
 {
-"t": 68.78,
+"t": 68.567,
 "file": "sfx/impact-bass-1.mp3",
 "gain": -17
 },
 {
-"t": 74.4,
+"t": 73.367,
 "file": "sfx/soft-air.wav",
 "gain": -20
 },
 {
-"t": 78.0,
+"t": 76.967,
 "file": "sfx/soft-air.wav",
 "gain": -20
 },
 {
-"t": 82.42,
+"t": 81.387,
 "file": "sfx/click.mp3",
 "gain": -21
 },
 {
-"t": 82.54,
+"t": 81.507,
 "file": "sfx/click.mp3",
 "gain": -21
 },
 {
-"t": 82.66,
+"t": 81.627,
 "file": "sfx/click.mp3",
 "gain": -21
 },
 {
-"t": 82.78,
+"t": 81.747,
 "file": "sfx/click.mp3",
 "gain": -21
 },
 {
-"t": 84.92,
+"t": 83.887,
 "file": "sfx/pop.mp3",
 "gain": -20
 },
 {
-"t": 86.6,
+"t": 85.567,
 "file": "sfx/soft-air.wav",
 "gain": -16
 },
 {
-"t": 87.2,
+"t": 86.167,
 "file": "sfx/sparkle.mp3",
 "gain": -16
 }

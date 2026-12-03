@@ -4,7 +4,10 @@
 //  Malebranche, only the shape for Sartre, clearing with Merleau-Ponty) · الجسر (two people talking, the wall between them
 //  breaks and a yellow string joins them) · ختم الحكم (verdict stamps on the investigation wall + summary).
 window.EDIT = (() => {
-  const FPS = 30, CLIP = 86.6, DUR = 89.0;
+  const FPS = 30, CLIP = 86.6, DUR = 87.967;
+  // v2 cut removed the repeated «إذن فاش…» at 1:06 (−1.033 s): the edit keeps v1 times; REMAP maps render time → v1 time
+  const REMAP = [[0, 0], [2.2667, 2.2667], [4.2, 4.2], [5.8333, 5.8333], [6.6333, 6.6333], [7.6333, 7.6333], [10.1, 10.1], [12.7, 12.7], [14.0667, 14.0667], [15.9333, 15.9333], [21.4667, 21.4667], [25.0333, 25.0333], [26.2333, 26.2333], [27.5667, 27.5667], [29.5333, 29.5333], [32.1, 32.1], [32.9667, 32.9667], [35.0667, 35.0667], [36.7, 36.7], [40.3333, 40.3333], [41.1, 41.1], [41.8, 41.8], [44.0, 44.0], [45.4333, 45.4333], [46.7333, 46.7333], [49.8, 49.8], [51.7333, 51.7333], [54.4, 54.4], [63.3667, 63.3667], [65.1, 65.1], [66.7, 67.7333], [73.4333, 74.4667], [75.1667, 76.2], [76.3, 77.3333], [79.5667, 80.6], [84.0333, 85.0667], [85.2333, 86.2667]], NEWEND = 85.63333333333334;
+  const toOld = (t) => { if (t >= NEWEND) return t + 1.0333; let i = 0; while (i + 1 < REMAP.length && t >= REMAP[i + 1][0]) i++; return REMAP[i][1] + (t - REMAP[i][0]); };
   const CAPS = window.CAPTIONS || [];
   const L = 2 / FPS;
   const JUMPS = [2.27, 4.2, 5.83, 6.63, 7.63, 10.1, 12.7, 14.07, 15.93, 21.47, 25.03, 26.23, 27.57, 29.53, 32.1, 32.97, 35.07, 36.7, 40.33,
@@ -14,12 +17,14 @@ window.EDIT = (() => {
   const CH = { ch1: [7.45, 8.6] };
   const WALL = { w1: [25.0, 27.52], w2: [40.28, 43.96] };
   const SUM = [66.62, 74.42];
-  const FROST = { f1: [17.9, 25.0, 26, 0.5], f2: [32.8, 36.62, 9, 0.28], f3: [63.2, 66.62, 26, 0.5] };
+  const MUG = [32.8, 36.62];   // Sartre: the other as an object — a police mugshot of the teacher (real footage)
+  const FROST = { f1: [17.9, 25.0, 26, 0.5], f3: [63.2, 66.62, 26, 0.5] };
   const inW = (t, w) => t >= w[0] && t < w[1];
   const env = (t, a, b, i = 0.3, o = 0.3) => clamp((t - a) / i) * clamp((b - t) / o);
 
   // ---------- footage ----------
   const FULL = (k) => ({ x: 0, y: 0, w: 1080, h: 1920, k, ax: 540, ay: 600, fx: 540, fy: 600, pol: 0 });
+  const MUGB = { x: 240, y: 380, w: 600, h: 760, k: 0.62, ax: 300, ay: 300, fx: 540, fy: 560, pol: 0 };
   const POLA = { x: 330, y: 1300, w: 420, h: 500, k: 0.5, ax: 210, ay: 230, fx: 540, fy: 640, pol: 1 };
   function punch(t) { let i = 0; while (i < JUMPS.length && t >= JUMPS[i]) i++; return (i % 2 ? 1.035 : 1.0) + 0.004 * Math.sin(t * 0.3); }
   function frost(t) {
@@ -35,6 +40,8 @@ window.EDIT = (() => {
     for (const k in WALL) { const [a, b] = WALL[k]; if (t >= a && t < b) {
       const s = spring(t - (a + 0.45), { freq: 1.6, damping: 0.86 }), x = easeInCubic(prog(t, b - 0.3, b));
       return { box: POLA, o: clamp((t - a - 0.45) * 5) * (1 - x), rot: lerp(-14, -3, s), dy: lerp(160, 0, s), fr: { blur: 0, haze: 0 } }; } }
+    if (t >= MUG[0] && t < MUG[1]) { const p = easeOutExpo(prog(t, MUG[0], MUG[0] + 0.6)), x = easeInCubic(prog(t, MUG[1] - 0.3, MUG[1]));
+      return { box: MUGB, o: clamp((t - MUG[0]) * 5) * (1 - x), rot: 0, dy: lerp(80, 0, p), gray: 1, fr: { blur: 0, haze: 0 } }; }
     const hidden = [[-1, 2.12], [7.45, 8.6], [52.3, 63.2], [66.62, 78.0]];
     let o = 1; for (const [a, b] of hidden) if (t >= a && t < b) o = 0;
     for (const [, b] of hidden) if (b > 2.12 && t >= b - 0.25 && t < b) o = prog(t, b - 0.25, b);
@@ -102,7 +109,9 @@ window.EDIT = (() => {
     S("g1", guess(t, 21.86 - L, 25.0, 60)); S("g2", guess(t, 23.46 - L, 25.0, -60)); S("g3", guess(t, 24.4 - L, 25.0, 40));
     S("gQ", popIn(t, 19.98 - L, 25.0));
     // Sartre: only the shape is known
-    S("o1", guess(t, 33.52 - L, 36.62, 50)); S("o2", guess(t, 33.9 - L, 36.62, -50)); S("o3", guess(t, 34.42 - L, 36.62, 40));
+    S("mug", { on: inW(t, MUG), y: 0, o: env(t, MUG[0], MUG[1], 0.3, 0.3), blur: 0, s: 1 });
+    S("mPlate", rise(t, 33.0, MUG[1], { dy: 30 }));
+    S("o1", popIn(t, 33.52 - L, MUG[1])); S("o1b", draw(t, 33.52, 0.4)); S("o2", popIn(t, 33.9 - L, MUG[1])); S("o3", popIn(t, 34.42 - L, MUG[1])); S("o3b", draw(t, 34.42, 0.45));
     // walls
     { const [a, b] = WALL.w1;
       S("wall1", { on: t >= a && t < b, y: 0, o: env(t, a, b, 0.25, 0.3), blur: 0, s: 1.02 - 0.02 * prog(t, a, b) });
@@ -118,10 +127,10 @@ window.EDIT = (() => {
       S("bridge", draw(t, 61.78 - L, 0.7)); S("bridgeL", { on: t >= 52.3 && t < 63.2, y: 0, o: 1 - prog(t, 62.9, 63.2), blur: 0, s: 1 }); }
     // summary
     { const [a, b] = SUM;
-      S("wallS", { on: t >= a && t < b, y: 0, o: env(t, a, b, 0.3, 0.3), blur: 0, s: 1.03 - 0.03 * easeInOutCubic(prog(t, a, a + 5)) });
-      S("sT", rise(t, a + 0.05, b, { dy: 30 }));
-      S("sP1", pin(t, 66.8, b, -12, -4)); S("sP2", pin(t, 67.0, b, 12, 4)); S("sP3", pin(t, 67.2, b, -12, -3));
-      S("sS1", stamp(t, 67.32, b, -8)); S("sS2", stamp(t, 68.0, b, 6)); S("sS3", stamp(t, 68.78, b, -7));
+      S("wallS", { on: t >= a && t < b, y: 0, o: env(t, 67.73, b, 0.3, 0.3), blur: 0, s: 1.03 - 0.03 * easeInOutCubic(prog(t, 67.73, 72.7)) });
+      S("sT", rise(t, 67.75, b, { dy: 30 }));
+      S("sP1", pin(t, 67.85, b, -12, -4)); S("sP2", pin(t, 68.05, b, 12, 4)); S("sP3", pin(t, 68.25, b, -12, -3));
+      S("sS1", stamp(t, 68.4, b, -8)); S("sS2", stamp(t, 69.0, b, 6)); S("sS3", stamp(t, 69.6, b, -7));
       S("sNote", rise(t, 71.62 - L, b, { dy: 30 })); S("sNoteMk", draw(t, 73.28, 0.35)); }
     // CTA
     S("cmt", rise(t, 81.94 - L, 86.55, { dy: 60 })); S("cmtW", draw(t, 82.46 - L, 0.45)); S("icSum", popIn(t, 84.92 - L, 86.55));
@@ -139,6 +148,7 @@ window.EDIT = (() => {
     if (t >= CLIP) return null;
     if (Object.values(CH).some((w) => inW(t, w)) || Object.values(WALL).some((w) => inW(t, w)) || inW(t, SUM)) return null;
     if (t < 2.12) return null;
+    if (inW(t, MUG)) return "doc";
     if (t >= 4.0 && t < 7.45) return "folder";
     if (Object.values(BROLL).some((w) => inW(t, w))) return "doc";
     return "full";
@@ -159,7 +169,7 @@ window.EDIT = (() => {
       l1: c.t1.map((s) => wordState(t, s)), l2: c.t2.map((s) => wordState(t, s)) };
   }
   function sceneAt(f) {
-    const tt = f / FPS, t = Math.min(tt, CLIP - 0.001);
+    const tt = toOld(f / FPS), t = Math.min(tt, CLIP - 0.001);
     return { t: tt, foot: footage(tt), broll: broll(tt), bars: bars(tt), grain: grain(tt), flash: flash(tt), ui: ui(t, tt),
       zone: zoneAt(tt), caps: CAPS.map((c, i) => capState(c, tt, i)) };
   }

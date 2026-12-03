@@ -120,7 +120,7 @@
   <body>
   
   
-    <div id="root" data-composition-id="main" data-start="0" data-duration="89.0" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="87.967" data-width="1080" data-height="1920">
       <div id="wall1" class="layer wall hide">
         <div id="n1" class="el note" style="top:220px;left:70px;right:70px"><span class="hd">الجواب <span class="ltr">01</span></span><div class="q">مالبرانش: معرفة الغير…</div></div>
         <div id="p1" class="el pin" style="left:300px;top:600px"><i style="width:440px;height:470px;background-image:url(assets/img/p-malebranche.jpg)"></i><b>مالبرانش</b></div>
@@ -143,8 +143,13 @@
         <div id="sNote" class="el note" style="top:1580px;left:70px;right:70px;text-align:center;padding:26px"><div class="q" style="font-size:48px;line-height:1.5">بالحوار كنعرفو بعضياتنا <span class="mkw"><i id="sNoteMk" class="mk"></i><span>معرفة حقيقية</span></span></div></div>
       </div>
 
+      <div id="mug" class="layer hide" style="background:#d9d8d4;background-image:repeating-linear-gradient(180deg,transparent 0 94px,#555 94px 98px);">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.55) 100%)"></div>
+        <div style="position:absolute;right:30px;top:280px;font:800 34px/98px var(--font-title);color:#333;direction:ltr;text-align:right">200<br>190<br>180<br>170<br>160<br>150<br>140<br>130<br>120</div>
+        <div id="mPlate" class="el" style="top:1190px;left:240px;width:600px;background:#0B0B0C;color:var(--paper);text-align:center;padding:22px;border-radius:8px;font:900 54px var(--font-title)">الغير · <span style="color:var(--accent)">كموضوع</span></div>
+      </div>
       <div id="footBox" class="fbox">
-        <video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="86.6" data-has-audio="true" playsinline></video>
+        <video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="85.63333333333334" data-has-audio="true" playsinline></video>
         <div id="haze" style="opacity:0"></div>
         <div id="footFrame"><b>الأستاذ</b></div>
       </div>
@@ -152,10 +157,9 @@
       <div id="g1" class="el" style="top:360px;right:80px"><span class="gs">واقيلا ضريف</span></div>
       <div id="g2" class="el" style="top:560px;left:70px"><span class="gs">واقيلا قبيح</span></div>
       <div id="g3" class="el" style="top:800px;right:120px"><span class="gs y">واقيلا كيضحك</span></div>
-      <div id="o1" class="el" style="top:380px;right:90px"><span class="gs">الشكل</span></div>
-      <div id="o2" class="el" style="top:560px;left:90px"><span class="gs">اللون</span></div>
-      <div id="o3" class="el" style="top:760px;right:150px"><span class="gs">الطول</span></div>
-
+      <div id="o1" class="el" style="top:500px;left:240px"><svg width="580" height="420" style="overflow:visible"><rect id="o1b" pathLength="1" x="80" y="0" width="420" height="400" rx="40" fill="none" stroke="#FFC400" stroke-width="6" stroke-dasharray="1"/></svg><span class="gs y" style="position:absolute;top:-30px;right:-10px">الشكل</span></div>
+      <div id="o2" class="el" style="top:1060px;left:60px;display:flex;gap:10px;align-items:center"><i style="width:60px;height:60px;border-radius:12px;background:#c8a07e;display:block"></i><i style="width:60px;height:60px;border-radius:12px;background:#1d2a44;display:block"></i><span class="gs">اللون</span></div>
+      <div id="o3" class="el" style="top:380px;left:880px;height:760px"><svg width="60" height="760" style="overflow:visible"><path id="o3b" pathLength="1" d="M30 750 L30 10 M10 30 L30 10 L50 30" stroke="#FFC400" stroke-width="6" fill="none" stroke-linecap="round"/></svg><span class="gs y" style="position:absolute;top:-90px;left:-60px">الطول</span></div>
       <div id="b-talk" class="br hide"><i style="background-image:url(assets/img/talk.jpg);background-position:40% center"></i></div>
       <div id="b-masks2" class="br hide"><i style="background-image:url(assets/img/masks.jpg);background-position:70% center"></i></div>
       <div id="barA" class="el barw" style="left:533px;height:260px;z-index:12"></div>
@@ -219,7 +223,7 @@
             rotate: `${(F.rot || 0).toFixed(2)}deg`, translate: `0px ${(F.dy || 0).toFixed(1)}px`, boxShadow: B.pol ? "0 24px 50px rgba(0,0,0,.6)" : "none" });
           Object.assign(v.style, { translate: `${(B.ax - B.fx * B.k).toFixed(2)}px ${(B.ay - B.fy * B.k).toFixed(2)}px`, scale: `${B.k}` });
           $("footFrame").style.display = B.pol ? "" : "none";
-          { const fr = F.fr || { blur: 0, haze: 0 }; v.style.filter = fr.blur > 0.2 ? `blur(${fr.blur.toFixed(2)}px)` : "none"; $("haze").style.opacity = fr.haze; }
+          { const fr = F.fr || { blur: 0, haze: 0 }; v.style.filter = (F.gray ? "grayscale(1) contrast(1.1) " : "") + (fr.blur > 0.2 ? `blur(${fr.blur.toFixed(2)}px)` : "") || "none"; $("haze").style.opacity = fr.haze; }
           for (const k in S.broll) { const b = S.broll[k], el = $("b-" + k); el.classList.toggle("hide", !(b.on && b.o > 0.001)); if (!b.on) continue;
             el.style.opacity = b.o; Object.assign(el.firstElementChild.style, { scale: `${b.s.toFixed(4)}`, translate: `${b.x.toFixed(2)}px 0px` }); }
           for (const id in S.ui) paint(id, S.ui[id]);
