@@ -10,7 +10,7 @@ window.EDIT = (() => {
   const JUMPS = [2.27, 4.2, 5.83, 6.63, 7.63, 10.1, 12.7, 14.07, 15.93, 21.47, 25.03, 26.23, 27.57, 29.53, 32.1, 32.97, 35.07, 36.7, 40.33,
     41.1, 41.8, 44.0, 45.43, 46.73, 49.8, 51.73, 54.4, 63.37, 65.1, 66.7, 67.73, 74.47, 76.2, 77.33, 80.6, 85.07, 86.27];
 
-  const BROLL = { masks: [0, 4.2, 1.04, 1.1], talk: [52.3, 63.2, 1.03, 1.09], masks2: [74.4, 78.0, 1.06, 1.12] };
+  const BROLL = { talk: [52.3, 63.2, 1.03, 1.09], masks2: [74.4, 78.0, 1.06, 1.12] };
   const CH = { ch1: [7.45, 8.6] };
   const WALL = { w1: [25.0, 27.52], w2: [40.28, 43.96] };
   const SUM = [66.62, 74.42];
@@ -35,10 +35,9 @@ window.EDIT = (() => {
     for (const k in WALL) { const [a, b] = WALL[k]; if (t >= a && t < b) {
       const s = spring(t - (a + 0.45), { freq: 1.6, damping: 0.86 }), x = easeInCubic(prog(t, b - 0.3, b));
       return { box: POLA, o: clamp((t - a - 0.45) * 5) * (1 - x), rot: lerp(-14, -3, s), dy: lerp(160, 0, s), fr: { blur: 0, haze: 0 } }; } }
-    const hidden = [[-1, 4.2], [7.45, 8.6], [52.3, 63.2], [66.62, 78.0]];
+    const hidden = [[-1, 2.12], [7.45, 8.6], [52.3, 63.2], [66.62, 78.0]];
     let o = 1; for (const [a, b] of hidden) if (t >= a && t < b) o = 0;
-    for (const [, b] of hidden) if (b > 4.2 && t >= b - 0.25 && t < b) o = prog(t, b - 0.25, b);
-    if (t >= 3.9 && t < 4.2) o = prog(t, 3.9, 4.2);
+    for (const [, b] of hidden) if (b > 2.12 && t >= b - 0.25 && t < b) o = prog(t, b - 0.25, b);
     return { box: F, o, rot: 0, dy: 0, fr: frost(t) };
   }
 
@@ -46,14 +45,14 @@ window.EDIT = (() => {
   function broll(t) {
     const out = {};
     for (const k in BROLL) { const [a, b, s0, s1] = BROLL[k];
-      out[k] = { on: t >= a && t < b + 0.01, o: k === "masks" ? 1 - prog(t, 3.9, 4.2) : env(t, a, b, 0.3, 0.3), s: lerp(s0, s1, prog(t, a, b)), x: lerp(-8, 8, prog(t, a, b)) }; }
+      out[k] = { on: t >= a && t < b + 0.01, o: env(t, a, b, 0.3, 0.3), s: lerp(s0, s1, prog(t, a, b)), x: lerp(-8, 8, prog(t, a, b)) }; }
     return out;
   }
   function bars(t) {
     let e = 0;
     for (const k in BROLL) { const [a, b] = BROLL[k]; e = Math.max(e, env(t, a - 0.1, b + 0.1, 0.4, 0.4)); }
     for (const k in CH) { const [a, b] = CH[k]; e = Math.max(e, env(t, a - 0.1, b + 0.1, 0.35, 0.35)); }
-    if (t < 0.4) e = 1;
+    if (t < 2.12) e = 1; else e = Math.max(e, env(t, -1, 2.5, 0.3, 0.38));
     return easeInOutCubic(e) * 128;
   }
   function grain(t) {
@@ -61,7 +60,7 @@ window.EDIT = (() => {
     const r = mulberry32(Math.floor(t * FPS) * 7919 + 13);
     return { o: dark ? 0.16 : 0.07, x: Math.floor(r() * 512), y: Math.floor(r() * 512) };
   }
-  function flash(t) { const f = (a, d, m) => (t >= a && t < a + d ? m * (1 - prog(t, a, a + d)) : 0); return Math.max(f(61.78, 0.2, 0.25), f(66.2, 0.2, 0.2)); }
+  function flash(t) { const f = (a, d, m) => (t >= a && t < a + d ? m * (1 - prog(t, a, a + d)) : 0); return Math.max(f(61.78, 0.2, 0.25), f(66.2, 0.2, 0.2), f(2.12, 0.16, 0.3)); }
 
   // ---------- element states ----------
   function rise(t, a, b, { dy = 50, blur = 8, out = 0.25 } = {}) {
@@ -90,6 +89,10 @@ window.EDIT = (() => {
   const S = (id, st) => (els[id] = st);
   function ui(t, tt) {
     for (const k in els) delete els[k];
+    // typewriter hook on black (user's choice), then «واش متأكد؟» cuts to the teacher
+    S("typeBg", { on: t < 2.12, y: 0, o: 1, blur: 0, s: 1 });
+    [[0.0, "tw1"], [0.36, "tw2"], [0.52, "tw3"], [0.74, "tw4"], [1.22, "tw5"], [1.6, "tw6"]].forEach(([a, id]) => S(id, { on: t >= a - L && t < 2.12, keep: 1, y: 0, o: clamp((t - a + L) * 12), blur: 0, s: 1 }));
+    S("twMk", draw(t, 1.26, 0.3)); S("caret", { on: t < 2.12, y: 0, o: Math.floor(t * 2.4) % 2 ? 0.15 : 1, blur: 0, s: 1 });
     // the secret file: «ملف رقم 03 · الغير»
     { const a = 4.2, b = 7.42, pIn = easeOutExpo(prog(t, a, a + 0.8)), pOut = easeInOutCubic(prog(t, b - 0.4, b));
       S("folder", { on: t >= a && t < b, y: lerp(1100, 0, pIn) + 1200 * pOut, o: 1, blur: 0, s: 0.86, r: -1.5 }); }
@@ -135,6 +138,7 @@ window.EDIT = (() => {
   function zoneAt(t) {
     if (t >= CLIP) return null;
     if (Object.values(CH).some((w) => inW(t, w)) || Object.values(WALL).some((w) => inW(t, w)) || inW(t, SUM)) return null;
+    if (t < 2.12) return null;
     if (t >= 4.0 && t < 7.45) return "folder";
     if (Object.values(BROLL).some((w) => inW(t, w))) return "doc";
     return "full";
