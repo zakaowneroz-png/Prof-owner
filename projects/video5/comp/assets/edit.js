@@ -3,7 +3,10 @@
 // keyhole) + «ختم الحكم» (his answer is stamped on the investigation wall). Hook: an eye through a keyhole, the hole
 // opens on «راك غالط» and the teacher appears. Motion: calm (expo/cubic, damping ≥ 0.8), zooms ≤ 3.5 %.
 window.EDIT = (() => {
-  const FPS = 30, CLIP = 84.03, DUR = 86.4;
+  const FPS = 30, CLIP = 84.03, DUR = 85.967;
+  // v2 cut tightened the pause around «واش» (−0.433 s): the edit keeps v1 times; REMAP maps render time → v1 time
+  const REMAP = [[0, 0], [2.1667, 2.1667], [3.7333, 3.7333], [6.2667, 6.2667], [10.7333, 10.7333], [11.4667, 11.4667], [13.2, 13.4], [13.6667, 14.0667], [16.8667, 17.3], [18.3, 18.7333], [19.8333, 20.2667], [22.3, 22.7333], [25.4667, 25.9], [27.1667, 27.6], [30.7333, 31.1667], [30.9, 31.3333], [37.1667, 37.6], [38.6, 39.0333], [41.7333, 42.1667], [43.6, 44.0333], [44.5667, 45.0], [45.6333, 46.0667], [52.7667, 53.2], [53.6333, 54.0667], [54.3667, 54.8], [66.2, 66.6333], [67.0333, 67.4667], [68.4, 68.8333], [69.5333, 69.9667], [72.8, 73.2333], [77.0333, 77.4667]], NEWEND = 83.6;
+  const toOld = (t) => { if (t >= NEWEND) return t + 0.4333; let i = 0; while (i + 1 < REMAP.length && t >= REMAP[i + 1][0]) i++; return REMAP[i][1] + (t - REMAP[i][0]); };
   const CAPS = window.CAPTIONS || [];
   const L = 2 / FPS;
   const JUMPS = [2.18, 3.73, 6.26, 10.72, 11.46, 13.4, 14.07, 17.31, 18.74, 20.27, 22.74, 25.91, 27.6, 31.16, 31.34, 37.59, 39.01,
@@ -157,7 +160,7 @@ window.EDIT = (() => {
       l1: c.t1.map((s) => wordState(t, s)), l2: c.t2.map((s) => wordState(t, s)) };
   }
   function sceneAt(f) {
-    const tt = f / FPS, t = Math.min(tt, CLIP - 0.001);
+    const tt = toOld(f / FPS), t = Math.min(tt, CLIP - 0.001);
     return { t: tt, foot: footage(tt), broll: broll(tt), key: keyhole(tt), bars: bars(tt), grain: grain(tt), flash: flash(tt), ui: ui(t, tt),
       zone: zoneAt(tt), caps: CAPS.map((c, i) => capState(c, tt, i)) };
   }
