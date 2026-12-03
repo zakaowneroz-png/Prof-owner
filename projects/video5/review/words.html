@@ -1,0 +1,73 @@
+<title>كلمات وجود الغير</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Alexandria:wght@800;900&display=swap">
+<style>
+/* layout: one reading column of numbered lines, each with its own correction field */
+:root{--bg:#F5F3EE;--fg:#0B0B0C;--muted:#6B675F;--card:#FFFFFF;--line:#E2DDD2;--accent:#FFC400;--ok:#1F7A4D;
+--display:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B0B0C;--fg:#F5F3EE;--muted:#A9A6A0;--card:#1E1E21;--line:#2F2F33;--accent:#FFC400;--ok:#5BC98E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B0B0C;--fg:#F5F3EE;--muted:#A9A6A0;--card:#1E1E21;--line:#2F2F33;--accent:#FFC400;--ok:#5BC98E;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--body);direction:rtl}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:900 clamp(28px,6vw,40px)/1.2 var(--display);margin:0 0 6px;text-wrap:balance}
+h1 span{background:linear-gradient(transparent 55%,var(--accent) 55%,var(--accent) 92%,transparent 92%);padding:0 6px}
+.lead{color:var(--muted);margin:0 0 22px}
+h2{font:800 20px/1.3 var(--display);margin:34px 0 12px}
+.list{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.top{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.tc{font:600 13px/1 var(--body);color:var(--muted);direction:ltr;font-variant-numeric:tabular-nums;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.txt{font:600 19px/1.5 var(--body);flex:1;min-width:0}
+.txt mark{background:var(--accent);color:#0B0B0C;border-radius:4px;padding:0 4px}
+.fix{display:flex;gap:8px;align-items:center}
+.fix input{flex:1;min-width:0;font:400 17px/1.4 var(--body);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;direction:rtl}
+.fix input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.st{font:600 13px/1 var(--body);color:var(--ok);min-width:56px}
+textarea{width:100%;box-sizing:border-box;min-height:110px;font:400 17px/1.5 var(--body);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;direction:rtl}
+.bar{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+button{font:700 16px/1 var(--body);background:var(--accent);color:#0B0B0C;border:0;border-radius:999px;padding:12px 22px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+.note{color:var(--muted);font-size:14px}
+</style>
+<div class="wrap">
+<h1>كلمات فيديو <span>وجود الغير</span></h1>
+<p class="lead">كل سطر هو ترجمة كتبان فالفيديو، والكلمة الصفرا هي اللي عليها القلم. إلا كاين غلط، كتب الصحيح فالخانة اللي تحتو، وكيتسجل بوحدو ملي تخرج من الخانة. خلي الخانة خاوية إلا السطر مزيان.</p>
+<p class="note" id="conn">كنتصل باش نحفظ تصحيحاتك…</p>
+<h2>الترجمة (كلامك)</h2><div class="list" id="caps"></div>
+<h2>الكتابة اللي فوق الشاشة</h2><div class="list" id="screen"></div>
+<h2>ملاحظات أخرى (بالثواني)</h2>
+<textarea id="notes" placeholder="مثلاً: 12.5 ث بدّل الصورة · 40 ث الفصل طويل شوية"></textarea>
+<div class="bar"><button id="saveNotes" type="button">حفظ الملاحظات</button><span class="st" id="notesSt"></span></div>
+</div>
+<script id="data" type="application/json">{"caps": [{"id": "c01", "t": 0, "text": "نتا كتظن أنك / كتعرف راسك براسك", "hl": "راسك"}, {"id": "c02", "t": 2.02, "text": "ولكن راك / غالط", "hl": "غالط"}, {"id": "c03", "t": 3.56, "text": "واليوم غادي نبين ليك / علاش فدقيقة وحدة", "hl": "وحدة"}, {"id": "c04", "t": 6.18, "text": "أنا الأستاذ زكريا", "hl": ""}, {"id": "c05", "t": 7.32, "text": "واليوم غنخدمو / أخطر مفهوم", "hl": "أخطر"}, {"id": "c06", "t": 9.38, "text": "من مفاهيم / الوضع البشري", "hl": "البشري"}, {"id": "c07", "t": 10.58, "text": "اللي هو الغير", "hl": "الغير"}, {"id": "c08", "t": 13.1, "text": "واش وجود الغير / ضروري للأنا؟", "hl": "ضروري"}, {"id": "c09", "t": 16.38, "text": "ولا غير ضروري؟", "hl": ""}, {"id": "c10", "t": 17.26, "text": "انقسمو الفلاسفة / وكل واحد والجواب ديالو", "hl": "الفلاسفة"}, {"id": "c11", "t": 20.08, "text": "ديكارت كيقول: / أنا أفكر", "hl": "أفكر"}, {"id": "c12", "t": 21.58, "text": "إذن أنا موجود", "hl": "موجود"}, {"id": "c13", "t": 22.6, "text": "فوجودي أنا / يقيني بديهي", "hl": "يقيني"}, {"id": "c14", "t": 24.46, "text": "ووجود الآخر / ظني قابل للشك", "hl": "ظني"}, {"id": "c15", "t": 27.42, "text": "إلا كنت كنفكر براسي / ما غنحتاجش للآخر", "hl": "للآخر"}, {"id": "c16", "t": 34.22, "text": "ولكن كاين جوج فلاسفة / غيقلبو هاد الشي كامل", "hl": "غيقلبو"}, {"id": "c17", "t": 37.34, "text": "الأول هو / سارتر", "hl": "سارتر"}, {"id": "c18", "t": 38.92, "text": "كيقول ليك مثلاً / إلا كنتي كتطل", "hl": ""}, {"id": "c19", "t": 40.64, "text": "من ثقب باب", "hl": "ثقب"}, {"id": "c20", "t": 42.06, "text": "وجا اللي كتطل عليه / حصّلك", "hl": "حصّلك"}, {"id": "c21", "t": 43.88, "text": "تما غتحس / بالحشمة", "hl": "بالحشمة"}, {"id": "c22", "t": 45.82, "text": "إذن ما يمكنش نعيشو / الأحاسيس والمشاعر", "hl": ""}, {"id": "c23", "t": 49, "text": "إلا بوجود / الآخر", "hl": "الآخر"}, {"id": "c24", "t": 54.66, "text": "أما هيغل / كيقول ليك", "hl": "هيغل"}, {"id": "c25", "t": 56.04, "text": "الوعي خاصو / طرف آخر", "hl": "طرف"}, {"id": "c26", "t": 59.4, "text": "باش يعترف بيه / وبداكشي اللي كدير", "hl": ""}, {"id": "c27", "t": 77.38, "text": "كتب ليا فالكومنتير / الغير", "hl": "الغير"}, {"id": "c28", "t": 78.92, "text": "ولا مفهوم الغير", "hl": ""}, {"id": "c29", "t": 79.92, "text": "وغادي نصيفط ليك / الملخص الشامل", "hl": "الملخص"}, {"id": "c30", "t": 82.36, "text": "اللي غيعاونك / نهار الوطني", "hl": "الوطني"}], "screen": [{"id": "s01", "t": 8.1, "text": "الملف: ملف رقم 02 · الغير · سرّي · المحور الأول · وجود الغير", "hl": ""}, {"id": "s02", "t": 11.4, "text": "فصل: المحور 01 · وجود الغير", "hl": ""}, {"id": "s03", "t": 30.9, "text": "الحيط: الجواب 01 · ديكارت: وجود الغير… · ختم «غير ضروري»", "hl": ""}, {"id": "s04", "t": 50.2, "text": "الحيط: الجواب 02 · سارتر: وجود الغير… · ختم «ضروري كوسيط» + «= كوسيلة»", "hl": ""}, {"id": "s05", "t": 61.8, "text": "الحيط: الجواب 03 · هيغل: وجود الغير… · السيد ⇄ العبد · ختم «ضروري»", "hl": ""}, {"id": "s06", "t": 66.5, "text": "الخلاصة: وجود الغير: الجواب · ديكارت غير ضروري · هيغل ضروري · سارتر ضروري كوسيط = كوسيلة · ولكن غير ضروري كذات واعية وعاقلة", "hl": ""}, {"id": "s07", "t": 80.8, "text": "شارة: الملخص الشامل للوطني", "hl": ""}]}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const fmt=t=>t.toFixed(1)+' s';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null;const inputs={};
+function build(list,el){for(const r of list){const row=document.createElement('div');row.className='row';
+ let t=esc(r.text);if(r.hl)t=t.replace(esc(r.hl),'<mark>'+esc(r.hl)+'</mark>');
+ row.innerHTML='<div class="top"><span class="tc">'+fmt(r.t)+'</span><span class="txt">'+t+'</span></div><div class="fix"><input id="in-'+r.id+'" type="text" placeholder="التصحيح (إلا كان)" aria-label="تصحيح السطر '+fmt(r.t)+'"><span class="st" id="st-'+r.id+'"></span></div>';
+ el.appendChild(row);const inp=row.querySelector('input');inputs[r.id]=inp;
+ try{const v=localStorage.getItem('fix5-'+r.id);if(v)inp.value=v}catch(e){}
+ inp.addEventListener('change',()=>save(r,inp.value));}}
+build(D.caps,document.getElementById('caps'));build(D.screen,document.getElementById('screen'));
+async function save(r,v){const st=document.getElementById('st-'+r.id);try{localStorage.setItem('fix5-'+r.id,v)}catch(e){}
+ if(!db){st.textContent='محفوظ هنا';return}
+ st.textContent='كنحفظ…';
+ try{await db.doc('fixes/'+r.id).set({t:r.t,original:r.text,fix:v.trim()});st.textContent=v.trim()?'تسجّل':'تمسح'}catch(e){st.textContent='ما تسجلش'}}
+document.getElementById('saveNotes').addEventListener('click',async()=>{const v=document.getElementById('notes').value,st=document.getElementById('notesSt');
+ try{localStorage.setItem('fix5-notes',v)}catch(e){}
+ if(!db){st.textContent='محفوظ هنا';return}
+ st.textContent='كنحفظ…';try{await db.doc('fixes/notes').set({notes:v});st.textContent='تسجّل'}catch(e){st.textContent='ما تسجلش'}});
+try{const v=localStorage.getItem('fix5-notes');if(v)document.getElementById('notes').value=v}catch(e){}
+(async()=>{const conn=document.getElementById('conn');
+ try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db){conn.textContent='التصحيحات كتتحفظ غير فهاد الجهاز. ملي تسالي، قول ليا «ساليت» فالمحادثة.';return}
+ conn.textContent='التصحيحات كتوصلني مباشرة ملي تكتبها.';
+ const timer=setTimeout(()=>{},10000);
+ db.collection('fixes').onSnapshot(s=>{clearTimeout(timer);for(const d of s.docs){const x=d.data();
+  if(d.id==='notes'){const n=document.getElementById('notes');if(document.activeElement!==n&&x.notes)n.value=x.notes;continue}
+  const inp=inputs[d.id];if(inp&&document.activeElement!==inp&&x.fix!==undefined)inp.value=x.fix}},()=>clearTimeout(timer));
+})();
+</script>
