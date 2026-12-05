@@ -1,0 +1,33 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="doc.css">
+<style>
+.wallA{position:absolute;inset:0}
+.charcoal{background:#18181a;background-image:radial-gradient(ellipse at 50% 38%,rgba(255,230,170,.16),transparent 60%),radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:auto,9px 9px}
+.greenw{background:radial-gradient(ellipse at 50% 40%,#1b5a44,#0F3B2C 55%,#081f17)}
+.inside{background:#bfa77b;background-image:linear-gradient(175deg,#cdb68a,#a98f63)}
+.tape{position:absolute;width:120px;height:38px;background:rgba(245,240,220,.75);z-index:6}
+.note2{position:absolute;z-index:3;background:#f5f3ee;color:#0b0b0c;font:800 34px Alex;padding:18px 22px;box-shadow:0 10px 20px rgba(0,0,0,.45);line-height:1.35}
+.me .ph{background-position:50% 22%}
+</style></head><body>
+<h1>المرحلة 2: <span>شكل حيط التحقيق</span> (كيتبنى مع كل جواب، وفالخلاصة كيبان كامل)</h1>
+<div class="row" id="row"></div>
+<script>
+const opts=[
+ {n:1,t:'حيط أسود بضوء خافت',s:'لون الاستوديو، راقي وهادئ للعين',bg:'charcoal',fix:'pin',note:'ضوء خافت فالوسط، بطاقات بيضاء، خيوط صفرا. أهدأ خيار.'},
+ {n:2,t:'حيط الفلّين (كلاسيكي)',s:'بحال أفلام التحقيق',bg:'cork',fix:'pin',note:'دافي ومعروف، ولكن فيه تفاصيل كثيرة شوية.'},
+ {n:3,t:'داخل الملف المفتوح',s:'الحيط هو الملف نفسو',bg:'inside',fix:'tape',note:'كيربط مع الفكرة 1: الملف كيتحل وكنلقاو فيه الحيط.'},
+ {n:4,t:'حيط أخضر الهوية',s:'بلون القناة الأخضر الغامق',bg:'greenw',fix:'pin',note:'كيبان من الهوية البصرية ديالك، ولكن أقل «وثائقي».'}];
+const P=(cls,x,y,w,h,r,img,nm,fix)=>`<div class="clip ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg)"><div class="ph doc" style="background-image:url(img/${img})"></div><div class="nm">${nm}</div></div>`+
+ (fix=='pin'?`<div class="pin" style="left:${x+w/2-13}px;top:${y+6}px"></div>`:`<div class="tape" style="left:${x+w/2-60}px;top:${y-14}px;transform:rotate(${r*2}deg)"></div>`);
+document.getElementById('row').innerHTML=opts.map(o=>`<div class="opt"><div class="lab"><b>${o.n}</b><div>${o.t}<small>${o.s}</small></div></div>
+<div class="wrap"><div class="f bars"><div class="wallA ${o.bg} doc"></div>
+<svg class="str" style="z-index:2" viewBox="0 0 1080 1920"><g stroke="#FFC400" stroke-width="5" fill="none" stroke-linecap="round"><path d="M540 700 Q400 560 260 470"/><path d="M540 700 Q690 560 820 480"/><path d="M540 860 Q420 1050 280 1200"/><path d="M540 860 Q680 1060 800 1200"/></g></svg>
+<div class="qcard" style="left:230px;right:230px;top:640px">واش نقدرو نعرفو الغير؟</div>
+${o.fix=='pin'?'<div class="pin" style="left:527px;top:650px"></div>':'<div class="tape" style="left:480px;top:622px"></div>'}
+${P('',90,300,260,320,-5,'malebranche.jpg','مالبرانش',o.fix)}
+${P('',730,320,260,320,4,'sartre.jpg','سارتر',o.fix)}
+${P('',130,1120,260,320,3,'merleau.jpg','ميرلوبونتي',o.fix)}
+${P('me',690,1110,280,340,-3,'raw38.png','الأستاذ',o.fix)}
+<div class="note2" style="left:120px;top:1500px;transform:rotate(-2deg)">إسقاط فرضيات</div>
+<div class="note2" style="left:640px;top:1520px;transform:rotate(2deg)">كموضوع، ماشي كذات</div>
+<div class="vig"></div><div class="grain"></div></div></div><div class="note">${o.note}</div></div>`).join('');
+</script></body></html>

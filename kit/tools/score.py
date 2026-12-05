@@ -102,6 +102,10 @@ def score(dur, chapters, end):
     return reverb(out * fade)
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--thud":                      # ختم/بطاقة كتطيح: ضربة ناعمة منخفضة
+        n = int(0.35 * SR); x = np.arange(n) / SR
+        th = np.sin(2 * np.pi * (70 + 60 * np.exp(-x * 40)) * x) * np.exp(-x * 18) + lp(rng.standard_normal(n), 900) * np.exp(-x * 60) * 0.5
+        write(sys.argv[2], reverb(th, 0.8, 0.2)); sys.exit()
     if sys.argv[1] == "--air":
         write(sys.argv[2], reverb(air(), 1.2, 0.25)); sys.exit()
     DUR = float(os.environ.get("DUR", 60))

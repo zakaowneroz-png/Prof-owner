@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>معرفة الغير · Prof Zakaria Faykhi</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/kit.js"></script>
+    <script src="assets/edit.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
+      .layer { position: absolute; inset: 0; overflow: hidden; }
+      .el { position: absolute; }
+      #footBox { position: absolute; inset: 0; overflow: hidden; }
+      #foot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 700px; }
+      .shot { background-size: cover; background-position: center; transform-origin: 50% 45%; }
+      /* بطاقات الفصول */
+      .chap { background: #050505; }
+      .chap .k { position: absolute; top: 470px; left: 0; right: 0; text-align: center; font: 600 40px var(--font-caption); color: var(--text-2); letter-spacing: 6px; }
+      .chap .pol { left: 355px; top: 580px; width: 370px; height: 460px; }
+      .chap .t { position: absolute; top: 1110px; left: 0; right: 0; text-align: center; font: 900 120px var(--font-title); color: var(--paper); }
+      .chap .l { position: absolute; top: 1290px; left: 460px; width: 160px; height: 5px; background: var(--accent); transform-origin: 100% 50%; }
+      /* بولارويد */
+      .pol { position: absolute; background: #F2EFE6; padding: 16px 16px 64px; box-shadow: 0 16px 34px rgba(0,0,0,.55); }
+      .pol .ph { width: 100%; height: 100%; background-size: cover; background-position: 50% 25%; }
+      .pol .nm { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font: 800 36px var(--font-title); color: #1a140c; }
+      .pin { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe27a, #c79400); box-shadow: 0 4px 6px rgba(0,0,0,.5); left: 50%; top: 8px; margin-left: -13px; z-index: 2; }
+      /* الحيط */
+      .wall { background: #17171a; background-image: radial-gradient(ellipse 70% 45% at 50% 40%, rgba(255,226,160,.17), transparent 70%), radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px); background-size: auto, 9px 9px; }
+      .wall .in { position: absolute; inset: 0; transform-origin: 50% 42%; }
+      .qcard { background: #F5F3EE; color: #0b0b0c; font: 900 62px/1.3 var(--font-title); text-align: center; padding: 42px 30px; box-shadow: 0 16px 34px rgba(0,0,0,.55); }
+      .slot { width: 250px; height: 300px; border: 4px dashed rgba(245,243,238,.28); display: grid; place-items: center; font: 900 110px var(--font-title); color: rgba(245,243,238,.2); }
+      .note { background: #F5F3EE; color: #0b0b0c; font: 800 30px/1.3 var(--font-title); padding: 14px 20px; box-shadow: 0 10px 20px rgba(0,0,0,.45); white-space: nowrap; }
+      .thing { border: 7px solid #F5F3EE; color: #F5F3EE; font: 900 78px var(--font-title); padding: 0 30px; border-radius: 12px; background: rgba(0,0,0,.35); }
+      svg.str { position: absolute; inset: 0; overflow: visible; }
+      svg.str path { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; }
+      /* الملف السري */
+      .dossier { left: 80px; right: 80px; top: 1060px; height: 640px; border-radius: 6px 26px 6px 6px; background: linear-gradient(170deg, #d6c296, #b89f72); box-shadow: 0 30px 60px rgba(0,0,0,.55); }
+      .dossier .tab { position: absolute; top: -46px; right: 60px; width: 300px; height: 56px; background: #cdb88c; border-radius: 14px 14px 0 0; }
+      .dossier .no { position: absolute; top: 56px; right: 60px; font: 900 44px var(--font-title); color: #2a2116; }
+      .dossier .ttl { position: absolute; top: 124px; right: 60px; font: 900 76px var(--font-title); color: #1a140c; }
+      .dossier .line { position: absolute; right: 60px; width: 420px; height: 10px; border-radius: 5px; background: rgba(42,33,22,.22); }
+      .stamp { border: 8px solid #a3221b; color: #a3221b; font: 900 80px var(--font-title); padding: 4px 34px; border-radius: 12px; letter-spacing: 4px; }
+      .tag { background: #F5F3EE; color: #0b0b0c; font: 900 58px var(--font-title); padding: 12px 30px; box-shadow: 0 10px 22px rgba(0,0,0,.55); }
+      .card { background: rgba(245,243,238,.96); color: #0b0b0c; border-radius: 18px; padding: 26px 40px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+      .card .r { font: 800 50px/1.5 var(--font-title); display: flex; justify-content: space-between; gap: 40px; position: relative; }
+      .card .r b { font-weight: 900; }
+      .card .r.ok b { background: var(--accent); padding: 0 14px; border-radius: 8px; }
+      .xline { position: absolute; left: 0; width: 290px; height: 7px; background: #a3221b; top: 52%; transform-origin: 100% 50%; border-radius: 4px; }
+      /* الكتابة */
+      #caps .cap { position: absolute; left: 60px; right: 60px; top: 1400px; text-align: center; text-shadow: var(--cap-edge), 0 2px 18px rgba(0,0,0,.55); }
+      .cap .ln { display: block; font: 700 58px/1.42 var(--font-caption); color: var(--paper); text-wrap: balance; }
+      .cap .y { font: 900 66px var(--font-title); color: var(--accent); }
+      /* فوق كلشي: حبيبات + أشرطة */
+      #vig { background: radial-gradient(ellipse 85% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+      .bar { position: absolute; left: 0; right: 0; height: 150px; background: #000; }
+      #end { background: #050505; }
+      #end .h { position: absolute; top: 1420px; left: 0; right: 0; text-align: center; font: 800 46px var(--font-title); color: var(--paper); direction: ltr; }
+      #end .h small { display: block; font: 600 34px var(--font-caption); color: var(--text-2); direction: rtl; margin-top: 14px; }
+      .cmt { left: 140px; right: 140px; top: 210px; text-align: center; font: 800 46px var(--font-title); color: #0b0b0c; background: var(--paper); border-radius: 999px; padding: 18px 30px; box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+      .cmt b { background: var(--accent); padding: 0 16px; border-radius: 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="86.6" data-width="1080" data-height="1920">
+      <div id="footBox"><video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="83.73" data-has-audio="true" playsinline></video></div>
+
+      <div id="shPierrot1" class="layer shot" style="background-image:url(assets/img/pierrot.jpg);background-position:50% 24%"></div>
+      <div id="shCave" class="layer shot" style="background-image:url(assets/img/cave.jpg);background-position:42% 45%"></div>
+      <div id="shPierrot2" class="layer shot" style="background-image:url(assets/img/pierrot.jpg);background-position:50% 30%">
+        <div id="tag1" class="el tag" style="left:110px;top:560px">ضريف؟</div>
+        <div id="tag2" class="el tag" style="left:620px;top:760px">قبيح؟</div>
+        <div id="tag3" class="el tag" style="left:300px;top:990px">كيضحك؟</div>
+      </div>
+      <div id="shRain" class="layer shot" style="background-image:url(assets/img/rain.jpg);background-position:58% 55%"></div>
+      <div id="shPierrot3" class="layer shot" style="background-image:url(assets/img/pierrot.jpg);background-position:50% 22%"></div>
+
+      <!-- الملف السري -->
+      <div id="dossier" class="el dossier" style="top:1130px"><div class="tab"></div>
+        <div class="no">ملف رقم <span style="direction:ltr;unicode-bidi:isolate">03</span></div><div class="ttl">معرفة الغير</div>
+        <div class="line" style="top:260px"></div><div class="line" style="top:300px;width:340px"></div><div class="line" style="top:340px;width:380px"></div>
+        <div id="dClip" class="pol" style="left:60px;top:60px;width:300px;height:390px"><div class="ph" style="background-image:url(assets/img/pierrot.jpg);background-position:50% 15%"></div><div class="nm">القضية</div></div>
+        <div id="dStamp" class="el stamp" style="right:120px;top:410px">سرّي</div>
+      </div>
+
+      <!-- حيط السؤال -->
+      <div id="wallQ" class="layer wall"><div class="in">
+        <div id="qCard" class="el qcard" style="left:230px;right:230px;top:820px">واش نقدرو نعرفو الغير؟</div>
+        <div id="qPin" class="pin" style="left:540px;top:830px"></div>
+        <div id="slot1" class="el slot" style="left:70px;top:330px">؟</div>
+        <div id="slot2" class="el slot" style="left:415px;top:260px">؟</div>
+        <div id="slot3" class="el slot" style="left:760px;top:330px">؟</div>
+      </div></div>
+
+      <!-- أنا / الغير -->
+      <div id="wallPair" class="layer wall"><div class="in">
+        <svg class="str" width="1080" height="1920"><path id="pairStr" pathLength="1" d="M330 760 Q540 690 760 760"/></svg>
+        <div id="pMe" class="pol" style="left:70px;top:600px;width:420px;height:520px"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/me.jpg)"></div><div class="nm">الأنا</div></div>
+        <div id="pOther" class="pol" style="left:590px;top:600px;width:420px;height:520px"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/pierrot.jpg);background-position:50% 12%"></div><div class="nm">الغير</div></div>
+        <div id="thing1" class="el thing" style="left:150px;top:1160px">شيء</div>
+        <div id="thing2" class="el thing" style="left:680px;top:1160px">شيء</div>
+      </div></div>
+
+      <div id="shRenoir" class="layer shot" style="background-image:url(assets/img/renoir.jpg);background-position:40% 45%"></div>
+
+      <!-- الخلاصة: الحيط كامل -->
+      <div id="wallFull" class="layer wall"><div class="in">
+        <svg class="str" width="1080" height="1920"><path id="wStr" pathLength="1" d="M195 280 Q330 520 540 720 M540 210 L540 720 M885 280 Q750 520 540 720 M300 1000 Q540 940 780 1000"/></svg>
+        <div id="wMal" class="pol" style="left:70px;top:260px;width:250px;height:310px"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/malebranche.jpg)"></div><div class="nm">مالبرانش</div></div>
+        <div id="wMer" class="pol" style="left:415px;top:190px;width:250px;height:310px"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/merleau.jpg)"></div><div class="nm">ميرلوبونتي</div></div>
+        <div id="wSar" class="pol" style="left:760px;top:260px;width:250px;height:310px"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/sartre.jpg)"></div><div class="nm">سارتر</div></div>
+        <div id="wQ" class="el qcard" style="left:230px;right:230px;top:640px">واش نقدرو نعرفو الغير؟</div>
+        <div id="wMe" class="pol" style="left:150px;top:960px;width:250px;height:310px"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/me.jpg)"></div><div class="nm">الأنا</div></div>
+        <div id="wOther" class="pol" style="left:680px;top:960px;width:250px;height:310px"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/pierrot.jpg);background-position:50% 12%"></div><div class="nm">الغير</div></div>
+        <div id="wN1" class="el note" style="left:40px;top:590px;rotate:-3deg">إسقاط</div>
+        <div id="wN2" class="el note" style="left:850px;top:590px;rotate:3deg">موضوع</div>
+        <div id="wN3" class="el note" style="left:410px;top:1060px">الحوار</div>
+      </div></div>
+
+      <!-- بطاقات الفصول -->
+      <div id="chap1" class="layer chap"><div id="c1k" class="k">الجواب الأول</div>
+        <div id="c1p" class="pol" style="left:355px;top:580px;width:370px;height:460px"><div class="ph" style="background-image:url(assets/img/malebranche.jpg)"></div></div>
+        <div id="c1t" class="t">مالبرانش</div><div id="c1l" class="l"></div></div>
+      <div id="chap2" class="layer chap"><div id="c2k" class="k">الجواب الثاني</div>
+        <div id="c2p" class="pol" style="left:355px;top:580px;width:370px;height:460px"><div class="ph" style="background-image:url(assets/img/sartre.jpg)"></div></div>
+        <div id="c2t" class="t">سارتر</div><div id="c2l" class="l"></div></div>
+      <div id="chap3" class="layer chap"><div id="c3k" class="k">الجواب الثالث</div>
+        <div id="c3p" class="pol" style="left:355px;top:580px;width:370px;height:460px"><div class="ph" style="background-image:url(assets/img/merleau.jpg)"></div></div>
+        <div id="c3t" class="t">ميرلوبونتي</div><div id="c3l" class="l"></div></div>
+
+      <!-- بطاقة سارتر -->
+      <div id="objCard" class="el card" style="left:150px;right:150px;top:230px">
+        <div id="obj1" class="r ok"><span>كموضوع</span><b>ممكنة</b></div>
+        <div id="obj2" class="r"><span>كذات واعية</span><b>ممكنة</b><i id="objX" class="xline"></i></div>
+      </div>
+      <div id="cmt" class="el cmt">كتب ليا <b>الغير</b> فالتعليقات</div>
+
+      <div id="caps" class="layer"></div>
+
+      <div id="end" class="layer">
+        <div id="eDos" class="el dossier" style="top:640px;height:620px"><div class="tab"></div>
+          <div class="no">ملف رقم <span style="direction:ltr;unicode-bidi:isolate">03</span></div><div class="ttl">معرفة الغير</div>
+          <div class="line" style="top:280px"></div><div class="line" style="top:320px;width:340px"></div>
+          <div id="eStamp" class="el stamp" style="left:110px;top:400px">يتبع…</div></div>
+        <div id="eHandle" class="el h">@zakaria.faykhi<small>احفظ الفيديو وتابع باش يوصلك الملف الجاي</small></div>
+      </div>
+
+      <div id="vig" class="layer"></div>
+      <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const blurF = (b) => (b > 0.2 ? `blur(${b.toFixed(2)}px)` : "none");
+      const FACES = ['900 66px "Alexandria"', '800 40px "Alexandria"', '700 58px "Plex Arabic"', '600 40px "Plex Arabic"'];
+      Promise.all(FACES.map((f) => document.fonts.load(f, "معرفة الغير 03"))).then(() => document.fonts.ready).then(() => {
+        const E = window.EDIT;
+        const fmt = (s) => s.split(" ").map((w) => w.startsWith("*") ? `<span class="y">${w.slice(1).replace(/_/g, " ")}</span>` : w).join(" ");
+        const caps = E.CAPS.map((c) => { const el = document.createElement("div"); el.className = "cap";
+          el.innerHTML = `<span class="ln">${fmt(c[0])}</span>` + (c[2] ? `<span class="ln">${fmt(c[2])}</span>` : "");
+          $("caps").appendChild(el); const ls = el.querySelectorAll(".ln"); return { el, l1: ls[0], l2: ls[1] }; });
+        const paint = (id, st) => { const el = $(id); if (!el) return;
+          if (st.on === undefined) { if (el.tagName === "path") el.style.strokeDashoffset = (1 - st.p).toFixed(4); else el.style.transform = `scaleX(${st.p})`; return; }
+          el.style.display = st.on ? "" : "none"; if (!st.on) return;
+          Object.assign(el.style, { translate: `0px ${(st.y || 0).toFixed(2)}px`, opacity: st.o, filter: blurF(st.blur || 0), scale: `${st.s ?? 1}`, rotate: `${(st.r || 0).toFixed(2)}deg` }); };
+        function render(f) {
+          const S = E.sceneAt(f);
+          $("foot").style.scale = S.tz;
+          $("footBox").style.display = S.t < E.CLIP ? "" : "none";
+          for (const s of S.shots) { const el = $(s.id); el.style.display = s.o > 0.001 ? "" : "none"; el.style.opacity = s.o; el.style.scale = s.k; }
+          for (const c of S.chaps) { const el = $(c.id); el.style.display = c.o > 0.001 ? "" : "none"; el.style.opacity = c.o; }
+          for (const w of S.walls) { const el = $(w.id); el.style.display = w.o > 0.001 ? "" : "none"; el.style.opacity = w.o; el.querySelector(".in").style.scale = w.k; }
+          for (const id in S.ui) paint(id, S.ui[id]);
+          const en = S.ui.end; $("end").style.display = en.on ? "" : "none"; $("end").style.opacity = en.o;
+          S.caps.forEach((c, i) => { const D = caps[i]; D.el.style.display = c.on ? "" : "none"; if (!c.on) return;
+            D.el.style.opacity = c.o; D.el.style.top = S.capTop + "px";
+            const pl = (el, s) => { if (!el || !s) return; Object.assign(el.style, { opacity: s.o, translate: `0px ${s.y.toFixed(2)}px`, filter: blurF(s.blur) }); };
+            pl(D.l1, c.l1); pl(D.l2, c.l2); });
+        }
+        const tl = gsap.timeline({ paused: true }), proxy = { f: 0 }, FR = Math.round(E.DUR * E.FPS);
+        tl.to(proxy, { f: FR, duration: E.DUR, ease: "none", onUpdate: () => render(Math.min(FR - 1, Math.round(proxy.f))) }, 0);
+        render(0);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>

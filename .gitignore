@@ -22,3 +22,7 @@ projects/*/audio/sfx/
 *.wav
 projects/*/takes/*.mp4
 projects/*/raw/
+projects/*/comp/assets/media/
+projects/*/audio/*.wav
+projects/*/comp/node_modules/
+projects/*/boards/img/raw*.png

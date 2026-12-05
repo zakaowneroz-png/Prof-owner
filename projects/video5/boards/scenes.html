@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="doc.css">
+<style>.tag{position:absolute;z-index:8;background:#f5f3ee;color:#0b0b0c;font:800 44px Alex;padding:10px 24px;box-shadow:0 8px 16px rgba(0,0,0,.5)}
+.name{position:absolute;right:60px;top:200px;z-index:21;font:600 30px Plex;color:#A9A6A0;letter-spacing:3px}
+.name b{display:block;font:900 64px Alex;color:#F5F3EE;letter-spacing:0}
+.charcoal{position:absolute;inset:0;background:#18181a;background-image:radial-gradient(ellipse at 50% 38%,rgba(255,230,170,.16),transparent 60%)}</style></head><body>
+<h1 id="h"></h1><div class="row" id="row"></div>
+<script>
+const B={
+mal:{h:'المرحلة 4أ: <span>مشهد مالبرانش</span> «مجرد إسقاط فرضيات… ضريف؟ قبيح؟ كيضحك؟»',o:[
+ {t:'المرآة',s:'«نرسيس» كارافاجو',img:'narcissus.jpg',pos:'50% 50%',sub:'داكشي اللي كنحسو بيه<br>كنديرو <span class="y">إسقاط</span> على الآخر',note:'كنشوفو فالآخر غير راسنا.'},
+ {t:'كهف أفلاطون',s:'ظلال على الحيط',img:'cave.jpg',pos:'45% 50%',sub:'مجرد <span class="y">إسقاط</span> فرضيات',note:'ما كنشوفوش الآخر، كنشوفو الظلال اللي كنصاوبو.'},
+ {t:'بطاقات على «بييرو»',s:'الفرضيات كتلصق عليه',img:'pierrot.jpg',pos:'50% 18%',tags:[['ضريف؟',120,620,-6],['قبيح؟',640,760,5],['كيضحك؟',300,1000,-3]],sub:'غير كتقول: واقيلا…',note:'كل «واقيلا» = ورقة كتلصق على صاحبك. بسيط وواضح.'},
+ {t:'من الظهر',s:'«داخل» ديال هامرسهوي',img:'hammershoi.jpg',pos:'50% 50%',sub:'أي أنك <span class="y">مستحيل</span> تعرف الآخر',note:'ما كنشوفوش الوجه: كنخمنو فقط. هادئ بزاف.'}]},
+sar:{h:'المرحلة 4ب: <span>مشهد سارتر</span> «ممكنة كموضوع… وغير ممكنة كذات واعية»',o:[
+ {t:'بطاقة «موضوع»',s:'قياسات على صاحبك',img:'pierrot.jpg',pos:'50% 18%',tags:[['الطول ✓',110,560,-4],['اللون ✓',650,700,4],['الشكل ✓',150,880,-2],['شنو كيحس؟ ✗',520,1080,3]],sub:'ممكنة <span class="y">كموضوع</span>',note:'كنعرفو غير الظاهر: الشكل، اللون، الطول… والداخل لا.'},
+ {t:'زنقة باريس',s:'كايبوت: ناس بحال أشكال',img:'rain.jpg',pos:'60% 50%',sub:'كنعرفو <span class="y">الشكل</span> واللون والطول',note:'الناس كيدوزو قدامنا بحال أشياء.'},
+ {t:'الظهر من جديد',s:'هامرسهوي',img:'hammershoi.jpg',pos:'50% 50%',sub:'وغير ممكنة <span class="y">كذات</span> واعية',note:'كتربط مع مالبرانش، ولكن تكرار.'},
+ {t:'سارتر نفسو',s:'بورتري + الاسم',img:'sartre.jpg',pos:'50% 30%',name:'سارتر',sub:'ممكنة <span class="y">كموضوع</span>',note:'كنقدمو الشاهد التاني بوجهو واسمو.'}]},
+mer:{h:'المرحلة 4ج: <span>مشهد ميرلوبونتي</span> «التواصل والحوار كيكسرو النظرة التشييئية»',o:[
+ {t:'العناق',s:'«عودة الابن» رامبرانت',img:'prodigal.jpg',pos:'35% 55%',sub:'التواصل <span class="y">والحوار</span>',note:'الانفتاح والعاطفة: أقوى صورة للخلاصة.'},
+ {t:'جوج قدام القمر',s:'فريدريش',img:'twomen.jpg',pos:'55% 50%',sub:'كينفتحو على <span class="y">بعضياتهم</span>',note:'هادئة وعميقة: جوج كيشوفو نفس الحاجة.'},
+ {t:'الحديث',s:'«غداء» رونوار',img:'renoir.jpg',pos:'40% 50%',sub:'كيعرفو بعضياتهم <span class="y">معرفة حقيقية</span>',note:'ناس كيتهضرو وكيضحكو بالصح.'},
+ {t:'خيط بين جوج صور',s:'على حيط التحقيق',wall:1,sub:'كيكسرو النظرة <span class="y">التشييئية</span>',note:'الخيط الأصفر كيربط صورتك بصورة صاحبك.'}]}};
+const k=location.hash.slice(1)||'mal', D=B[k];
+document.getElementById('h').innerHTML=D.h;
+document.getElementById('row').innerHTML=D.o.map((o,i)=>`<div class="opt"><div class="lab"><b>${i+1}</b><div>${o.t}<small>${o.s}</small></div></div>
+<div class="wrap"><div class="f bars">${o.wall?`<div class="charcoal"></div>
+<svg class="str" style="z-index:2" viewBox="0 0 1080 1920"><path d="M330 900 Q540 820 750 900" stroke="#FFC400" stroke-width="6" fill="none"/></svg>
+<div class="clip" style="left:110px;top:720px;width:330px;height:400px;transform:rotate(-4deg)"><div class="ph doc" style="background-image:url(img/raw38.png);background-position:50% 22%"></div><div class="nm">أنا</div></div>
+<div class="clip" style="left:640px;top:720px;width:330px;height:400px;transform:rotate(4deg)"><div class="ph doc" style="background-image:url(img/pierrot.jpg);background-position:50% 15%"></div><div class="nm">الغير</div></div>`
+:`<div class="img doc" style="inset:0;background-image:url(img/${o.img});background-position:${o.pos}"></div>`}
+${(o.tags||[]).map(g=>`<div class="tag" style="left:${g[1]}px;top:${g[2]}px;transform:rotate(${g[3]}deg)">${g[0]}</div>`).join('')}
+${o.name?`<div class="name">الشاهد التاني<b>${o.name}</b></div>`:''}
+<div class="vig"></div><div class="grain"></div><div class="sub">${o.sub}</div></div></div><div class="note">${o.note}</div></div>`).join('');
+</script></body></html>
