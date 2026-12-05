@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render AchrafMap out/achraf-map.mp4 --gl=swangle --concurrency=1 --timeout=120000"
+    "render": "remotion render AchrafMap out/achraf-map.mp4 --gl=swangle --concurrency=1 --timeout=120000",
+    "render:3d": "remotion render AchrafMap3D out/achraf-map-3d.mp4 --gl=swangle --concurrency=1 --timeout=180000"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",
