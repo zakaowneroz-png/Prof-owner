@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تصحيح كلمات الريل</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ وعملي، ورقة تصحيح الأستاذ
+   IDEA: ورقة التحرير: كل سطر جملة من الريل، وخانة قلم التصحيح حداها
+   PICTURE: لائحة الجمل نفسها، الكلمة المهمة بخط القلم الأصفر
+   COLOUR and TYPE: أسود الاستوديو، أبيض الورق، أصفر القلم #FFC400؛ Alexandria للعناوين، IBM Plex Sans Arabic للنص
+   LAYOUT: عنوان صغير، ثم اللائحة فعمود واحد، وزر النسخ ثابت لتحت */
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EE,#0B0B0C);--ink:light-dark(#0B0B0C,#F5F3EE);--card:light-dark(#fff,#1E1E21);--line:light-dark(#dcd8cf,#2F2F33);--mute:light-dark(#6b6862,#A9A6A0);--y:#FFC400}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px);max-width:900px;margin:0 auto}
+h1{font:900 clamp(30px,5vw,44px)/1.1 Alexandria,sans-serif;margin:0 0 10px}
+.lead{color:var(--mute);margin:0 0 24px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;padding:16px 0;border-top:1px solid var(--line)}
+.t{font:800 15px Alexandria;color:var(--mute);direction:ltr;text-align:right;padding-top:6px;white-space:nowrap}
+.cur{font:600 19px/1.5 "IBM Plex Sans Arabic"}
+.cur mark{background:linear-gradient(transparent 18%,var(--y) 18%,var(--y) 92%,transparent 92%);color:#0b0b0c;padding:0 6px;font-weight:600}
+.fix{grid-column:2;display:flex;gap:8px;flex-wrap:wrap}
+.fix input{flex:1 1 240px;font:16px "IBM Plex Sans Arabic";padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.fix input:focus{outline:none;border-color:var(--y)}
+.row.ch .fix input{border-color:var(--y)}
+.hint{grid-column:2;font-size:13px;color:var(--mute)}
+.bar{position:fixed;inset:auto 0 0 0;background:var(--card);border-top:1px solid var(--line);padding:14px max(5vw,16px);display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+button{font:800 17px Alexandria;background:var(--y);color:#0b0b0c;border:0;border-radius:14px;padding:12px 26px;min-height:48px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#n{color:var(--mute);font-size:15px}
+#out{width:100%;max-width:900px;margin:0 auto;display:none;font:15px/1.6 "IBM Plex Sans Arabic";padding:12px;border-radius:12px;border:2px solid var(--y);background:var(--card);color:var(--ink);min-height:120px}
+</style></head><body>
+<div class="band"><h1>تصحيح كلمات الريل: معرفة الغير</h1>
+<p class="lead">كل سطر هو جملة كما كتبان فالفيديو (المسودة 3). الكلمة اللي تحتها خط أصفر هي اللي كتبان بالأصفر. صحح فالخانة غير الجمل اللي فيها غلط، ومن بعد ضغط «نسخ التصحيحات» ولصقهم ليا فالمحادثة. لكتابة كلمة بالأصفر حط قبلها نجمة *.</p>
+<div id="list"></div><textarea id="out" readonly></textarea></div>
+<div class="bar"><span id="n">ما كاين حتى تصحيح</span><button id="copy" type="button">نسخ التصحيحات</button></div>
+<script>
+{
+const D=[[0.0, "صاحبك اللي ديما كتشوفو", "*فرحان وضاحك…"], [2.12, "واش متأكد", "بالصح هو *فرحان؟"], [4.16, "هادا المحور التالت", "من مفهوم الغير"], [6.54, "اللي هو *معرفة_الغير", ""], [7.56, "والإشكال ديالو:", "هل معرفة الغير *ممكنة؟"], [10.08, "واش بالصح كنقدرو", "نعرفو الآخر على *حقيقتو؟"], [12.66, "عندنا تلاتة ديال الأجوبة", "واحد خصك تعقل *عليه"], [17.66, "اللي هو مجرد", "*إسقاط فرضيات"], [19.56, "أي أنك *مستحيل", "تعرف الآخر"], [21.5, "غير كتقول: واقيلا…", ""], [24.96, "داكشي اللي كنحسو بيه", "كنديرو *إسقاط على الآخر"], [29.54, "وكيقولك معرفة الغير ممكنة", "*كشيء ولا كموضوع"], [32.98, "يعني كنعرفو", "*الشكل واللون والطول"], [34.94, "وبعض الأشياء", "اللي كيبانو"], [36.66, "وكيقولك ما يمكنش", "نعرفو الإنسان على *حقيقتو"], [40.36, "أي ممكنة *كموضوع", "وغير ممكنة كذات واعية وعاقلة"], [44.06, "إذن لا هادا ولا هادا", "*كافي باش نجاوبو"], [46.78, "وغادي يجي الجواب التالت", "اللي خصك تعقل *عليه"], [52.36, "أن التواصل والحوار", "يقدرو يكسرو النظرة *التشييئية"], [57.1, "اللي كتخلي الغير", "يشوف الأنا *كشيء"], [60.5, "والأنا يشوف الغير", "*كشيء"], [62.28, "إذن فاش كيكفو الزوج", "عن *الانغلاق"], [64.92, "وكينفتحو على بعضياتهم", ""], [66.18, "كيقدرو يعرفو بعضياتهم", "معرفة *حقيقية"], [68.98, "وإلا بغيتي تعرف", "*صاحبك سولو"], [71.36, "بالصح واش هو", "كيضحك *وفرحان؟"], [75.2, "وما تنساش تبارطاجي", "وكتب ليا *الغير"], [77.52, "ولا مفهوم الغير", ""], [78.48, "باش نصيفط ليك فالخاص", "*تلخيص المحور كامل"]];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show=s=>esc(s).split(' ').map(w=>w.startsWith('*')?'<mark>'+w.slice(1).replace(/_/g,' ')+'</mark>':w).join(' ');
+const plain=r=>(r[1]+(r[2]?' / '+r[2]:''));
+const KEY='zf-v5-fix';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const list=document.getElementById('list');
+list.innerHTML=D.map((r,i)=>`<div class="row" id="r${i}"><div class="t">${r[0].toFixed(1)} ث</div><div class="cur">${show(r[1])}${r[2]?'<br>'+show(r[2]):''}</div>
+<div class="fix"><input id="f${i}" aria-label="تصحيح الجملة ${i+1}" placeholder="اكتب التصحيح هنا (خليها خاوية إلا كانت صحيحة)"></div></div>`).join('');
+const n=document.getElementById('n'),out=document.getElementById('out');
+const changed=()=>D.map((r,i)=>[r,document.getElementById('f'+i).value.trim()]).filter(x=>x[1]);
+const upd=()=>{const c=changed();n.textContent=c.length?c.length+' تصحيح':'ما كاين حتى تصحيح';
+ D.forEach((r,i)=>document.getElementById('r'+i).classList.toggle('ch',!!document.getElementById('f'+i).value.trim()));
+ const s={};D.forEach((r,i)=>{const v=document.getElementById('f'+i).value;if(v)s[i]=v});try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+D.forEach((r,i)=>{const f=document.getElementById('f'+i);if(saved[i])f.value=saved[i];f.addEventListener('input',upd)});upd();
+document.getElementById('copy').addEventListener('click',async()=>{
+ const c=changed();const txt=c.length?c.map(([r,v])=>`${r[0].toFixed(1)} ث: «${plain(r).replace(/\*/g,'').replace(/_/g,' ')}» ← «${v}»`).join('\n'):'ما كاين حتى تصحيح';
+ out.value=txt;out.style.display='block';
+ try{await navigator.clipboard.writeText(txt);n.textContent='تنسخو ✓ لصقهم فالمحادثة'}catch(e){out.select();n.textContent='نسخ النص من الخانة لتحت'}});
+}
+</script></body></html>

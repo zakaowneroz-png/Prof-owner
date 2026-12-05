@@ -11,3 +11,4 @@
 - hammershoi.jpg: File:Interior (Vilhelm Hammershøi) - Nationalmuseum - 21409.tif — Public domain — https://commons.wikimedia.org/wiki/File:Interior_(Vilhelm_Hammersh%C3%B8i)_-_Nationalmuseum_-_21409.tif
 - prodigal.jpg: File:Rembrandt Harmensz. van Rijn - The Return of the Prodigal Son.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg
 - renoir.jpg: File:Luncheon of the Boating Party Renoir 1881.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Luncheon_of_the_Boating_Party_Renoir_1881.jpg
+- masks2.jpg: File:Tragedy and Comedy (8094737104).jpg — CC BY 2.0 — https://commons.wikimedia.org/wiki/File:Tragedy_and_Comedy_(8094737104).jpg

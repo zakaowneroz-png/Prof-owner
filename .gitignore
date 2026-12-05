@@ -27,3 +27,4 @@ projects/*/audio/*.wav
 projects/*/comp/node_modules/
 projects/*/boards/img/raw*.png
 kit/tools/__pycache__/
+projects/*/ref/

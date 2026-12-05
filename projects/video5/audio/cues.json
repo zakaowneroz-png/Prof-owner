@@ -75,17 +75,12 @@
 "gain": -22
 },
 {
-"t": 69.0,
+"t": 69.3,
 "file": "sfx/ts2-piano.wav",
 "gain": -22
 },
 {
-"t": 70.9,
-"file": "sfx/ts2-piano.wav",
-"gain": -22
-},
-{
-"t": 73.35,
+"t": 72.5,
 "file": "sfx/ts2-piano.wav",
 "gain": -22
 },
@@ -93,10 +88,5 @@
 "t": 81.73,
 "file": "sfx/ts2-piano.wav",
 "gain": -22
-},
-{
-"t": 82.33,
-"file": "sfx/thud.wav",
-"gain": -14
 }
 ]

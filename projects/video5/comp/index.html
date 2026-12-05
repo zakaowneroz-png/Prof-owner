@@ -51,6 +51,22 @@
       .card .r b { font-weight: 900; }
       .card .r.ok b { background: var(--accent); padding: 0 14px; border-radius: 8px; }
       .xline { position: absolute; left: 0; width: 290px; height: 7px; background: #a3221b; top: 52%; transform-origin: 100% 50%; border-radius: 4px; }
+      .cmt { left: 90px; right: 90px; top: 1660px; height: 120px; background: #fff; border-radius: 26px; box-shadow: 0 14px 34px rgba(0,0,0,.45); display: flex; align-items: center; gap: 22px; padding: 0 30px; direction: rtl; }
+      .cmt .av { width: 64px; height: 64px; border-radius: 50%; background: #ddd; flex: none; }
+      .cmt .cbody { position: relative; flex: 1; text-align: right; }
+      .cmt small { display: block; font: 600 24px var(--font-caption); color: #888; }
+      .cmt #cmtTyped { font: 900 46px var(--font-title); color: #0b0b0c; }
+      .cmt .caret { display: inline-block; width: 4px; height: 44px; background: var(--accent); vertical-align: middle; margin-right: 6px; }
+      .chip { top: 200px; left: 0; right: 0; margin: 0 auto; width: max-content; background: var(--accent); color: #0b0b0c; font: 900 40px var(--font-title); padding: 12px 34px; border-radius: 999px; white-space: nowrap; }
+      #end .eline { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--accent); transform-origin: 100% 50%; }
+      .elogo { top: 640px; left: 450px; width: 180px; height: 180px; border-radius: 44px; background: var(--accent); display: grid; place-items: center; }
+      .elogo span { font: 900 86px/1 var(--font-title); color: #0b0b0c; letter-spacing: -4px; direction: ltr; }
+      .ename { top: 880px; left: 0; right: 0; text-align: center; font: 900 58px var(--font-title); color: var(--paper); direction: ltr; }
+      .ehandle { top: 965px; left: 0; right: 0; text-align: center; font: 600 38px var(--font-title); color: var(--text-2); direction: ltr; }
+      .esave { top: 1110px; left: 0; right: 0; text-align: center; font: 900 76px var(--font-title); color: var(--paper); }
+      .eshare { top: 1215px; left: 0; right: 0; margin: 0 auto; width: max-content; font: 900 66px var(--font-title); color: #0b0b0c; padding: 0 22px; isolation: isolate; }
+      .eshare .mk { position: absolute; inset: 0.12em 0 0.04em; background: var(--accent); border-radius: 10px; transform-origin: 100% 50%; z-index: -1; }
+      .eshare span { position: relative; }
       /* الكتابة */
       #caps .cap { position: absolute; left: 60px; right: 60px; top: 1400px; text-align: center; text-shadow: var(--cap-edge), 0 2px 18px rgba(0,0,0,.55); }
       .cap .ln { display: block; font: 700 58px/1.42 var(--font-caption); color: var(--paper); text-wrap: balance; }
@@ -61,8 +77,6 @@
       #end { background: #050505; }
       #end .h { position: absolute; top: 1420px; left: 0; right: 0; text-align: center; font: 800 46px var(--font-title); color: var(--paper); direction: ltr; }
       #end .h small { display: block; font: 600 34px var(--font-caption); color: var(--text-2); direction: rtl; margin-top: 14px; }
-      .cmt { left: 140px; right: 140px; top: 210px; text-align: center; font: 800 46px var(--font-title); color: #0b0b0c; background: var(--paper); border-radius: 999px; padding: 18px 30px; box-shadow: 0 14px 34px rgba(0,0,0,.5); }
-      .cmt b { background: var(--accent); padding: 0 16px; border-radius: 10px; }
     </style>
   </head>
   <body>
@@ -77,7 +91,7 @@
         <div id="tag3" class="el tag" style="left:300px;top:990px">كيضحك؟</div>
       </div>
       <div id="shRain" class="layer shot" style="background-image:url(assets/img/rain.jpg);background-position:58% 55%"></div>
-      <div id="shPierrot3" class="layer shot" style="background-image:url(assets/img/pierrot.jpg);background-position:50% 22%"></div>
+      <div id="shMasks" class="layer shot" style="background-image:url(assets/img/masks.jpg);background-position:55% 50%"></div>
 
       <!-- الملف السري -->
       <div id="dossier" class="el dossier" style="top:1130px"><div class="tab"></div>
@@ -137,16 +151,18 @@
         <div id="obj1" class="r ok"><span>كموضوع</span><b>ممكنة</b></div>
         <div id="obj2" class="r"><span>كذات واعية</span><b>ممكنة</b><i id="objX" class="xline"></i></div>
       </div>
-      <div id="cmt" class="el cmt">كتب ليا <b>الغير</b> فالتعليقات</div>
+      <div id="cmt" class="el cmt"><i class="av"></i><div class="cbody"><small>أكتب تعليق…</small><span id="cmtTyped"></span><i class="caret"></i></div></div>
+      <div id="chip" class="el chip">تلخيص المحور كامل</div>
 
       <div id="caps" class="layer"></div>
 
       <div id="end" class="layer">
-        <div id="eDos" class="el dossier" style="top:640px;height:620px"><div class="tab"></div>
-          <div class="no">ملف رقم <span style="direction:ltr;unicode-bidi:isolate">03</span></div><div class="ttl">معرفة الغير</div>
-          <div class="line" style="top:280px"></div><div class="line" style="top:320px;width:340px"></div>
-          <div id="eStamp" class="el stamp" style="left:110px;top:400px">يتبع…</div></div>
-        <div id="eHandle" class="el h">@zakaria.faykhi<small>احفظ الفيديو وتابع باش يوصلك الملف الجاي</small></div>
+        <i id="eLine" class="eline"></i>
+        <div id="eLogo" class="el elogo"><span>ZF</span></div>
+        <div id="eName" class="el ename">PROF ZAKARIA FAYKHI</div>
+        <div id="eHandle" class="el ehandle">@zakaria.faykhi</div>
+        <div id="eSave" class="el esave">احفظ الفيديو</div>
+        <div id="eShare" class="el eshare"><i id="eShareMk" class="mk"></i><span>وصيفطو لصاحبك</span></div>
       </div>
 
       
@@ -163,6 +179,7 @@
           el.innerHTML = `<span class="ln">${fmt(c[0])}</span>` + (c[2] ? `<span class="ln">${fmt(c[2])}</span>` : "");
           $("caps").appendChild(el); const ls = el.querySelectorAll(".ln"); return { el, l1: ls[0], l2: ls[1] }; });
         const paint = (id, st) => { const el = $(id); if (!el) return;
+          if (st.n !== undefined) { el.textContent = "الغير".slice(0, st.n); return; }
           if (st.on === undefined) { if (el.tagName === "path") el.style.strokeDashoffset = (1 - st.p).toFixed(4); else el.style.transform = `scaleX(${st.p})`; return; }
           el.style.display = st.on ? "" : "none"; if (!st.on) return;
           Object.assign(el.style, { translate: `0px ${(st.y || 0).toFixed(2)}px`, opacity: st.o, filter: blurF(st.blur || 0), scale: `${st.s ?? 1}`, rotate: `${(st.r || 0).toFixed(2)}deg` }); };
