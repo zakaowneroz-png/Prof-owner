@@ -27,10 +27,10 @@ def quiet(t0, t1):           # quietest 10 ms point inside [t0,t1]
     i0, i1 = int(t0 * SR), int(t1 * SR); h = 480
     e = [np.sum(v[i:i + h] ** 2) for i in range(i0, i1 - h, h // 2)]
     return (i0 + np.argmin(e) * h // 2 + h // 2) / SR
-cut_game = quiet(11.15, 11.45)      # breath between «عشنا فيها» and «لعبنا»
+GAME_SRC = 11.44                    # «لعبنا» inside the flashback sentence (kept whole: no real pause there)
 # (source start, source end, gap after, tag)
-P = [(0.50, 3.20, 1.2, 'saket'), (3.48, 6.70, 2.2, 'qalb'), (6.88, cut_game, 0.7, 'flash'),
-     (cut_game, 15.22, 0.6, 'game'), (15.42, 18.70, 0.45, 'p3'), (19.05, 22.95, 0.35, 'p4'),
+P = [(0.50, 3.20, 1.2, 'saket'), (3.48, 6.70, 2.2, 'qalb'), (6.88, 15.22, 0.6, 'flash'),
+      (15.42, 18.70, 0.45, 'p3'), (19.05, 22.95, 0.35, 'p4'),
      (23.25, 24.55, 1.4, 'p5'), (24.92, 27.30, 2.6, 'lahda'), (27.75, 29.22, 0.5, 'return'),
      (29.45, 33.10, 1.3, 'p8'), (33.50, 35.40, 0.7, 'ijtihad'), (35.63, 39.95, 0.5, 'p10'),
      (40.30, 43.56, 0.9, 'p11'),            # flubbed «واللي كيجتهد… ضمت» dropped
@@ -48,8 +48,9 @@ for seg in tl:
     s, e = seg['src']; x = v[int(s * SR):int(e * SR)].copy(); f = int(0.012 * SR)
     x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
     i = int(seg['at'] * SR); voice[i:i + len(x)] += x
-    if seg['tag'] in ('saket', 'qalb', 'lahda', 'maana'):      # last word into the long echo
-        k = int(0.75 * SR); keysend[i + len(x) - k:i + len(x)] += x[-k:]
+    ks = {'saket': 0.3, 'qalb': 0.3, 'lahda': 1.0, 'maana': 1.0}.get(seg['tag'])   # last word into the long echo
+    if ks:
+        k = int(0.75 * SR); keysend[i + len(x) - k:i + len(x)] += x[-k:] * ks
 T = {s['tag']: s for s in tl}
 voice *= db(-1.0) / (np.max(np.abs(voice)) + 1e-9) * 0.9
 
@@ -122,7 +123,7 @@ def pads(t0, t1, prog, g, a=1.6):
         put(LOW, t, strings(nt(ch[0]), d, a, 1.6), g * 0.5)
         t += BAR; b += 1
 
-tf, tg = T['flash']['at'], T['game']['at']
+tf = T['flash']['at']; tg = tf + (GAME_SRC - T['flash']['src'][0])
 t5, tl_end = T['p5']['at'], T['lahda']['end']
 tr, tb, tj, td, tm = T['return']['at'], T['p11']['at'], T['jihawi']['at'], T['blasstek']['at'], T['maana']['at']
 
