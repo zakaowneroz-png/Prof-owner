@@ -37,13 +37,12 @@ class Reader:                                    # sequential decoder at 1440x25
     def close(self): self.pr.kill()
 
 ease = lambda u: u * u * (3 - 2 * u)
-def place(img, z, cx, cy):
-    s = (W / 1440) * z                           # output px per source px
-    M = np.float32([[s, 0, W / 2 - cx * 1440 * s], [0, s, H / 2 - cy * 2560 * s]])
-    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
-def clampc(z, c):                                # keep the frame inside the picture
-    hw, hh = 0.5 / z, 0.5 / z
-    return min(max(c[0], hw), 1 - hw), min(max(c[1], hh), 1 - hh)
+def place(img, z, c, rw=W, rh=H):
+    s = max(rw / 1440, rh / 2560) * z            # output px per source px (cover-fit, then zoom)
+    hw, hh = rw / (1440 * s) / 2, rh / (2560 * s) / 2          # keep the frame inside the picture
+    cx, cy = min(max(c[0], hw), 1 - hw), min(max(c[1], hh), 1 - hh)
+    M = np.float32([[s, 0, rw / 2 - cx * 1440 * s], [0, s, rh / 2 - cy * 2560 * s]])
+    return cv2.warpAffine(img, M, (rw, rh), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 shots = E['shots']
 enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS),
@@ -59,17 +58,27 @@ def render_shot(i, t):                           # t = output time
     z = s['z'][0] + (s['z'][1] - s['z'][0]) * ease(u)
     if s.get('kick'): z *= 1 + s['kick'] * np.exp(-(t - s['at']) * 9)
     c0, c1 = s['c']; c = (c0[0] + (c1[0] - c0[0]) * ease(u), c0[1] + (c1[1] - c0[1]) * ease(u))
-    return place(img, z, *clampc(z, c))
+    r = s.get('rect'); return place(img, z, c, *(r[2:] if r else (W, H)))
 black = np.zeros((H, W, 3), np.uint8)
 for n in range(N):
     t = n / FPS
-    cur = [i for i, s in enumerate(shots) if s['at'] <= t < s['at'] + s['dur']]
+    act = [i for i, s in enumerate(shots) if s['at'] <= t < s['at'] + s['dur']]
+    cur = [i for i in act if 'rect' not in shots[i]]; strips = [i for i in act if 'rect' in shots[i]]
     if not cur: frame = black
     else:
         i = cur[-1]; frame = render_shot(i, t); xf = shots[i].get('xf', 0)
         if xf and i > 0 and t - shots[i]['at'] < xf and t < shots[i - 1]['at'] + shots[i - 1]['dur'] + xf:
             a = (t - shots[i]['at']) / xf
             frame = cv2.addWeighted(render_shot(i - 1, t), 1 - a, frame, a, 0)
+    if strips:
+        frame = frame.copy()
+        for i in strips:                         # split-screen bands, each fades/slides in
+            x, y, rw, rh = shots[i]['rect']; img = render_shot(i, t)
+            a = min(1, (t - shots[i]['at']) / shots[i].get('fin', 0.18))
+            dx = int((1 - ease(a)) * 60 * shots[i].get('dir', 1))
+            roi = frame[y:y + rh, x:x + rw]
+            sh = np.roll(img, dx, axis=1) if dx else img
+            frame[y:y + rh, x:x + rw] = cv2.addWeighted(roi, 1 - a, sh, a, 0) if a < 1 else sh
     for i in [k for k in readers if t > shots[k]['at'] + shots[k]['dur'] + 1]: readers.pop(i).close()
     enc.stdin.write(frame.tobytes())
 enc.stdin.close(); enc.wait()
