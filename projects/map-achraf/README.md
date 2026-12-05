@@ -1,6 +1,7 @@
 # Map: Achraf Academy (Casablanca)
 
-**v2 (`AchrafMap3D`, current):** satellite imagery (Esri World Imagery), globe at the start, dive to Casablanca, 3D buildings rising as the camera tilts, blue light beam and pulse ring at the academy, blue 3D card. 8 s. `npm run render:3d`.
+**v2 (`AchrafMap3D`, current):** satellite imagery (Esri World Imagery), globe at the start, dive to Casablanca, 3D buildings rising as the camera tilts, blue light beam and pulse ring at the academy, blue 3D card. 13 s.
+Stages: Casablanca outline → Moulay Rachid outline → Bd Cdt Driss El Harti highlighted → Faculté des Sciences Ben M'Sik in 3D → the academy. Boundaries in `src/geo/` (OpenStreetMap via Nominatim); the boulevard comes from the map's street-name layer. `npm run render:3d`.
 Colors from the academy logo (photo on Google Maps): navy `#37435B`, yellow `#F7CE76`, white. Set in `BRAND`, `src/AchrafMap3D.tsx`.
 
 **v1 (`AchrafMap`):** flat dark map, yellow pin.

@@ -7,7 +7,7 @@ export const Root = () => (
 	<Composition
 		id="AchrafMap3D"
 		component={AchrafMap3D}
-		durationInFrames={240}
+		durationInFrames={390}
 		fps={30}
 		width={1080}
 		height={1920}

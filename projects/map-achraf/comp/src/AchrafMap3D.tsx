@@ -13,6 +13,9 @@ import {
 import * as maplibregl from 'maplibre-gl';
 import type {GeoJSONSource, Map as MlMap, StyleSpecification} from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import casablanca from './geo/casablanca.json';
+import moulayRachid from './geo/moulay_rachid.json';
+import faculty from './geo/faculty.json';
 
 // Achraf Academy, Casablanca: 33°33'53.6"N 7°32'41.1"W (from the shared Google Maps link)
 const TARGET: [number, number] = [-7.54475, 33.564889];
@@ -34,36 +37,60 @@ const SPACE = '#050B18';
 const ease = Easing.bezier(0.45, 0, 0.3, 1);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-// timeline (30 fps, 240 frames = 8 s)
-const DIVE_START = 34;
-const DIVE_END = 165;
-const PIN_AT = 158;
-const BEAM_AT = 150;
-const CARD_AT = 172;
+// Places (OpenStreetMap / Nominatim, Dec 2026)
+const FACULTY: [number, number] = [-7.54087, 33.56598]; // Faculté des Sciences Ben M'Sik
+const CASA_LABEL: [number, number] = [-7.6, 33.585];
+const MR_LABEL: [number, number] = [-7.5395, 33.5745];
+const ROAD_LABEL: [number, number] = [-7.5462, 33.5639]; // on Bd Cdt Driss El Harti, just SW of the academy
+const MID: [number, number] = [(TARGET[0] + FACULTY[0]) / 2, (TARGET[1] + FACULTY[1]) / 2];
 
-const Z_GLOBE = 1.3; // at map pixel size (UI = 2)
-const Z_END = 16.6;
+// timeline (30 fps, 390 frames = 13 s)
+const CASA_IN = 95; // Casablanca outline
+const CASA_OUT = 175;
+const MR_IN = 160; // Moulay Rachid outline
+const MR_OUT = 255;
+const ROAD_IN = 236; // Bd Driss El Harti
+const FAC_AT = 270; // faculty marker
+const BEAM_AT = 292;
+const PIN_AT = 298;
+const CARD_AT = 312;
+
+type Key = {f: number; c: [number, number]; z: number; pitch: number};
+// zoom values are for the half-size map (UI = 2)
+const KEYS: Key[] = [
+	{f: 0, c: GLOBE_CENTER, z: 1.3, pitch: 0},
+	{f: 24, c: GLOBE_CENTER, z: 1.45, pitch: 0},
+	{f: 95, c: [-7.604, 33.567], z: 10.7, pitch: 0}, // Casablanca
+	{f: 140, c: [-7.6, 33.567], z: 10.95, pitch: 0},
+	{f: 182, c: [-7.5392, 33.565], z: 13.5, pitch: 10}, // Moulay Rachid
+	{f: 222, c: [-7.5395, 33.565], z: 13.75, pitch: 18},
+	{f: 268, c: MID, z: 15.5, pitch: 50}, // the boulevard, faculty and academy
+	{f: 310, c: MID, z: 15.85, pitch: 60},
+	{f: 389, c: MID, z: 16.05, pitch: 62},
+];
 
 const cameraAt = (frame: number, duration: number) => {
-	const p = interpolate(frame, [DIVE_START, DIVE_END], [0, 1], {
-		...clamp,
-		easing: Easing.bezier(0.6, 0, 0.3, 1),
-	});
-	const zoom = Z_GLOBE + (Z_END - Z_GLOBE) * p;
-	// target keeps a constant screen offset while zooming; offset shrinks to zero with progress
-	const t = maplibregl.MercatorCoordinate.fromLngLat(TARGET);
-	const s = maplibregl.MercatorCoordinate.fromLngLat(GLOBE_CENTER);
-	const k = Math.pow(2, -(zoom - Z_GLOBE)) * (1 - p);
-	const c = new maplibregl.MercatorCoordinate(t.x + (s.x - t.x) * k, t.y + (s.y - t.y) * k);
-	const pitch = interpolate(frame, [95, DIVE_END + 10], [0, 62], {...clamp, easing: ease});
-	// slow continuous orbit, a little faster during the dive
-	const bearing = interpolate(frame, [0, DIVE_END, duration - 1], [-8, 28, 52], {
+	let i = 0;
+	while (i < KEYS.length - 2 && frame > KEYS[i + 1].f) i++;
+	const a = KEYS[i];
+	const b = KEYS[i + 1];
+	const p = interpolate(frame, [a.f, b.f], [0, 1], {...clamp, easing: ease});
+	const zoom = a.z + (b.z - a.z) * p;
+	// the next place keeps a constant screen offset while zooming in, then settles at the centre
+	const A = maplibregl.MercatorCoordinate.fromLngLat(a.c);
+	const B = maplibregl.MercatorCoordinate.fromLngLat(b.c);
+	const k = Math.pow(2, -(zoom - a.z)) * (1 - p);
+	const c = new maplibregl.MercatorCoordinate(B.x + (A.x - B.x) * k, B.y + (A.y - B.y) * k);
+	const pitch = a.pitch + (b.pitch - a.pitch) * p;
+	const bearing = interpolate(frame, [0, 95, 182, 268, duration - 1], [-8, 0, 6, 24, 48], {
 		...clamp,
 		easing: Easing.inOut(Easing.sin),
 	});
-	const settle = interpolate(frame, [DIVE_END, duration - 1], [0, 0.25], clamp);
-	return {center: c.toLngLat(), zoom: zoom + settle, pitch, bearing};
+	return {center: c.toLngLat(), zoom, pitch, bearing};
 };
+
+const fadeWindow = (frame: number, inF: number, outF: number, len = 14) =>
+	interpolate(frame, [inF, inF + len, outF - len, outF], [0, 1, 1, 0], clamp);
 
 const buildStyle = (): StyleSpecification => ({
 	version: 8,
@@ -110,6 +137,25 @@ const buildStyle = (): StyleSpecification => ({
 				'fill-extrusion-vertical-gradient': true,
 			},
 		},
+		...(['road-glow', 'road'] as const).map((id) => ({
+			id,
+			type: 'line' as const,
+			source: 'openmaptiles',
+			'source-layer': 'transportation_name',
+			filter: [
+				'any',
+				['in', 'Harti', ['coalesce', ['get', 'name:latin'], '']],
+				['in', 'Harti', ['coalesce', ['get', 'name'], '']],
+				['in', 'الحارثي', ['coalesce', ['get', 'name'], '']],
+			] as maplibregl.FilterSpecification,
+			layout: {'line-cap': 'round' as const, 'line-join': 'round' as const},
+			paint: {
+				'line-color': id === 'road' ? BRAND.yellow : BRAND.yellow,
+				'line-width': id === 'road' ? 5 : 16,
+				'line-blur': id === 'road' ? 0 : 10,
+				'line-opacity': 0,
+			},
+		})),
 	],
 });
 
@@ -127,6 +173,55 @@ const fontFaces = `
 
 const RELAY = 'http://127.0.0.1:8787/';
 const viaRelay = (url: string) => (url.startsWith('https://') ? RELAY + url.slice(8) : url);
+
+const Chip = ({
+	x,
+	y,
+	text,
+	o,
+	big = false,
+}: {
+	x: number;
+	y: number;
+	text: string;
+	o: number;
+	big?: boolean;
+}) => {
+	if (o <= 0) return null;
+	return (
+		<div
+			style={{
+				position: 'absolute',
+				left: x,
+				top: y,
+				transform: `translate(-50%, -100%) translateY(${(1 - o) * 30}px) scale(${0.9 + 0.1 * o})`,
+				opacity: o,
+				display: 'flex',
+				flexDirection: 'column',
+				alignItems: 'center',
+			}}
+		>
+			<div
+				dir="rtl"
+				style={{
+					whiteSpace: 'nowrap',
+					fontFamily: 'Alexandria',
+					fontWeight: 900,
+					fontSize: big ? 70 : 48,
+					color: BRAND.white,
+					background: BRAND.blue,
+					padding: big ? '14px 36px 18px' : '10px 26px 14px',
+					borderRadius: 18,
+					borderBottom: `${big ? 8 : 6}px solid ${BRAND.yellow}`,
+					boxShadow: '0 14px 34px rgba(0,0,0,0.5)',
+				}}
+			>
+				{text}
+			</div>
+			<div style={{width: 4, height: big ? 0 : 46, background: BRAND.yellow}} />
+		</div>
+	);
+};
 
 const Pin = ({x, y, frame, fps}: {x: number; y: number; frame: number; fps: number}) => {
 	const f = frame - PIN_AT;
@@ -263,6 +358,7 @@ export const AchrafMap3D = () => {
 	const {delayRender, continueRender} = useDelayRender();
 	const [map, setMap] = useState<MlMap | null>(null);
 	const [pinXY, setPinXY] = useState({x: width / 2, y: height / 2});
+	const [anchors, setAnchors] = useState<Record<string, {x: number; y: number}>>({});
 	const [loadingHandle] = useState(() => delayRender('Loading MapLibre map'));
 
 	useEffect(() => {
@@ -289,6 +385,30 @@ export const AchrafMap3D = () => {
 			canvasContextAttributes: {preserveDrawingBuffer: true},
 		});
 		m.on('load', () => {
+			const area = (id: string, data: GeoJSON.Feature) => {
+				m.addSource(id, {type: 'geojson', data});
+				m.addLayer({id: id + '-fill', type: 'fill', source: id, paint: {'fill-color': BRAND.yellow, 'fill-opacity': 0}});
+				m.addLayer({
+					id: id + '-line',
+					type: 'line',
+					source: id,
+					layout: {'line-join': 'round'},
+					paint: {'line-color': BRAND.yellow, 'line-width': 3.5, 'line-opacity': 0},
+				});
+			};
+			area('casa', casablanca as GeoJSON.Feature);
+			area('mr', moulayRachid as GeoJSON.Feature);
+			m.addSource('faculty', {type: 'geojson', data: faculty as GeoJSON.Feature});
+			m.addLayer({
+				id: 'faculty-3d',
+				type: 'fill-extrusion',
+				source: 'faculty',
+				paint: {
+					'fill-extrusion-color': BRAND.yellow,
+					'fill-extrusion-height': 0,
+					'fill-extrusion-opacity': 0.85,
+				},
+			});
 			m.addSource('pulse', {type: 'geojson', data: ringBand(10)});
 			m.addLayer({
 				id: 'pulse',
@@ -320,8 +440,22 @@ export const AchrafMap3D = () => {
 		const handle = delayRender('Rendering MapLibre frame');
 		map.jumpTo(cameraAt(frame, durationInFrames));
 
+		const casa = fadeWindow(frame, CASA_IN, CASA_OUT);
+		map.setPaintProperty('casa-line', 'line-opacity', casa);
+		map.setPaintProperty('casa-fill', 'fill-opacity', 0.16 * casa);
+		const mr = fadeWindow(frame, MR_IN, MR_OUT);
+		map.setPaintProperty('mr-line', 'line-opacity', mr);
+		map.setPaintProperty('mr-fill', 'fill-opacity', 0.2 * mr);
+		const road = interpolate(frame, [ROAD_IN, ROAD_IN + 16], [0, 1], clamp);
+		const roadPulse = road * (0.75 + 0.25 * Math.sin(frame / 6));
+		map.setPaintProperty('road', 'line-opacity', road);
+		map.setPaintProperty('road-glow', 'line-opacity', 0.55 * roadPulse);
+		const fac = interpolate(frame, [FAC_AT, FAC_AT + 20], [0, 1], {...clamp, easing: Easing.out(Easing.back(1.6))});
+		map.setPaintProperty('faculty-3d', 'fill-extrusion-height', 30 * fac);
+		map.setPaintProperty('faculty-3d', 'fill-extrusion-opacity', fac > 0 ? 0.85 : 0);
+
 		// buildings rise as the camera tilts
-		const grow = interpolate(frame, [110, DIVE_END + 5], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+		const grow = interpolate(frame, [236, 290], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
 		map.setPaintProperty('buildings-3d', 'fill-extrusion-opacity', 0.7 * Math.min(1, grow * 3));
 		map.setPaintProperty('buildings-3d', 'fill-extrusion-height', [
 			'*',
@@ -344,6 +478,11 @@ export const AchrafMap3D = () => {
 
 		const p = map.project(TARGET);
 		setPinXY({x: p.x * UI, y: p.y * UI});
+		const proj = (ll: [number, number]) => {
+			const q = map.project(ll);
+			return {x: q.x * UI, y: q.y * UI};
+		};
+		setAnchors({casa: proj(CASA_LABEL), mr: proj(MR_LABEL), road: proj(ROAD_LABEL), fac: proj(FACULTY)});
 		map.once('idle', () => continueRender(handle));
 		map.triggerRepaint();
 	}, [continueRender, delayRender, durationInFrames, frame, map]);
@@ -370,6 +509,24 @@ export const AchrafMap3D = () => {
 						'linear-gradient(180deg, rgba(5,11,24,0.55) 0%, rgba(5,11,24,0) 18%, rgba(5,11,24,0) 62%, rgba(5,11,24,0.8) 100%)',
 				}}
 			/>
+			{anchors.casa ? (
+				<>
+					<Chip {...anchors.casa} text="الدار البيضاء" o={fadeWindow(frame, CASA_IN + 6, CASA_OUT - 6)} big />
+					<Chip {...anchors.mr} text="حي مولاي رشيد" o={fadeWindow(frame, MR_IN + 18, MR_OUT)} big />
+					<Chip
+						x={Math.min(Math.max(anchors.road.x, 270), 810)}
+						y={Math.min(Math.max(anchors.road.y, 420), 1180)}
+						text="شارع إدريس الحارثي"
+						o={fadeWindow(frame, ROAD_IN + 8, PIN_AT + 6)}
+					/>
+					<Chip
+						x={anchors.fac.x}
+						y={anchors.fac.y - 40}
+						text="كلية العلوم بن مسيك"
+						o={fadeWindow(frame, FAC_AT + 10, 400)}
+					/>
+				</>
+			) : null}
 			<Pin x={pinXY.x} y={pinXY.y} frame={frame} fps={fps} />
 			<Card frame={frame} fps={fps} />
 			<div
