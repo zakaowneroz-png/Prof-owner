@@ -19,13 +19,14 @@ const TARGET: [number, number] = [-7.54475, 33.564889];
 const GLOBE_CENTER: [number, number] = [-14, 26]; // Atlantic / North Africa
 const UI = 2; // map renders at half size with pixelRatio 2, scaled 2x
 
-// Placeholder blue: replace with Achraf Academy's colors once confirmed.
+// Achraf Academy colors, sampled from their logo (Google Maps photo): navy, golden yellow, white.
 export const BRAND = {
-	blue: '#1565D8',
-	blueLight: '#4F9BFF',
-	blueDeep: '#0A2A5E',
+	blue: '#37435B', // logo navy
+	blueLight: '#6B7FA6', // lighter navy for the beam
+	blueDeep: '#252E40',
+	yellow: '#F7CE76', // logo underline yellow
 	white: '#FFFFFF',
-	text2: '#C9D6EA',
+	text2: '#D5DBE6',
 };
 
 const SPACE = '#050B18';
@@ -149,7 +150,7 @@ const Pin = ({x, y, frame, fps}: {x: number; y: number; frame: number; fps: numb
 			<defs>
 				<linearGradient id="pinG" x1="0" y1="0" x2="1" y2="1">
 					<stop offset="0" stopColor={BRAND.blueLight} />
-					<stop offset="1" stopColor={BRAND.blue} />
+					<stop offset="1" stopColor={BRAND.blueDeep} />
 				</linearGradient>
 			</defs>
 			<path
@@ -159,7 +160,7 @@ const Pin = ({x, y, frame, fps}: {x: number; y: number; frame: number; fps: numb
 				strokeWidth={2.5}
 			/>
 			<circle cx={24} cy={23} r={8.5} fill={BRAND.white} />
-			<circle cx={24} cy={23} r={4} fill={BRAND.blue} />
+			<circle cx={24} cy={23} r={4.5} fill={BRAND.yellow} />
 		</svg>
 	);
 };
@@ -170,13 +171,14 @@ const Card = ({frame, fps}: {frame: number; fps: number}) => {
 	const rise = spring({frame: f, fps, config: {damping: 16, stiffness: 120}});
 	const tilt = interpolate(rise, [0, 1], [55, 0]);
 	const sub = interpolate(f, [10, 24], [0, 1], clamp);
+	const bar = interpolate(f, [6, 20], [0, 1], {...clamp, easing: Easing.out(Easing.exp)});
 	return (
 		<div
 			style={{
 				position: 'absolute',
 				left: 0,
 				right: 0,
-				top: 1320,
+				top: 1290,
 				display: 'flex',
 				flexDirection: 'column',
 				alignItems: 'center',
@@ -190,7 +192,7 @@ const Card = ({frame, fps}: {frame: number; fps: number}) => {
 					opacity: rise,
 					padding: '22px 46px 26px',
 					borderRadius: 28,
-					background: `linear-gradient(160deg, ${BRAND.blueLight} 0%, ${BRAND.blue} 55%, ${BRAND.blueDeep} 100%)`,
+					background: `linear-gradient(160deg, #46546F 0%, ${BRAND.blue} 50%, ${BRAND.blueDeep} 100%)`,
 					boxShadow: `0 24px 60px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.35), 0 0 0 3px rgba(255,255,255,0.18)`,
 					display: 'flex',
 					flexDirection: 'column',
@@ -205,18 +207,44 @@ const Card = ({frame, fps}: {frame: number; fps: number}) => {
 						fontSize: 92,
 						color: BRAND.white,
 						lineHeight: 1.15,
-						textShadow: '0 3px 0 rgba(10,42,94,0.55)',
+						textShadow: '0 3px 0 rgba(20,26,38,0.6)',
+						position: 'relative',
+						zIndex: 1,
 					}}
 				>
 					Achraf Academy
 				</div>
 				<div
-					dir="rtl"
 					style={{
-						marginTop: 8,
+						alignSelf: 'stretch',
+						height: 26,
+						marginTop: -30,
+						background: BRAND.yellow,
+						transform: `scaleX(${bar})`,
+						transformOrigin: '0 50%',
+					}}
+				/>
+				<div
+					dir="ltr"
+					style={{
+						marginTop: 14,
 						fontFamily: 'Alexandria',
 						fontWeight: 600,
-						fontSize: 50,
+						fontSize: 30,
+						letterSpacing: 3,
+						color: BRAND.white,
+						opacity: sub,
+					}}
+				>
+					THE BEST WAY TO EXCELLENCE
+				</div>
+				<div
+					dir="rtl"
+					style={{
+						marginTop: 10,
+						fontFamily: 'Alexandria',
+						fontWeight: 600,
+						fontSize: 46,
 						color: BRAND.text2,
 						opacity: sub,
 					}}
@@ -266,7 +294,7 @@ export const AchrafMap3D = () => {
 				id: 'pulse',
 				type: 'fill',
 				source: 'pulse',
-				paint: {'fill-color': BRAND.blueLight, 'fill-opacity': 0},
+				paint: {'fill-color': BRAND.yellow, 'fill-opacity': 0},
 			});
 			m.addSource('beam', {type: 'geojson', data: ring(7)});
 			m.addLayer({

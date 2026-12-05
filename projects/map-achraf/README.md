@@ -1,7 +1,7 @@
 # Map: Achraf Academy (Casablanca)
 
 **v2 (`AchrafMap3D`, current):** satellite imagery (Esri World Imagery), globe at the start, dive to Casablanca, 3D buildings rising as the camera tilts, blue light beam and pulse ring at the academy, blue 3D card. 8 s. `npm run render:3d`.
-Blue is a placeholder (`BRAND` in `src/AchrafMap3D.tsx`) until the academy's real colors are confirmed.
+Colors from the academy logo (photo on Google Maps): navy `#37435B`, yellow `#F7CE76`, white. Set in `BRAND`, `src/AchrafMap3D.tsx`.
 
 **v1 (`AchrafMap`):** flat dark map, yellow pin.
 
