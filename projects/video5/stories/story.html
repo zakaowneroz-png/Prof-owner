@@ -1,0 +1,60 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(../../../brand/fonts/alexandria-arabic-900-normal.woff2);font-weight:900}
+@font-face{font-family:A;src:url(../../../brand/fonts/alexandria-arabic-800-normal.woff2);font-weight:800}
+@font-face{font-family:A;src:url(../../../brand/fonts/alexandria-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00FF}
+@font-face{font-family:A;src:url(../../../brand/fonts/alexandria-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF}
+@font-face{font-family:P;src:url(../../../brand/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:A,sans-serif;color:#F5F3EE;background:#0B0B0C}
+.s{position:absolute;inset:0;display:none}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.hl{position:relative;display:inline-block;padding:0 16px;color:#0B0B0C;isolation:isolate}
+.hl::before{content:"";position:absolute;left:0;right:0;top:.14em;bottom:.04em;background:#FFC400;border-radius:12px;z-index:-1}
+.zf{position:absolute;top:150px;right:70px;width:84px;height:84px;border-radius:20px;background:#FFC400;display:grid;place-items:center;font:900 38px A;color:#0B0B0C;letter-spacing:-2px;direction:ltr}
+.chip{position:absolute;top:166px;left:70px;font:800 30px A;padding:12px 28px;border:2.5px solid #F5F3EE;border-radius:999px}
+.wall{background:#17171a radial-gradient(ellipse 70% 45% at 50% 40%,rgba(255,226,160,.17),transparent 70%)}
+.pol{position:absolute;background:#F2EFE6;padding:14px 14px 58px;box-shadow:0 16px 34px rgba(0,0,0,.55)}
+.pol .ph{width:100%;height:100%;background:50% 25%/cover}
+.pol .nm{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:800 34px A;color:#1a140c}
+.pin{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe27a,#c79400);left:50%;top:6px;margin-left:-13px;z-index:2}
+.stamp{position:absolute;border:8px solid #a3221b;color:#a3221b;font:900 70px A;padding:2px 30px;border-radius:12px;rotate:-10deg;opacity:.9}
+/* 1 */
+#s1 .bg{position:absolute;inset:0;background:url(../comp/assets/img/pierrot.jpg) 50% 15%/cover;filter:saturate(.6)}
+#s1 .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.5) 0%,rgba(11,11,12,0) 20%,rgba(11,11,12,0) 42%,rgba(11,11,12,.9) 55%,#0B0B0C 66%)}
+#s1 .t{position:absolute;top:1080px;left:60px;right:60px;text-align:center}
+#s1 h1{font:900 100px/1.3 A}
+#s1 p{margin-top:26px;font:800 46px/1.4 A;color:#D9D6CF}
+#s1 .cta{position:absolute;bottom:120px;left:0;right:0;text-align:center;font:800 40px A;color:#A9A6A0}
+#s1 .cta b{display:inline-block;margin-top:18px;font:900 56px A;color:#0B0B0C;background:#FFC400;padding:18px 44px;border-radius:999px}
+/* 2 */
+#s2 .q{position:absolute;top:330px;left:110px;right:110px;background:#F5F3EE;color:#0b0b0c;text-align:center;font:900 60px/1.4 A;padding:40px 20px;white-space:nowrap;box-shadow:0 16px 34px rgba(0,0,0,.55)}
+#s2 .k{position:absolute;top:270px;left:0;right:0;text-align:center;font:800 36px A;color:#FFC400}
+#s2 .hint{position:absolute;bottom:170px;left:0;right:0;text-align:center;font:700 40px P;color:#A9A6A0}
+#s2 svg{position:absolute;inset:0;z-index:0}#s2 .q{z-index:1}
+/* 3 */
+#s3 h1{position:absolute;top:380px;left:80px;right:80px;font:900 100px/1.35 A;text-align:center}
+#s3 .box{position:absolute;top:1010px;left:110px;right:110px;height:420px;border:5px dashed rgba(245,243,238,.45);border-radius:44px;display:grid;place-items:center;text-align:center;font:800 44px/1.5 A;color:rgba(245,243,238,.55)}
+</style></head><body>
+<section id="s1" class="s"><div class="bg"></div><div class="sh"></div>
+ <div class="chip"><span class="ltr">2 BAC</span> · الفلسفة</div><div class="zf">ZF</div>
+ <div class="stamp" style="top:880px;left:120px">سرّي</div>
+ <div class="t"><h1>واش صاحبك بالصح <span class="hl">فرحان؟</span></h1>
+ <p>ملف رقم <span class="ltr">02</span>: معرفة الغير<br>مالبرانش · سارتر · ميرلوبونتي</p></div>
+ <div class="cta">فيديو جديد<br><b>شوف الريل</b></div></section>
+
+<section id="s2" class="s wall"><div class="zf">ZF</div>
+ <div class="k">سؤال من حيط التحقيق</div>
+ <div class="q">شكون قال: معرفة الغير<br><span class="hl">مستحيلة</span>، غير إسقاط؟</div>
+ <svg width="1080" height="1920" style="z-index:-0"><g stroke="#FFC400" stroke-width="6" fill="none"><path d="M540 700 Q330 800 205 880"/><path d="M540 700 L540 860"/><path d="M540 700 Q750 800 875 880"/></g></svg>
+ <div class="pol" style="left:60px;top:870px;width:290px;height:370px;rotate:-4deg"><i class="pin"></i><div class="ph" style="background-image:url(../comp/assets/img/malebranche.jpg)"></div><div class="nm">أ · مالبرانش</div></div>
+ <div class="pol" style="left:395px;top:850px;width:290px;height:370px"><i class="pin"></i><div class="ph" style="background-image:url(../comp/assets/img/sartre.jpg)"></div><div class="nm">ب · سارتر</div></div>
+ <div class="pol" style="left:730px;top:870px;width:290px;height:370px;rotate:4deg"><i class="pin"></i><div class="ph" style="background-image:url(../comp/assets/img/merleau.jpg)"></div><div class="nm">ج · ميرلوبونتي</div></div>
+ <div class="hint">جاوب فالـ Quiz… والجواب فالريل</div></section>
+
+<section id="s3" class="s wall"><div class="zf">ZF</div>
+ <h1>واش كتعرف صاحبك<br><span class="hl">بالصح</span>؟</h1>
+ <div class="box">حط هنا ملصق «أسئلة»<br>وكتب ليا: كيفاش كتعرف<br>واش صاحبك فرحان بالصح؟</div>
+ <div class="pol" style="left:400px;top:1480px;width:280px;height:300px;rotate:-3deg"><i class="pin"></i><div class="ph" style="background-image:url(../comp/assets/img/pierrot.jpg);background-position:50% 12%"></div><div class="nm">صاحبك</div></div></section>
+<script>const id=location.hash.slice(1)||'s1';document.getElementById(id).style.display='block';</script>
+</body></html>

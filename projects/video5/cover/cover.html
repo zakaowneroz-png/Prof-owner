@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Alex;src:url(../../../brand/fonts/alexandria-arabic-900-normal.woff2);font-weight:900}
+@font-face{font-family:Alex;src:url(../../../brand/fonts/alexandria-arabic-800-normal.woff2);font-weight:800}
+@font-face{font-family:Alex;src:url(../../../brand/fonts/alexandria-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00FF}
+@font-face{font-family:Alex;src:url(../../../brand/fonts/alexandria-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#0B0B0C;overflow:hidden;font-family:Alex,sans-serif;color:#F5F3EE}
+.bg{position:absolute;inset:0;background:50% 0/cover no-repeat}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.35) 0%,rgba(11,11,12,0) 22%,rgba(11,11,12,0) 48%,rgba(11,11,12,.85) 62%,#0B0B0C 78%)}
+.chip{position:absolute;top:310px;left:64px;font:800 30px Alex;padding:12px 28px;border:2.5px solid #F5F3EE;border-radius:999px;background:rgba(11,11,12,.35)}
+.zf{position:absolute;top:300px;right:64px;width:76px;height:76px;border-radius:18px;background:#FFC400;display:grid;place-items:center;font:900 34px Alex;color:#0B0B0C;letter-spacing:-2px;direction:ltr}
+.dos{position:absolute;top:1170px;right:80px;font:800 30px Alex;color:#c9b48a;letter-spacing:2px}
+.txt{position:absolute;left:0;right:0;top:1230px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+h1{font:900 112px/1.2 Alex;white-space:nowrap;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+h1 b{color:#FFC400;font-weight:900}
+h2{font:800 44px/1.3 Alex;color:#D9D6CF}
+.tags{display:flex;gap:20px;margin-top:10px}
+.tag{font:800 40px Alex;padding:10px 28px;border:2px solid rgba(245,243,238,.35);border-radius:22px;background:rgba(245,243,238,.06)}
+</style></head><body>
+<div class="bg"></div><script>document.querySelector(".bg").style.backgroundImage="url("+(location.hash.slice(1)||"f1.jpg")+")"</script><div class="shade"></div>
+<div class="chip"><span style="direction:ltr;unicode-bidi:isolate">2 BAC</span> · الفلسفة</div>
+<div class="zf"><span>ZF</span></div>
+<div class="txt">
+  <h1>واش صاحبك بالصح <b>فرحان؟</b></h1>
+  <h2>معرفة الغير: واش ممكنة ولا مستحيلة؟</h2>
+  <div class="tags"><span class="tag">مالبرانش</span><span class="tag">سارتر</span><span class="tag">ميرلوبونتي</span></div>
+</div>
+<script>document.fonts.ready.then(()=>{const h=document.querySelector('h1');let f=112;while(h.scrollWidth>980&&f>60){f-=2;h.style.fontSize=f+'px'}});</script>
+</body></html>
