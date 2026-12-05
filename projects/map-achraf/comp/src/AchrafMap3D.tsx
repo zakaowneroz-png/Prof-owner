@@ -92,7 +92,8 @@ const cameraAt = (frame: number, duration: number) => {
 const fadeWindow = (frame: number, inF: number, outF: number, len = 14) =>
 	interpolate(frame, [inF, inF + len, outF - len, outF], [0, 1, 1, 0], clamp);
 
-const buildStyle = (): StyleSpecification => ({
+// dpr = Remotion --scale (2 for 4K). Smaller raster tiles load more detailed imagery when rendering larger.
+const buildStyle = (dpr: number): StyleSpecification => ({
 	version: 8,
 	projection: {type: 'globe'},
 	sky: {
@@ -110,7 +111,7 @@ const buildStyle = (): StyleSpecification => ({
 			tiles: [
 				'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
 			],
-			tileSize: 256,
+			tileSize: dpr > 1 ? 128 : 256,
 			maxzoom: 19,
 		},
 		openmaptiles: {type: 'vector', url: 'https://tiles.openfreemap.org/planet'},
@@ -374,13 +375,13 @@ export const AchrafMap3D = () => {
 		const cam = cameraAt(0, durationInFrames);
 		const m = new maplibregl.Map({
 			container: containerRef.current,
-			style: buildStyle(),
+			style: buildStyle(window.devicePixelRatio || 1),
 			...cam,
 			maxPitch: 75,
 			interactive: false,
 			attributionControl: false,
 			fadeDuration: 0,
-			pixelRatio: UI,
+			pixelRatio: UI * (window.devicePixelRatio || 1),
 			transformRequest: (url) => ({url: viaRelay(url)}),
 			canvasContextAttributes: {preserveDrawingBuffer: true},
 		});
