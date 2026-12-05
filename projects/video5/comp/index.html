@@ -16,6 +16,7 @@
       .el { position: absolute; }
       #footBox { position: absolute; inset: 0; overflow: hidden; }
       #foot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 700px; }
+      .shot::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 85% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.5) 100%); }
       .shot { background-size: cover; background-position: center; transform-origin: 50% 45%; }
       /* بطاقات الفصول */
       .chap { background: #050505; }
@@ -65,8 +66,8 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="86.6" data-width="1080" data-height="1920">
-      <div id="footBox"><video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="83.73" data-has-audio="true" playsinline></video></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="84.2" data-width="1080" data-height="1920">
+      <div id="footBox"><video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="81.33" data-has-audio="true" playsinline></video></div>
 
       <div id="shPierrot1" class="layer shot" style="background-image:url(assets/img/pierrot.jpg);background-position:50% 24%"></div>
       <div id="shCave" class="layer shot" style="background-image:url(assets/img/cave.jpg);background-position:42% 45%"></div>
@@ -148,8 +149,8 @@
         <div id="eHandle" class="el h">@zakaria.faykhi<small>احفظ الفيديو وتابع باش يوصلك الملف الجاي</small></div>
       </div>
 
-      <div id="vig" class="layer"></div>
-      <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
+      
+      
     </div>
     <script>
       const $ = (id) => document.getElementById(id);

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+<head><meta charset="UTF-8" /><script src="assets/vendor/gsap.min.js"></script><script src="assets/kit.js"></script>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000}
+#v{position:absolute;inset:0;width:1080px;height:1920px}
+.L{position:absolute;inset:0}
+#img{background:url(assets/img/cave.jpg) 42% 45%/cover}
+#black{background:#000}
+#leak{background:radial-gradient(ellipse 70% 55% at 75% 30%,rgba(255,190,110,.95),rgba(255,140,60,.5) 40%,transparent 75%);mix-blend-mode:screen}
+#lab{position:absolute;top:120px;right:60px;display:flex;align-items:center;gap:22px;z-index:9}
+#lab b{width:110px;height:110px;border-radius:26px;background:var(--accent);color:#0b0b0c;font:900 74px var(--font-title);display:grid;place-items:center}
+#lab span{font:900 64px var(--font-title);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920">
+ <video id="v" src="assets/media/t.mp4" data-start="0" data-duration="16" muted playsinline></video>
+ <div id="img" class="L"></div><div id="black" class="L"></div><div id="leak" class="L"></div>
+ <div id="lab"><b id="n">1</b><span id="nm"></span></div>
+</div>
+<script>
+const $=(i)=>document.getElementById(i), NM=['ذوبان بطيء + هوا خفيف','عبر الأسود + نفَس عميق','ستار ناعم + ورقة','ضوء فيلم + لمعة'];
+document.fonts.ready.then(()=>{
+function render(t){
+  const b=Math.min(3,Math.floor(t/4)), u=t-4*b; $('n').textContent=b+1; $('nm').textContent=NM[b];
+  const A=1.3, B=2.8; let img=0, blk=0, leak=0, clip='none';
+  if(b===0){ img=Math.min(easeInOutCubic(prog(u,A,A+0.8)),1-easeInOutCubic(prog(u,B,B+0.8))); }
+  if(b===1){ const d=(x)=>clamp(1-Math.abs(u-x)/0.4); blk=Math.max(d(A+0.4),d(B+0.4)); img=u>=A+0.4&&u<B+0.4?1:0; }
+  if(b===2){ img=1; const p=easeInOutCubic(prog(u,A,A+0.8)), q=easeInOutCubic(prog(u,B,B+0.8)), x=u<B?p:1-q;
+    const e=1280*x-200; clip=`linear-gradient(to left, #000 ${e}px, transparent ${e+200}px)`; if(x<=0) img=0; }
+  if(b===3){ img=Math.min(easeInOutCubic(prog(u,A,A+0.6)),1-easeInOutCubic(prog(u,B,B+0.6)));
+    const f=(x)=>Math.sin(Math.PI*clamp((u-x)/0.9)); leak=0.55*Math.max(f(A-0.1),f(B-0.1)); }
+  $('img').style.opacity=img; $('img').style.webkitMaskImage=clip; $('img').style.maskImage=clip;
+  $('black').style.opacity=blk; $('leak').style.opacity=leak;
+}
+const tl=gsap.timeline({paused:true}),p={f:0};tl.to(p,{f:480,duration:16,ease:'none',onUpdate:()=>render(Math.round(p.f)/30)},0);render(0);
+window.__timelines={main:tl};});
+</script></body></html>

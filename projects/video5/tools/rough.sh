@@ -1,6 +1,6 @@
 set -e
 cd "$(dirname "$0")/.."
-G="colorchannelmixer=rr=0.952:gg=0.995:bb=1.066,lutrgb=r='val*0.78':g='val*0.78':b='val*0.78'"
+G="null"
 echo "$G" > work/grade.txt
 rm -rf work/segs && mkdir -p work/segs
 python3 - <<'PY'
