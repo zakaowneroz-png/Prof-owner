@@ -26,3 +26,5 @@ projects/*/comp/assets/media/
 projects/*/audio/*.wav
 projects/*/comp/node_modules/
 projects/*/boards/img/raw*.png
+projects/moukafaa/**/*.mp4
+projects/moukafaa/audio/final.wav

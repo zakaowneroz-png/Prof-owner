@@ -4,10 +4,10 @@ import sys, numpy as np
 n = 33; g = np.linspace(0, 1, n)
 b, gg, r = np.meshgrid(g, g, g, indexing='ij')
 y = np.stack([r, gg, b], -1).reshape(-1, 3)
-x = y ** 2.2 * np.array([1.22, 0.97, 0.66]) * 0.78        # warm WB, -0.35 stop
+x = y ** 2.2 * np.array([1.22, 0.97, 0.66]) * 0.88        # warm WB, slightly darker
 y = np.clip(x, 0, None) ** (1 / 2.2)
 L = lambda v: (v * [0.2126, 0.7152, 0.0722]).sum(-1, keepdims=True)
-l = L(y); y = l + (y - l) * 0.72                           # muted colour
+l = L(y); y = l + (y - l) * 0.78                           # muted colour
 tone = lambda v: 0.055 + 0.86 * (1 - np.exp(-2.6 * v)) / (1 - np.exp(-2.6)) * 0.35 + 0.86 * (3 * v**2 - 2 * v**3) * 0.65
 y = tone(np.clip(y, 0, 1))
 l = L(y); sh = np.clip(1 - l * 2.2, 0, 1); mid = np.exp(-((l - 0.45) / 0.22) ** 2); hi = np.clip(l * 2 - 1, 0, 1)

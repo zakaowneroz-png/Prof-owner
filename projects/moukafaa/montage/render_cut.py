@@ -1,0 +1,77 @@
+# Render one montage option from a JSON edit list.
+# usage: python3 render_cut.py edit.json raw_dir audio.wav grade.txt out.mp4
+# edit.json: {"a0": audio start, "dur": seconds, "shots": [
+#   {"at": t_out, "dur": d, "src": "IMG_1589.MOV", "in": t_src, "speed": 0.5,
+#    "z": [z0, z1], "c": [[x0, y0], [x1, y1]], "xf": 0.0 (dissolve secs into this shot), "kick": 0}]}
+import sys, json, subprocess
+import numpy as np, cv2
+
+W, H, FPS = 1080, 1920, 30
+E = json.load(open(sys.argv[1])); RAW, AUD, GRADE, OUT = sys.argv[2:6]
+N = int(round(E['dur'] * FPS))
+
+def probe(p):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate',
+                        '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip().split('\n')[0].strip(',').split('/')
+    return float(r[0]) / float(r[1])
+
+class Reader:                                    # sequential decoder at 1440x2560 (portrait, auto-rotated)
+    def __init__(self, src, t_in):
+        p = f'{RAW}/{src}'; self.fps = probe(p); self.t0 = t_in
+        vf = 'scale=1440:2560:force_original_aspect_ratio=increase:flags=lanczos,crop=1440:2560'
+        self.pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(t_in), '-i', p, '-vf', vf, '-f', 'rawvideo',
+                                    '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE, bufsize=10 ** 8)
+        self.idx = -1; self.buf = {}
+    def get(self, k):
+        while self.idx < k:
+            raw = self.pr.stdout.read(1440 * 2560 * 3)
+            if len(raw) < 1440 * 2560 * 3: break
+            self.idx += 1; self.buf[self.idx] = np.frombuffer(raw, np.uint8).reshape(2560, 1440, 3)
+            for old in [i for i in self.buf if i < self.idx - 2]: del self.buf[old]
+        return self.buf[min(k, self.idx)]
+    def frame(self, t):                          # t = seconds since t_in; blends neighbours for slow 30fps sources
+        f = t * self.fps; k = int(f); a = f - k
+        A = self.get(k)
+        if a < 0.08 or self.fps > 45: return A
+        B = self.get(k + 1); return cv2.addWeighted(A, 1 - a, B, a, 0)
+    def close(self): self.pr.kill()
+
+ease = lambda u: u * u * (3 - 2 * u)
+def place(img, z, cx, cy):
+    s = (W / 1440) * z                           # output px per source px
+    M = np.float32([[s, 0, W / 2 - cx * 1440 * s], [0, s, H / 2 - cy * 2560 * s]])
+    return cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+def clampc(z, c):                                # keep the frame inside the picture
+    hw, hh = 0.5 / z, 0.5 / z
+    return min(max(c[0], hw), 1 - hw), min(max(c[1], hh), 1 - hh)
+
+shots = E['shots']
+enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS),
+                        '-i', '-', '-ss', str(E['a0']), '-t', str(E['dur']), '-i', AUD,
+                        '-filter_complex', f"[0:v]{open(GRADE).read().strip()}[v];[1:a]afade=t=in:d=0.05,afade=t=out:st={E['dur']-0.35}:d=0.35[a]",
+                        '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium',
+                        '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
+readers = {}
+def render_shot(i, t):                           # t = output time
+    s = shots[i]; u = min(1, max(0, (t - s['at']) / s['dur']))
+    if i not in readers: readers[i] = Reader(s['src'], s['in'])
+    img = readers[i].frame((t - s['at']) * s.get('speed', 1.0))
+    z = s['z'][0] + (s['z'][1] - s['z'][0]) * ease(u)
+    if s.get('kick'): z *= 1 + s['kick'] * np.exp(-(t - s['at']) * 9)
+    c0, c1 = s['c']; c = (c0[0] + (c1[0] - c0[0]) * ease(u), c0[1] + (c1[1] - c0[1]) * ease(u))
+    return place(img, z, *clampc(z, c))
+black = np.zeros((H, W, 3), np.uint8)
+for n in range(N):
+    t = n / FPS
+    cur = [i for i, s in enumerate(shots) if s['at'] <= t < s['at'] + s['dur']]
+    if not cur: frame = black
+    else:
+        i = cur[-1]; frame = render_shot(i, t); xf = shots[i].get('xf', 0)
+        if xf and i > 0 and t - shots[i]['at'] < xf and t < shots[i - 1]['at'] + shots[i - 1]['dur'] + xf:
+            a = (t - shots[i]['at']) / xf
+            frame = cv2.addWeighted(render_shot(i - 1, t), 1 - a, frame, a, 0)
+    for i in [k for k in readers if t > shots[k]['at'] + shots[k]['dur'] + 1]: readers.pop(i).close()
+    enc.stdin.write(frame.tobytes())
+enc.stdin.close(); enc.wait()
+for r in readers.values(): r.close()
+print('ok', OUT)
