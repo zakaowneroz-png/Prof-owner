@@ -60,6 +60,11 @@ def render_shot(i, t):                           # t = output time
     c0, c1 = s['c']; c = (c0[0] + (c1[0] - c0[0]) * ease(u), c0[1] + (c1[1] - c0[1]) * ease(u))
     r = s.get('rect'); return place(img, z, c, *(r[2:] if r else (W, H)))
 black = np.zeros((H, W, 3), np.uint8)
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+def LEAK(u):                                     # orange/gold glow sweeping across the frame
+    cx, cy = W * (1.2 - 1.0 * u), H * (0.25 + 0.3 * u)
+    d = np.exp(-(((_xx - cx) / (W * 0.7)) ** 2 + ((_yy - cy) / (H * 0.45)) ** 2))
+    return np.stack([d * 60, d * 150, d * 255], -1)
 for n in range(N):
     t = n / FPS
     act = [i for i, s in enumerate(shots) if s['at'] <= t < s['at'] + s['dur']]
@@ -67,9 +72,10 @@ for n in range(N):
     if not cur: frame = black
     else:
         i = cur[-1]; frame = render_shot(i, t); xf = shots[i].get('xf', 0)
-        if xf and i > 0 and t - shots[i]['at'] < xf and t < shots[i - 1]['at'] + shots[i - 1]['dur'] + xf:
+        pv = max([k for k in range(i) if 'rect' not in shots[k]], default=None)
+        if xf and pv is not None and t - shots[i]['at'] < xf:
             a = (t - shots[i]['at']) / xf
-            frame = cv2.addWeighted(render_shot(i - 1, t), 1 - a, frame, a, 0)
+            frame = cv2.addWeighted(render_shot(pv, t), 1 - a, frame, a, 0)
     if strips:
         frame = frame.copy()
         for i in strips:                         # split-screen bands, each fades/slides in
@@ -80,6 +86,10 @@ for n in range(N):
             sh = np.roll(img, dx, axis=1) if dx else img
             frame[y:y + rh, x:x + rw] = cv2.addWeighted(roi, 1 - a, sh, a, 0) if a < 1 else sh
     for i in [k for k in readers if t > shots[k]['at'] + shots[k]['dur'] + 1]: readers.pop(i).close()
+    for L in E.get('leaks', []):                 # warm light leak: [t_start, dur, strength]
+        if L[0] <= t < L[0] + L[1]:
+            u = (t - L[0]) / L[1]; a = np.sin(np.pi * u) ** 1.5 * L[2]
+            frame = cv2.add(frame, (LEAK(u) * a).astype(np.uint8))
     enc.stdin.write(frame.tobytes())
 enc.stdin.close(); enc.wait()
 for r in readers.values(): r.close()
