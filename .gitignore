@@ -28,3 +28,8 @@ projects/*/comp/node_modules/
 projects/*/boards/img/raw*.png
 kit/tools/__pycache__/
 projects/*/ref/
+projects/*/cover/c[0-9].png
+projects/*/cover/cand/
+projects/*/cover/f[0-9].jpg
+projects/*/trailer/assets/*.wav
+projects/*/trailer/assets/img/*.mp4
