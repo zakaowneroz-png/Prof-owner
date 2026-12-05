@@ -1,0 +1,102 @@
+[
+{
+"t": 4.31,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 6.86,
+"file": "sfx/thud.wav",
+"gain": -12
+},
+{
+"t": 8.55,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 8.58,
+"file": "sfx/thud.wav",
+"gain": -12
+},
+{
+"t": 12.75,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 17.75,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 21.6,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 25.1,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 33.55,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 38.2,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 58.6,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 61.42,
+"file": "sfx/thud.wav",
+"gain": -12
+},
+{
+"t": 63.1,
+"file": "sfx/thud.wav",
+"gain": -12
+},
+{
+"t": 66.7,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 68.65,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 71.6,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 73.25,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 75.9,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 83.88,
+"file": "sfx/soft-air.wav",
+"gain": -14
+},
+{
+"t": 84.73,
+"file": "sfx/thud.wav",
+"gain": -12
+}
+]

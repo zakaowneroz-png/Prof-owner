@@ -1,0 +1,13 @@
+- merleau.jpg: File:Maurice Merleau-Ponty.jpg — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Maurice_Merleau-Ponty.jpg
+- pierrot.jpg: File:Jean-Antoine Watteau - Pierrot, dit autrefois Gilles.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Jean-Antoine_Watteau_-_Pierrot,_dit_autrefois_Gilles.jpg
+- narcissus.jpg: File:Michelangelo Merisi da Caravaggio - Narcissus - WGA04109.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Michelangelo_Merisi_da_Caravaggio_-_Narcissus_-_WGA04109.jpg
+- laughing.jpg: File:Frans Hals - Laughing Boy - 1032 - Mauritshuis.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Laughing_Boy_-_1032_-_Mauritshuis.jpg
+- twomen.jpg: File:Caspar David Friedrich - Two Men Contemplating the Moon - Google Art Project.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Two_Men_Contemplating_the_Moon_-_Google_Art_Project.jpg
+- malebranche.jpg: File:Nicolas Malebranche (par Desrochers).jpg — Public domain — https://commons.wikimedia.org/wiki/File:Nicolas_Malebranche_(par_Desrochers).jpg
+- masks.jpg: File:James Ensor - Masks Mocking Death.jpg — Public domain — https://commons.wikimedia.org/wiki/File:James_Ensor_-_Masks_Mocking_Death.jpg
+- sartre.jpg: File:Jean-Paul Sartre 1967 (cropped).jpg — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Jean-Paul_Sartre_1967_(cropped).jpg
+- cave.jpg: File:Grot van Plato, RP-P-OB-10.544.jpg — CC0 — https://commons.wikimedia.org/wiki/File:Grot_van_Plato,_RP-P-OB-10.544.jpg
+- rain.jpg: File:Gustave Caillebotte - Jour de pluie à Paris.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Jour_de_pluie_%C3%A0_Paris.jpg
+- hammershoi.jpg: File:Interior (Vilhelm Hammershøi) - Nationalmuseum - 21409.tif — Public domain — https://commons.wikimedia.org/wiki/File:Interior_(Vilhelm_Hammersh%C3%B8i)_-_Nationalmuseum_-_21409.tif
+- prodigal.jpg: File:Rembrandt Harmensz. van Rijn - The Return of the Prodigal Son.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_-_The_Return_of_the_Prodigal_Son.jpg
+- renoir.jpg: File:Luncheon of the Boating Party Renoir 1881.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Luncheon_of_the_Boating_Party_Renoir_1881.jpg
