@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>باقي الوقت؟ · Prof Zakaria Faykhi</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/kit.js"></script>
+    <script src="assets/captions.js"></script>
+    <script src="assets/edit.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); direction: rtl; }
+      .layer { position: absolute; inset: 0; }
+      .hide { display: none; }
+      .fwrap { position: absolute; inset: 0; transform-origin: 540px 700px; }
+      .fwrap video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .el { position: absolute; }
+      .y { color: var(--accent); }
+      .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+      .line { position: absolute; height: 9px; border-radius: 5px; background: var(--paper); transform-origin: 100% 50%; transform: scaleX(0); }
+
+      /* counter card (behind the teacher) */
+      #card { left: 130px; right: 130px; top: 70px; height: 420px; border-radius: 36px; background: rgba(11,11,12,.74);
+        backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 2px solid rgba(245,243,238,.14); text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+      #cLabel { left: 0; right: 0; top: 24px; font: 700 42px/1.2 var(--font-caption); color: var(--paper); }
+      #cSix { left: 0; right: 0; top: 76px; font: 900 150px/1.15 var(--font-title); color: var(--paper); }
+      #cSix .in { position: relative; display: inline-block; }
+      #cSixX { left: -30px; right: -30px; top: 52%; rotate: -5deg; }
+      #cAsk { left: 0; right: 0; top: 262px; font: 700 40px/1 var(--font-caption); color: var(--text-2); }
+      #pills { position: absolute; left: 0; right: 0; top: 256px; display: flex; justify-content: center; gap: 14px; }
+      .pill { position: relative; padding: 12px 28px; border-radius: 999px; background: #2a2a2e; font: 800 38px/1 var(--font-title); color: var(--text-2); }
+      .pill .line { left: 14px; right: 14px; top: 46%; height: 6px; rotate: -4deg; }
+      #cNew { left: 0; right: 0; top: 110px; font: 900 108px/1.2 var(--font-title); color: var(--accent); white-space: nowrap; }
+      #cRing { inset: -6px; border-radius: 40px; border: 6px solid var(--accent); }
+
+      /* level words behind the head */
+      .bw { font: 900 Alexandria; text-shadow: 0 6px 30px rgba(0,0,0,.35); white-space: nowrap; }
+      #bBac { right: 620px; top: 600px; font: 900 150px/1.1 var(--font-title); color: var(--accent); }
+      #b2Bac { right: 690px; top: 600px; font: 900 150px/1.1 var(--font-title); color: var(--accent); }
+      #bFirst, #b2First { left: 720px; top: 600px; font: 900 96px/1.05 var(--font-title); color: var(--paper); text-align: right; }
+
+      /* front graphics */
+      #big { left: 90px; right: 90px; top: 1160px; height: 230px; white-space: nowrap; border-radius: 36px; background: rgba(11,11,12,.78); border: 6px solid var(--accent);
+        display: grid; place-items: center; font: 900 100px/1.2 var(--font-title); color: var(--paper); }
+      #big .mkw { position: relative; padding: 0 16px; isolation: isolate; color: var(--ink); }
+      #bigMk { position: absolute; left: 0; right: 0; top: -0.02em; bottom: -0.12em; background: var(--accent); border-radius: 14px; transform-origin: 100% 50%; transform: scaleX(0); z-index: -1; }
+      #ans { left: 80px; right: 80px; top: 1150px; border-radius: 34px; background: var(--paper); color: var(--ink); padding: 34px 40px; display: flex; align-items: center; gap: 30px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+      #ans .tx { font: 900 62px/1.3 var(--font-title); }
+      #ans .tx small { display: block; font: 700 34px/1.2 var(--font-caption); color: #6B675F; }
+      #ans .mkw { position: relative; padding: 0 10px; isolation: isolate; }
+      #ansMk { position: absolute; left: 0; right: 0; bottom: 0.06em; height: 0.42em; background: var(--accent); border-radius: 6px; transform-origin: 100% 50%; transform: scaleX(0); z-index: -1; }
+      #ansOk { flex: none; width: 110px; height: 110px; border-radius: 28px; background: var(--accent); display: grid; place-items: center; }
+      .chip { display: inline-flex; align-items: center; gap: 16px; font: 800 46px/1 var(--font-title); padding: 20px 34px; border-radius: 999px; white-space: nowrap; }
+      .chip.k { background: rgba(11,11,12,.82); color: var(--paper); border: 3px solid var(--accent); }
+      .chip.yy { background: var(--accent); color: var(--ink); }
+      .chip svg { width: 50px; height: 50px; }
+      #icSend { top: 150px; left: 0; right: 0; margin: 0 auto; width: max-content; }
+      #icPrep { top: 270px; left: 0; right: 0; margin: 0 auto; width: max-content; }
+      #icInsta { top: 150px; left: 0; right: 0; margin: 0 auto; width: max-content; }
+
+      #vig { background: radial-gradient(62% 46% at 50% 40%, transparent 35%, rgba(0,0,0,.92) 100%); pointer-events: none; }
+      #frz { position: absolute; inset: 22px; border: 7px solid var(--accent); border-radius: 26px; pointer-events: none; }
+      #phone { left: 34px; top: 300px; width: 410px; height: 888px; border-radius: 54px; background: #000; padding: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.55); border: 3px solid #2F2F33; }
+      #phone .scr { position: relative; width: 100%; height: 100%; border-radius: 44px; overflow: hidden; }
+      #phone img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 2% 37%; }
+      /* end card */
+      #endSheet { background: var(--ground); border-top: 8px solid var(--accent); }
+      #endLogo { top: 640px; left: 450px; width: 180px; height: 180px; border-radius: 44px; background: var(--accent); display: grid; place-items: center; }
+      #endLogo span { font: 900 86px/1 var(--font-title); color: var(--ink); letter-spacing: -4px; direction: ltr; }
+      #endName { top: 880px; left: 0; right: 0; text-align: center; font: 900 66px/1.2 var(--font-title); color: var(--paper); direction: ltr; }
+      #endHandle { top: 975px; left: 0; right: 0; text-align: center; font: 600 42px/1.2 var(--font-title); color: var(--text-2); direction: ltr; }
+      #endCta { top: 1120px; left: 0; right: 0; text-align: center; font: 900 70px/1.3 var(--font-title); color: var(--paper); }
+      #endCta .mkw { position: relative; padding: 0 14px; isolation: isolate; color: var(--ink); }
+      #endCtaMk { position: absolute; left: 0; right: 0; top: 0.14em; bottom: 0.04em; background: var(--accent); border-radius: 10px; transform-origin: 100% 50%; transform: scaleX(0); z-index: -1; }
+
+      /* captions */
+      .cap { position: absolute; left: 40px; right: 40px; text-align: center; white-space: nowrap; font-family: var(--font-caption); color: var(--text); text-shadow: var(--cap-edge); direction: rtl; }
+      .cap .l1, .cap .l2 { position: relative; line-height: 1.4; }
+      .cap .w { display: inline-block; margin: 0 9px; font-weight: 700; font-size: 66px; }
+      .cap .w.s { font-family: var(--font-title); font-weight: 900; font-size: 86px; color: var(--ink); text-shadow: none; position: relative; padding: 0 14px; isolation: isolate; }
+      .cap .w.s .mk { position: absolute; left: 0; right: 0; top: 0.18em; bottom: 0.1em; background: var(--accent); border-radius: 10px; transform-origin: 100% 50%; z-index: -1; }
+      .cap .w.s .tx { position: relative; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="38.833" data-width="1080" data-height="1920">
+      <div id="footWrap" class="fwrap"><video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="36.333" data-has-audio="true" playsinline></video></div>
+
+      <!-- behind the teacher -->
+      <div id="card" class="el">
+        <div id="cLabel" class="el">باقي ليك ل<span class="y">شهر <span class="ltr">6</span></span>:</div>
+        <div id="cSix" class="el"><span class="in"><span class="ltr">6</span> شهور<i id="cSixX" class="line"></i></span></div>
+        <div id="cAsk" class="el">…بصح؟</div>
+        <div id="pills">
+          <span id="p1" data-keep="1" class="pill">رمضان<i id="p1x" class="line"></i></span>
+          <span id="p2" data-keep="1" class="pill">العطلة<i id="p2x" class="line"></i></span>
+          <span id="p3" data-keep="1" class="pill">الفروض<i id="p3x" class="line"></i></span>
+        </div>
+        <div id="cNew" class="el"><span class="ltr">3</span> شهور ونص</div>
+        <div id="cRing" class="el"></div>
+      </div>
+      <div id="bBac" class="el">الباك</div>
+      <div id="bFirst" class="el">الأولى<br>باك</div>
+
+      <div id="subjWrap" class="fwrap"><video id="subj" src="assets/media/subject.webm" data-start="0" data-duration="36.333" muted playsinline></video></div>
+
+      <div id="vig" class="layer"></div>
+      <div id="frz" class="layer"></div>
+      <!-- in front -->
+      <div id="big" class="el"><span class="mkw"><i id="bigMk"></i><span class="ltr">3</span> شهور ونص</span></div>
+      <div id="ans" class="el"><div id="ansOk"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+        <div class="tx">آه، درت داكشي<br>اللي كان <span class="mkw"><i id="ansMk"></i>خاصني ندير</span><small>— نتا، فشهر <span class="ltr">6</span></small></div></div>
+      <div id="icSend" class="el chip k"><svg viewBox="0 0 24 24" fill="none" stroke="#FFC400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>صيفطو لصاحبك</div>
+      <div id="icPrep" class="el chip yy">خاصو يبريباري</div>
+      <div id="phone" class="el"><div class="scr"><img id="phoneImg" src="assets/img/insta-profile.png" alt=""></div></div>
+
+      <div id="caps" class="layer"></div>
+
+      <div id="endSheet" class="layer hide">
+        <div id="endLogo" class="el"><span>ZF</span></div>
+        <div id="endName" class="el">Prof Zakaria Faykhi</div>
+        <div id="endHandle" class="el">@zakaria.faykhi</div>
+        <div id="endCta" class="el"><span class="mkw"><i id="endCtaMk"></i>احفظ</span> وتابع</div>
+      </div>
+    </div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const blurF = (b) => (b > 0.2 ? `blur(${b.toFixed(2)}px)` : "none");
+      const FACES = ['900 150px "Alexandria"', '800 40px "Alexandria"', '600 40px "Alexandria"', '700 66px "Plex Arabic"'];
+      Promise.all(FACES.map((f) => document.fonts.load(f, "الباك AB 6"))).then(() => document.fonts.ready).then(() => {
+        const E = window.EDIT;
+        const word = (w) => { const s = w.startsWith("*"); w = w.replace(/^\*/, "").replace(/(\d+)/g, '<span class="ltr">$1</span>');
+          return s ? `<span class="w s"><i class="mk"></i><span class="tx">${w}</span></span>` : `<span class="w">${w}</span>`; };
+        const caps = E.CAPS.map((c) => {
+          const el = document.createElement("div"); el.className = "cap";
+          el.innerHTML = `<div class="l1">${c.l1.map(word).join("")}</div><div class="l2">${c.l2.map(word).join("")}</div>`;
+          $("caps").appendChild(el);
+          const ws = (sel) => [...el.querySelectorAll(sel + " .w")].map((w) => ({ w, mk: w.querySelector(".mk") }));
+          return { el, l1: ws(".l1"), l2: ws(".l2") };
+        });
+        const paint = (id, st) => {
+          const el = $(id); if (!el) return;
+          if (st.p !== undefined && st.on === undefined) { el.style.transform = `scaleX(${st.p})`; return; }
+          if (el.dataset.keep) { el.style.display = ""; el.style.visibility = st.on ? "visible" : "hidden"; } else el.style.display = st.on ? "" : "none";
+          if (!st.on) return;
+          Object.assign(el.style, { translate: `${(st.x || 0).toFixed(2)}px ${(st.y || 0).toFixed(2)}px`, opacity: st.o, filter: blurF(st.blur || 0), scale: `${st.s ?? 1}` });
+        };
+        function render(f) {
+          const S = E.sceneAt(f);
+          const gf = S.fz.g > 0.001 ? `grayscale(${S.fz.g.toFixed(3)}) contrast(${(1 + 0.15 * S.fz.g).toFixed(3)}) brightness(${(1 - 0.2 * S.fz.g).toFixed(3)})` : "none";
+          for (const w of ["footWrap", "subjWrap"]) { $(w).style.scale = `${S.k}`; $(w).style.display = S.footOn ? "" : "none"; $(w).style.filter = gf; }
+          $("card").style.filter = gf;
+          $("vig").style.opacity = S.vig.toFixed(3); $("frz").style.opacity = S.fz.frame.toFixed(3);
+          $("phoneImg").style.transform = `scale(${(1 + 1.2 * S.pz).toFixed(4)})`;
+          for (const id in S.ui) paint(id, S.ui[id]);
+          const es = S.ui.endSheet; $("endSheet").classList.toggle("hide", !es.on); if (es.on) $("endSheet").style.translate = `0px ${es.y}px`;
+          const zone = S.zone;
+          S.caps.forEach((c, i) => { const D = caps[i], vis = c.visible && zone;
+            D.el.style.display = vis ? "" : "none"; if (!vis) return;
+            D.el.style.top = `${E.ZONE_TOP[zone]}px`;
+            Object.assign(D.el.style, { translate: `0px ${c.exit.y}px`, opacity: c.exit.o, filter: blurF(c.exit.blur) });
+            const pw = (els, st) => els.forEach((w, k) => { const s = st[k]; Object.assign(w.w.style, { translate: `0px ${s.y.toFixed(2)}px`, opacity: s.o, filter: blurF(s.blur) }); if (w.mk) w.mk.style.transform = `scaleX(${s.mk})`; });
+            pw(D.l1, c.l1); pw(D.l2, c.l2); });
+        }
+        const tl = gsap.timeline({ paused: true }), proxy = { f: 0 }, FR = Math.round(E.DUR * E.FPS);
+        tl.to(proxy, { f: FR, duration: E.DUR, ease: "none", onUpdate: () => render(Math.min(FR - 1, Math.round(proxy.f))) }, 0);
+        render(0);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>
