@@ -1,17 +1,19 @@
 """Intro sound mix: music bed + SFX cues timed to the composition. Usage: python3 mix.py <out.wav>"""
 import subprocess, sys, os
 K = os.path.join(os.path.dirname(__file__), "../../../kit/audio")
-DUR = 23.05
-D, E = 13.65, 17.65
+DUR = 22.0
+D, E = 12.6, 16.6
 F = E + 2.5
+T = [6.75, 8.05, 9.35, 10.65]  # swaps in the «أستاذ ...» slot
 CUES = [  # (time s, file, gain dB)
     (0.10, "whoosh-short", -8), (0.15, "pen-soft", -3),
     (1.60, "whoosh", -7), (2.00, "pop", -9),
     (3.05, "whoosh-short", -10), (3.62, "click", -11), (4.05, "click", -11),
     (4.95, "whoosh-short", -10), (5.15, "pop", -9),
-    (5.45, "whoosh", -7), (5.70, "pop", -9), (6.05, "whoosh-short", -12), (6.80, "whoosh", -7),
-    (7.25, "pop", -10), (8.10, "pop", -10), (8.40, "pen-soft", -4), (9.60, "pop", -10), (9.90, "pen-soft", -4),
-    (11.00, "pop", -10), (11.30, "pen-soft", -4), (12.45, "pop", -10), (12.75, "pen-soft", -4),
+    (5.45, "whoosh", -5), (5.60, "pen-soft", -2),
+    (6.20, "pop", -10),
+    *[(t, "whoosh-short", -14) for t in T], *[(t + 0.05, "pen-soft", -4) for t in T],
+    (12.10, "whoosh-short", -10),
     (D, "pop", -8), (D + 1.3, "whoosh", -7),
     (E - 0.05, "whoosh-short", -9), (E + 1.0, "pop", -8), (E + 1.45, "ping", -10),
     (F - 0.05, "whoosh", -6), (F + 0.35, "impact-bass-2", -6), (F + 0.5, "sparkle", -9), (F + 0.95, "pen-soft", -4),

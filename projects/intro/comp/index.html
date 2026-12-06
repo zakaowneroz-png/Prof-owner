@@ -42,14 +42,8 @@
       #nameCaret { width: 9px; height: 128px; background: var(--accent); top: 845px; left: 560px; }
       #dot { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); left: 517px; top: 897px; }
 
-      /* 4. الكبسولة */
-      #cap { left: 150px; top: 790px; width: 780px; height: 300px; border-radius: 150px; background: var(--paper); transform-origin: 50% 50%; }
-      #capOrbit { left: 410px; top: 760px; width: 360px; height: 360px; border-radius: 50%; border: 2px solid rgba(11,11,12,.12); }
-      #orb { left: 680px; top: 845px; width: 190px; height: 190px; border-radius: 50%;
-        background: radial-gradient(circle at 34% 30%, #FFF1B8 0%, #FFD84D 18%, #FFC400 48%, #C79400 82%, #8A6A00 100%);
-        box-shadow: 0 18px 40px rgba(0,0,0,.28), inset -10px -14px 30px rgba(0,0,0,.18); }
-      .tick { width: 30px; height: 2px; background: rgba(245,243,238,.35); }
-
+      /* 4. مسحة القلم الأصفر */
+      #band { left: 0; top: -240px; width: 2620px; height: 2400px; background: linear-gradient(to right, #0F3B2C 0 220px, var(--accent) 220px 100%); }
       /* 5. التعريف */
       #jobRow { left: 0; right: 0; top: 880px; height: 140px; font: 800 86px/140px var(--font-title); color: var(--ink); white-space: nowrap; }
       #jProf { top: 0; opacity: 0; }
@@ -84,20 +78,12 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="23.05" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.0" data-width="1080" data-height="1920">
       <div id="dark" class="layer"></div>
 
       <!-- 1. التحية -->
       <div id="hi" class="el center"><span class="hlw"><i class="bar" id="hiBar"></i><span class="tx" id="hiTx">مرحبا بيكم</span></span></div>
 
-      <!-- 4. الكبسولة (على الأسود) -->
-      <div id="capWrap" class="layer" style="opacity:0">
-        <div class="el tick" style="left:120px;top:940px"></div><div class="el tick" style="left:930px;top:940px"></div>
-        <div class="el tick" style="left:540px;top:740px;width:2px;height:30px"></div><div class="el tick" style="left:540px;top:1110px;width:2px;height:30px"></div>
-        <div id="cap" class="el"></div>
-        <div id="capOrbit" class="el"></div>
-        <div id="orb" class="el"></div>
-      </div>
 
       <!-- الورق -->
       <div id="paper" class="layer">
@@ -117,6 +103,9 @@
           <div id="s4" class="el sw">للثانية بكالوريا</div>
         </div>
       </div>
+
+      <!-- 4. مسحة القلم -->
+      <div id="band" class="el"></div>
 
       <!-- 6-7. الصورة → البطاقة -->
       <div id="card" class="el">
@@ -189,23 +178,12 @@
         tl.to("#dot", { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 5.15);
         tl.to("#sil", { y: 820, duration: 0.45, ease: "power3.in" }, 4.95);
 
-        // ---------- 4. الكبسولة على الأسود (5.4 – 7.1)
-        tl.to("#paper", { clipPath: "inset(0 0 100% 0)", duration: 0.4, ease: MOVE }, 5.45);
-        tl.set("#capWrap", { opacity: 1 }, 5.45);
-        tl.fromTo("#cap", { scaleX: 0.25, scaleY: 0.25, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.55, ease: IN }, 5.55);
-        tl.fromTo("#orb", { scale: 0, x: 0 }, { scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 5.7);
-        tl.fromTo("#capOrbit", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: IN }, 5.8);
-        tl.to("#orb", { x: -360, rotation: -200, duration: 0.85, ease: MOVE }, 6.05);
-        tl.to("#capOrbit", { x: -180, duration: 0.85, ease: MOVE }, 6.05);
-        // الكبسولة تكبر حتى تغطي الشاشة: تصبح الورقة
-        tl.to("#orb", { scale: 0, duration: 0.25, ease: "power2.in" }, 6.75);
-        tl.to("#capOrbit", { opacity: 0, duration: 0.2 }, 6.75);
-        tl.to("#cap", { scaleX: 1.6, scaleY: 7.2, borderRadius: 0, duration: 0.42, ease: "power3.in" }, 6.8);
-        tl.set("#paper", { clipPath: "inset(0% 0 0 0)" }, 7.2);
-        tl.set(["#sil", "#name", "#dot"], { opacity: 0 }, 7.2);
-        tl.set("#capWrap", { opacity: 0 }, 7.22);
+        // ---------- 4. مسحة القلم الأصفر تمسح الورقة (5.4 – 6.2)
+        gsap.set("#band", { x: 1500, skewX: -16 });
+        tl.fromTo("#band", { x: 1500 }, { x: -3300, duration: 0.9, ease: "power2.inOut" }, 5.4);
+        tl.set(["#sil", "#name", "#dot"], { opacity: 0 }, 5.85);
 
-        // ---------- 5. التعريف (7.2 – 13.65)
+        // ---------- 5. التعريف (6.2 – 12.6)
         // «أستاذ» ثابتة على اليمين، والكلمات تتبدل بنفس الحركة كل مرة
         const SW = ["#s1", "#s2", "#s3", "#s4"].map((q) => document.querySelector(q));
         const prof = document.querySelector("#jProf"), bar = document.querySelector("#slotBar");
@@ -219,8 +197,8 @@
         Object.assign(bar.style, { right: (1080 - slotR) + "px", width: maxW + "px" });
         gsap.set(bar, { scaleX: 0, transformOrigin: "100% 50%" });
         const fit = (i) => (wS[i] + 2 * PAD) / maxW;
-        rise("#jProf", 7.25, 0.5, 60);
-        const T = [7.8, 9.1, 10.4, 11.7];
+        rise("#jProf", 6.2, 0.5, 60);
+        const T = [6.75, 8.05, 9.35, 10.65];
         T.forEach((t, i) => {
           if (i === 0) tl.to(bar, { scaleX: fit(0), duration: 0.4, ease: MOVE }, t);
           else {
@@ -229,9 +207,9 @@
           }
           rise(SW[i], t + 0.15, 0.45, 70);
         });
-        leave("#jobRow", 13.15, 0.35, -80);
-        tl.fromTo("#paper", { scale: 1 }, { scale: 1.02, duration: 6.7, ease: "none" }, 7.2);
-        const D = 13.65; // بداية الصورة
+        leave("#jobRow", 12.1, 0.35, -80);
+        tl.fromTo("#paper", { scale: 1 }, { scale: 1.02, duration: 6.4, ease: "none" }, 6.15);
+        const D = 12.6; // بداية الصورة
 
         // ---------- 6. الصورة في دائرة (D – D+1.3)
         tl.fromTo("#card", { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(1.5)" }, D);
@@ -264,6 +242,7 @@
         // ---------- 9. البطاقة الختامية (D+6.5 – D+9.4)
         const F = E + 2.5;
         tl.to("#endSheet", { yPercent: 0, duration: 0.5, ease: MOVE }, F - 0.05);
+        tl.to(["#ig", "#igHandle", "#igCta", "#endName"], { opacity: 0, duration: 0.15 }, F + 0.45);
         tl.to("#zf", { scale: 1, duration: 0.5, ease: "back.out(2)" }, F + 0.35);
         rise("#pz", F + 0.5, 0.5, 40);
         rise("#pzH", F + 0.6, 0.5, 30);
