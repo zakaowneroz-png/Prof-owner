@@ -1,0 +1,1 @@
+lut3d=file=/home/user/Prof-owner/projects/moukafaa/grade/looks/4_golden_honey.cube,format=gbrp,split[b][h];[h]curves=all='0/0 0.5/0 1/1',gblur=sigma=34,colorchannelmixer=rr=1:gg=0.5:bb=0.15[hl];[b][hl]blend=all_mode=screen:all_opacity=0.45,format=yuv444p,vignette=angle=PI/5,noise=c0s=6:c0f=t+u,format=yuv420p

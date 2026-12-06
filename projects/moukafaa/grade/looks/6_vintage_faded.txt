@@ -1,0 +1,1 @@
+lut3d=file=/home/user/Prof-owner/projects/moukafaa/grade/looks/6_vintage_faded.cube,format=gbrp,split[b][h];[h]curves=all='0/0 0.55/0 1/1',gblur=sigma=30,colorchannelmixer=rr=1:gg=0.5:bb=0.15[hl];[b][hl]blend=all_mode=screen:all_opacity=0.3,format=yuv444p,vignette=angle=PI/4.6,noise=c0s=12:c0f=t+u,format=yuv420p
