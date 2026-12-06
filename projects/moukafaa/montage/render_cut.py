@@ -6,7 +6,7 @@
 import sys, json, subprocess
 import numpy as np, cv2
 
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1920, 1080, 30
 E = json.load(open(sys.argv[1])); RAW, AUD, GRADE, OUT = sys.argv[2:6]
 N = int(round(E['dur'] * FPS))
 
@@ -15,18 +15,23 @@ def probe(p):
                         '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip().split('\n')[0].strip(',').split('/')
     return float(r[0]) / float(r[1])
 
-class Reader:                                    # sequential decoder at 1440x2560 (portrait, auto-rotated)
+class Reader:                                    # sequential decoder: portrait at native 2160 wide, landscape scaled to 1920
     def __init__(self, src, t_in):
         p = f'{RAW}/{src}'; self.fps = probe(p); self.t0 = t_in
-        vf = 'scale=1440:2560:force_original_aspect_ratio=increase:flags=lanczos,crop=1440:2560'
+        vw, vh = [int(v) for v in subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                  'stream=width,height:stream_side_data=rotation', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.split('\n')[0].strip(',').split(',')[:2]]
+        rot = '90' in subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream_side_data=rotation', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout
+        if rot: vw, vh = vh, vw
+        self.w = 2160 if vh > vw else 1920; self.h = int(round(self.w * vh / vw / 2)) * 2
+        vf = f'scale={self.w}:{self.h}:flags=lanczos'
         self.pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(t_in), '-i', p, '-vf', vf, '-f', 'rawvideo',
                                     '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE, bufsize=10 ** 8)
         self.idx = -1; self.buf = {}
     def get(self, k):
         while self.idx < k:
-            raw = self.pr.stdout.read(1440 * 2560 * 3)
-            if len(raw) < 1440 * 2560 * 3: break
-            self.idx += 1; self.buf[self.idx] = np.frombuffer(raw, np.uint8).reshape(2560, 1440, 3)
+            n = self.w * self.h * 3; raw = self.pr.stdout.read(n)
+            if len(raw) < n: break
+            self.idx += 1; self.buf[self.idx] = np.frombuffer(raw, np.uint8).reshape(self.h, self.w, 3)
             for old in [i for i in self.buf if i < self.idx - 2]: del self.buf[old]
         return self.buf[min(k, self.idx)]
     def frame(self, t):                          # t = seconds since t_in; blends neighbours for slow 30fps sources
@@ -38,10 +43,11 @@ class Reader:                                    # sequential decoder at 1440x25
 
 ease = lambda u: u * u * (3 - 2 * u)
 def place(img, z, c, rw=W, rh=H):
-    s = max(rw / 1440, rh / 2560) * z            # output px per source px (cover-fit, then zoom)
-    hw, hh = rw / (1440 * s) / 2, rh / (2560 * s) / 2          # keep the frame inside the picture
+    sh_, sw_ = img.shape[:2]
+    s = max(rw / sw_, rh / sh_) * z              # output px per source px (cover-fit, then zoom)
+    hw, hh = rw / (sw_ * s) / 2, rh / (sh_ * s) / 2            # keep the frame inside the picture
     cx, cy = min(max(c[0], hw), 1 - hw), min(max(c[1], hh), 1 - hh)
-    M = np.float32([[s, 0, rw / 2 - cx * 1440 * s], [0, s, rh / 2 - cy * 2560 * s]])
+    M = np.float32([[s, 0, rw / 2 - cx * sw_ * s], [0, s, rh / 2 - cy * sh_ * s]])
     return cv2.warpAffine(img, M, (rw, rh), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 shots = E['shots']
@@ -81,9 +87,9 @@ for n in range(N):
         for i in strips:                         # split-screen bands, each fades/slides in
             x, y, rw, rh = shots[i]['rect']; img = render_shot(i, t)
             a = min(1, (t - shots[i]['at']) / shots[i].get('fin', 0.18))
-            dx = int((1 - ease(a)) * 60 * shots[i].get('dir', 1))
+            dy = int((1 - ease(a)) * 60 * shots[i].get('dir', 1))
             roi = frame[y:y + rh, x:x + rw]
-            sh = np.roll(img, dx, axis=1) if dx else img
+            sh = np.roll(img, dy, axis=0) if dy else img
             frame[y:y + rh, x:x + rw] = cv2.addWeighted(roi, 1 - a, sh, a, 0) if a < 1 else sh
     for i in [k for k in readers if t > shots[k]['at'] + shots[k]['dur'] + 1]: readers.pop(i).close()
     for L in E.get('leaks', []):                 # warm light leak: [t_start, dur, strength]
