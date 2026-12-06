@@ -40,7 +40,7 @@ window.EDIT = (() => {
     S("cNew", rise(t, 10.5, 99, { dy: 40 }));
     S("cRing", { on: t >= 18.3 && t < 20.4, y: 0, o: clamp((t - 18.3) * 5) * (1 - prog(t, 20, 20.4)), s: 1 });
     // the reveal on the chest: «3 شهور ونص»
-    S("big", popIn(t, 8.57 - L, 10.55, 0.3)); S("bigMk", draw(t, 8.85, 0.4));
+    S("big", popIn(t, 8.57 - L, 10.55, 0.3)); S("bigMk", draw(t, 8.5, 0.05));
     // hook: level words rise from behind the head
     S("bBac", behind(t, 0.48 - L, 2.45)); S("bFirst", behind(t, 1.06 - L, 2.6));
     // the answer, said in June
