@@ -19,6 +19,7 @@ def look(wb, exp, sat, black, contrast, sh, mid, hi, shoulder=0.86, skin=0.0):
 LOOKS = {
  '1_amber_current': None,
  '2_kodak_film': dict(wb=[1.05, 1.0, 0.9], exp=0.9, sat=1.08, black=0.015, contrast=0.8, sh=[-0.03, 0.01, 0.035], mid=[0.03, 0.008, -0.03], hi=[0.035, 0.02, -0.035], shoulder=0.95, skin=1.5),
+ '7_kodak_warm':  dict(wb=[1.13, 1.0, 0.8], exp=0.9, sat=1.05, black=0.018, contrast=0.8, sh=[-0.012, 0.01, 0.018], mid=[0.048, 0.016, -0.042], hi=[0.04, 0.025, -0.045], shoulder=0.95, skin=1.5),
  '3_teal_orange': dict(wb=[1.0, 1.0, 1.0], exp=0.9, sat=1.0, black=0.03, contrast=0.55, sh=[-0.08, 0.03, 0.09], mid=[0.06, 0.0, -0.06], hi=[0.04, 0.01, -0.04], shoulder=0.93, skin=2.5),
  '4_golden_honey': dict(wb=[1.28, 1.04, 0.62], exp=1.1, sat=0.95, black=0.07, contrast=0.2, sh=[0.05, 0.025, -0.02], mid=[0.06, 0.035, -0.05], hi=[0.04, 0.03, -0.02], shoulder=0.96),
  '5_bleach_drama': dict(wb=[1.02, 1.0, 0.94], exp=0.9, sat=0.32, black=0.02, contrast=0.95, sh=[0.0, 0.006, 0.015], mid=[0.02, 0.01, -0.01], hi=[0.015, 0.012, 0.005], shoulder=0.9),
