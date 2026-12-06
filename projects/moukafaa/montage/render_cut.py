@@ -15,6 +15,12 @@ def probe(p):
                         '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip().split('\n')[0].strip(',').split('/')
     return float(r[0]) / float(r[1])
 
+class Still:                                     # a photo, decoded once at full resolution
+    def __init__(self, src, t_in):
+        self.img = cv2.imread(f'{RAW}/{src}')
+    def frame(self, t): return self.img
+    def close(self): pass
+
 class Reader:                                    # sequential decoder: portrait at native 2160 wide, landscape scaled to 1920
     def __init__(self, src, t_in):
         p = f'{RAW}/{src}'; self.fps = probe(p); self.t0 = t_in
@@ -59,12 +65,17 @@ enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_f
 readers = {}
 def render_shot(i, t):                           # t = output time
     s = shots[i]; u = min(1, max(0, (t - s['at']) / s['dur']))
-    if i not in readers: readers[i] = Reader(s['src'], s['in'])
+    if i not in readers: readers[i] = (Still if s['src'].lower().endswith('.jpg') else Reader)(s['src'], s['in'])
     img = readers[i].frame((t - s['at']) * s.get('speed', 1.0))
     z = s['z'][0] + (s['z'][1] - s['z'][0]) * ease(u)
     if s.get('kick'): z *= 1 + s['kick'] * np.exp(-(t - s['at']) * 9)
     c0, c1 = s['c']; c = (c0[0] + (c1[0] - c0[0]) * ease(u), c0[1] + (c1[1] - c0[1]) * ease(u))
-    r = s.get('rect'); return place(img, z, c, *(r[2:] if r else (W, H)))
+    r = s.get('rect'); out = place(img, z, c, *(r[2:] if r else (W, H)))
+    if s.get('mono'):                            # [m0, m1]: amount of black & white over the shot
+        m = s['mono'][0] + (s['mono'][1] - s['mono'][0]) * ease(u)
+        g = cv2.cvtColor(cv2.cvtColor(out, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
+        out = cv2.addWeighted(out, 1 - m, g, m, 0)
+    return out
 black = np.zeros((H, W, 3), np.uint8)
 _yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
 def LEAK(u):                                     # orange/gold glow sweeping across the frame
@@ -92,6 +103,10 @@ for n in range(N):
             sh = np.roll(img, dy, axis=0) if dy else img
             frame[y:y + rh, x:x + rw] = cv2.addWeighted(roi, 1 - a, sh, a, 0) if a < 1 else sh
     for i in [k for k in readers if t > shots[k]['at'] + shots[k]['dur'] + 1]: readers.pop(i).close()
+    for F in E.get('flashes', []):               # white flash: [t, dur, strength]
+        if F[0] <= t < F[0] + F[1]:
+            a = (1 - (t - F[0]) / F[1]) ** 2 * F[2]
+            frame = cv2.addWeighted(frame, 1 - a, np.full_like(frame, 255), a, 0)
     for L in E.get('leaks', []):                 # warm light leak: [t_start, dur, strength]
         if L[0] <= t < L[0] + L[1]:
             u = (t - L[0]) / L[1]; a = np.sin(np.pi * u) ** 1.5 * L[2]
