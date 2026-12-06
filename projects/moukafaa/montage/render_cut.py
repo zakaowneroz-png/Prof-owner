@@ -71,6 +71,9 @@ def render_shot(i, t):                           # t = output time
     if s.get('kick'): z *= 1 + s['kick'] * np.exp(-(t - s['at']) * 9)
     c0, c1 = s['c']; c = (c0[0] + (c1[0] - c0[0]) * ease(u), c0[1] + (c1[1] - c0[1]) * ease(u))
     r = s.get('rect'); out = place(img, z, c, *(r[2:] if r else (W, H)))
+    lt = t - s['at']
+    if s.get('fi') and lt < s['fi']: out = (out * ease(lt / s['fi'])).astype(np.uint8)
+    if s.get('fo') and s['dur'] - lt < s['fo']: out = (out * ease(max(0, s['dur'] - lt) / s['fo'])).astype(np.uint8)
     if s.get('mono'):                            # [m0, m1]: amount of black & white over the shot
         m = s['mono'][0] + (s['mono'][1] - s['mono'][0]) * ease(u)
         g = cv2.cvtColor(cv2.cvtColor(out, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR)
