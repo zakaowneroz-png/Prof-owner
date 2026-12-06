@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
+@font-face{font-family:A;src:url(file:///home/user/Prof-owner/brand/fonts/alexandria-arabic-900-normal.woff2);font-weight:900;unicode-range:U+0600-06FF}
+@font-face{font-family:A;src:url(file:///home/user/Prof-owner/brand/fonts/alexandria-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:A;src:url(file:///home/user/Prof-owner/brand/fonts/alexandria-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:P;src:url(file:///home/user/Prof-owner/brand/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+body{margin:0;width:1920px;height:1080px;background:#0B0B0C;display:grid;place-items:center;font-family:A;overflow:hidden}
+.w{text-align:center;color:#F5F3EE}
+.l{font:600 72px/1.4 P,A;margin-bottom:80px;display:flex;gap:22px;justify-content:center}
+.l span{display:inline-block;opacity:0}
+.m{font-family:A;font-weight:900;position:relative;padding:0 12px}
+.m i{position:absolute;inset:52% 0 8% 0;background:#FFC400;transform:scaleX(0);transform-origin:right;z-index:-1}
+.zf{font:900 130px/1 A;color:#FFC400;letter-spacing:4px;opacity:0}
+.n{font:600 32px/1 A;letter-spacing:10px;margin-top:24px;direction:ltr;opacity:0}
+.h{font:600 28px/1 A;color:#A9A6A0;margin-top:16px;direction:ltr;opacity:0}
+@keyframes up{from{opacity:0;transform:translateY(26px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes sw{to{transform:scaleX(1)}}
+@keyframes out{to{opacity:0}}
+</style></head><body><div class="w" id="w">
+<div class="l"><span>بلاصتك</span><span>محجوزة…</span><span>غير كون</span><span class="m"><i></i>معانا</span></div>
+<div class="zf">ZF</div><div class="n">PROF ZAKARIA FAYKHI</div><div class="h">@zakaria.faykhi</div></div>
+<script>
+const A=(el,k,d,dur,e='cubic-bezier(.2,.7,.2,1)')=>el.animate(k,{delay:d*1000,duration:dur*1000,fill:'both',easing:e});
+const up=[{opacity:0,transform:'translateY(26px)',filter:'blur(10px)'},{opacity:1,transform:'none',filter:'blur(0px)'}];
+const s=[...document.querySelectorAll('.l span')];[0.15,0.75,1.4,2.0].forEach((d,i)=>A(s[i],up,d,0.7));
+A(document.querySelector('.m i'),[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],2.5,0.55,'cubic-bezier(.6,0,.2,1)');
+A(document.querySelector('.zf'),[{opacity:0,transform:'scale(1.15)',filter:'blur(14px)'},{opacity:1,transform:'none',filter:'blur(0px)'}],3.5,0.9);
+A(document.querySelector('.n'),up,4.1,0.7);A(document.querySelector('.h'),up,4.5,0.7);
+A(document.getElementById('w'),[{opacity:1},{opacity:0}],7.2,0.8,'linear');
+</script></body></html>
