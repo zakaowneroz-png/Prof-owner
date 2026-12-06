@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>تعريف · الأستاذ زكرياء فايخي</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); direction: rtl; }
+      .layer { position: absolute; inset: 0; overflow: hidden; }
+      .el { position: absolute; }
+      .center { left: 0; right: 0; text-align: center; }
+      .iso { direction: ltr; unicode-bidi: isolate; }
+
+      /* الخلفيات */
+      #dark { background: radial-gradient(ellipse 80% 55% at 50% 45%, #1a1a1d 0%, #0B0B0C 70%); }
+      #dark::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(245,243,238,.06) 1.4px, transparent 1.6px); background-size: 54px 54px; }
+      #paper { background: var(--paper); clip-path: inset(100% 0 0 0); }
+      #paper::before { content: ""; position: absolute; inset: 0; background-image: repeating-linear-gradient(to bottom, transparent 0 71px, rgba(11,11,12,.07) 71px 72px); }
+      #paper::after { content: ""; position: absolute; top: 0; bottom: 0; left: 1036px; width: 3px; background: rgba(255,196,0,.55); }
+
+      /* الحساب أعلى اليمين */
+      #tag { top: 250px; right: 72px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; color: var(--paper); }
+      #tag svg { width: 46px; height: 46px; }
+      #tag span { font: 800 22px var(--font-title); letter-spacing: 1px; direction: ltr; }
+
+      /* قلم الفلوري */
+      .hlw { position: relative; display: inline-block; padding: 0 .18em; }
+      .hlw .bar { position: absolute; inset: .06em 0 .02em 0; background: var(--accent); border-radius: 6px; }
+      .hlw .tx { position: relative; }
+
+      /* 1. مرحبا */
+      #hi { top: 840px; font: 900 116px/1.3 var(--font-title); color: var(--ink); }
+      #hiCaret { width: 10px; height: 150px; background: var(--accent); top: 850px; left: 270px; }
+
+      /* 2-3. الظل والاسم */
+      #sil { left: 110px; top: 1122px; width: 860px; height: 798px; background: url(assets/img/silhouette.png) center/100% 100% no-repeat; }
+      #ana { top: 560px; font: 900 250px/1.2 var(--font-title); color: var(--paper); }
+      #anaCaret { width: 12px; height: 230px; background: var(--accent); top: 600px; left: 290px; }
+      #name { top: 820px; font: 900 118px/1.3 var(--font-title); color: var(--ink); white-space: nowrap; }
+      #name span { display: inline-block; }
+      #nameCaret { width: 9px; height: 128px; background: var(--accent); top: 845px; left: 560px; }
+      #dot { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); left: 517px; top: 897px; }
+
+      /* 4. الكبسولة */
+      #cap { left: 150px; top: 790px; width: 780px; height: 300px; border-radius: 150px; background: var(--paper); transform-origin: 50% 50%; }
+      #capOrbit { left: 410px; top: 760px; width: 360px; height: 360px; border-radius: 50%; border: 2px solid rgba(11,11,12,.12); }
+      #orb { left: 680px; top: 845px; width: 190px; height: 190px; border-radius: 50%;
+        background: radial-gradient(circle at 34% 30%, #FFF1B8 0%, #FFD84D 18%, #FFC400 48%, #C79400 82%, #8A6A00 100%);
+        box-shadow: 0 18px 40px rgba(0,0,0,.28), inset -10px -14px 30px rgba(0,0,0,.18); }
+      .tick { width: 30px; height: 2px; background: rgba(245,243,238,.35); }
+
+      /* 5. التعريف */
+      .job { top: 900px; font: 800 86px/1.35 var(--font-title); color: var(--ink); white-space: nowrap; opacity: 0; }
+
+      /* 6-7. الصورة والبطاقة */
+      #card { left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B0B0C; clip-path: circle(280px at 540px 960px); }
+      #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1200px; background: url(assets/img/me.jpg) 50% 15%/cover no-repeat; }
+      #shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,11,12,0) 38%, rgba(11,11,12,.6) 52%, #0B0B0C 64%); opacity: 0; }
+      #cName { position: absolute; left: 0; right: 0; top: 1125px; text-align: center; font: 900 50px var(--font-title); color: var(--paper); text-shadow: var(--cap-edge); white-space: nowrap; }
+      #bigName { top: 1110px; font: 900 104px/1.3 var(--font-title); color: var(--paper); white-space: nowrap; opacity: 0; }
+      #bigName small { display: block; font: 700 46px var(--font-title); color: var(--text-2); }
+      #subLine { top: 1370px; font: 600 38px var(--font-caption); color: var(--text-2); white-space: nowrap; opacity: 0; }
+      #subLine b { color: var(--accent); font-weight: 700; padding: 0 12px; }
+      #cTag { top: 1020px; right: 0; left: 0; display: flex; justify-content: center; align-items: center; gap: 14px; color: var(--paper); opacity: 0; }
+      #cTag svg { width: 40px; height: 40px; }
+      #cTag span { font: 800 30px var(--font-title); direction: ltr; }
+
+      /* 8. الاسم + إنستغرام */
+      #endName { top: 760px; font: 900 116px/1.3 var(--font-title); color: var(--paper); white-space: nowrap; opacity: 0; }
+      #endName i { color: var(--accent); font-style: normal; }
+      #ig { left: 410px; top: 700px; width: 260px; height: 260px; }
+      #igFill { position: absolute; inset: 0; border-radius: 70px; background: var(--accent); }
+      #ig svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #igHandle { top: 1010px; font: 800 62px var(--font-title); color: var(--paper); direction: ltr; opacity: 0; }
+      #igCta { top: 1110px; font: 600 44px var(--font-caption); color: var(--text-2); opacity: 0; }
+
+      /* 9. البطاقة الختامية */
+      #endSheet { background: var(--ground); border-top: 8px solid var(--accent); }
+      #zf { left: 450px; top: 640px; width: 180px; height: 180px; border-radius: 44px; background: var(--accent); color: var(--ink); font: 900 92px/180px var(--font-title); text-align: center; direction: ltr; }
+      #pz { top: 880px; font: 900 54px var(--font-title); color: var(--paper); letter-spacing: 3px; direction: ltr; opacity: 0; }
+      #pzH { top: 980px; font: 800 44px var(--font-title); color: var(--text-2); direction: ltr; opacity: 0; }
+      #pzCta { top: 1110px; font: 900 76px/1.35 var(--font-title); color: var(--ink); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.05" data-width="1080" data-height="1920">
+      <div id="dark" class="layer"></div>
+
+      <!-- 1. التحية -->
+      <div id="hi" class="el center"><span class="hlw"><i class="bar" id="hiBar"></i><span class="tx" id="hiTx">مرحبا بيكم</span></span></div>
+
+      <!-- 4. الكبسولة (على الأسود) -->
+      <div id="capWrap" class="layer" style="opacity:0">
+        <div class="el tick" style="left:120px;top:940px"></div><div class="el tick" style="left:930px;top:940px"></div>
+        <div class="el tick" style="left:540px;top:740px;width:2px;height:30px"></div><div class="el tick" style="left:540px;top:1110px;width:2px;height:30px"></div>
+        <div id="cap" class="el"></div>
+        <div id="capOrbit" class="el"></div>
+        <div id="orb" class="el"></div>
+      </div>
+
+      <!-- الورق -->
+      <div id="paper" class="layer">
+        <div id="sil" class="el"></div>
+        <div id="ana" class="el center">أنا</div>
+        <div id="anaCaret" class="el"></div>
+        <div id="name" class="el center"><span id="n1">زكرياء</span> <span id="n2">فايخي</span></div>
+        <div id="nameCaret" class="el" style="opacity:0"></div>
+        <div id="dot" class="el"></div>
+
+        <div id="j1" class="el center job">أستاذ</div>
+        <div id="j2" class="el center job">أستاذ اللغة <span class="hlw"><i class="bar"></i><span class="tx">العربية</span></span></div>
+        <div id="j3" class="el center job">و <span class="hlw"><i class="bar"></i><span class="tx">الفلسفة</span></span></div>
+        <div id="j4" class="el center job"><span class="hlw"><i class="bar"></i><span class="tx">للأولى</span></span> بكالوريا</div>
+        <div id="j5" class="el center job">و <span class="hlw"><i class="bar"></i><span class="tx">الثانية</span></span> بكالوريا</div>
+      </div>
+
+      <!-- 6-7. الصورة → البطاقة -->
+      <div id="card" class="el">
+        <div id="photo"></div><div id="shade"></div>
+        <div id="cName">زكرياء فايخي</div>
+      </div>
+      <div id="cTag" class="el">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6"><rect x="5" y="5" width="38" height="38" rx="11"/><circle cx="24" cy="24" r="9"/><circle cx="35" cy="13" r="1.6" fill="currentColor" stroke="none"/></svg>
+        <span>@zakaria.faykhi</span>
+      </div>
+      <div id="bigName" class="el center"><small>الأستاذ</small>زكرياء فايخي</div>
+      <div id="subLine" class="el center">العربية<b>·</b>الفلسفة<b>·</b><span class="iso">1ère BAC</span><b>·</b><span class="iso">2ème BAC</span></div>
+
+      <!-- 8. الاسم + إنستغرام -->
+      <div id="endName" class="el center">زكرياء فايخي<i>.</i></div>
+      <div id="ig" class="el">
+        <div id="igFill"></div>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#F5F3EE" stroke-width="3.4" id="igSvg"><rect x="5" y="5" width="38" height="38" rx="12"/><circle cx="24" cy="24" r="9"/><circle id="igDot" cx="35" cy="13" r="1.8" fill="#F5F3EE" stroke="none"/></svg>
+      </div>
+      <div id="igHandle" class="el center">@zakaria.faykhi</div>
+      <div id="igCta" class="el center">تابعني فإنستغرام</div>
+
+      <!-- 9. البطاقة الختامية -->
+      <div id="endSheet" class="layer">
+        <div id="zf" class="el">ZF</div>
+        <div id="pz" class="el center">PROF ZAKARIA FAYKHI</div>
+        <div id="pzH" class="el center">@zakaria.faykhi</div>
+        <div id="pzCta" class="el center"><span class="hlw"><i class="bar" id="ctaBar"></i><span class="tx">تابع وتعلّم معايا</span></span></div>
+      </div>
+
+      <!-- الحساب أعلى اليمين -->
+      <div id="tag" class="el">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.6"><rect x="5" y="5" width="38" height="38" rx="11"/><circle cx="24" cy="24" r="9"/><circle cx="35" cy="13" r="1.6" fill="currentColor" stroke="none"/></svg>
+        <span>@ZAKARIA.FAYKHI</span>
+      </div>
+    </div>
+
+    <script>
+      const FACES = ['900 100px "Alexandria"', '800 100px "Alexandria"', '700 40px "Alexandria"', '600 38px "Plex Arabic"'];
+      Promise.all(FACES.map((f) => document.fonts.load(f, "زكرياء فايخي ZF"))).then(() => document.fonts.ready).then(() => {
+        const tl = gsap.timeline({ paused: true });
+        const IN = "expo.out", MOVE = "power3.inOut", OUT = "power2.in";
+        const rise = (sel, t, d = 0.5, y = 70) => tl.fromTo(sel, { y, opacity: 0, filter: "blur(14px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: d, ease: IN }, t);
+        const leave = (sel, t, d = 0.32, y = -90) => tl.to(sel, { y, opacity: 0, filter: "blur(14px)", duration: d, ease: OUT }, t);
+        gsap.set(".bar", { scaleX: 0, transformOrigin: "100% 50%" });
+        gsap.set(["#dot", "#ig", "#igFill", "#zf"], { scale: 0 });
+        gsap.set("#card", { scale: 0, transformOrigin: "540px 960px" });
+        gsap.set("#endSheet", { yPercent: 100 });
+        gsap.set("#paper", { transformOrigin: "50% 50%" });
+        gsap.set("#photo", { transformOrigin: "540px 714px" });
+        const mark = (sel, t, d = 0.28) => tl.to(sel, { scaleX: 1, duration: d, ease: "power2.out" }, t);
+
+        // ---------- 1. «مرحبا بيكم» على الأسود (0.0 – 1.7)
+        gsap.set("#hiTx", { clipPath: "inset(0 0 0 100%)" });
+        tl.fromTo("#hi", { scale: 1.12, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: IN }, 0.05);
+        mark("#hiBar", 0.12, 0.3);
+        tl.to("#hiTx", { clipPath: "inset(0 0 0 0%)", duration: 0.42, ease: "power2.out" }, 0.25);
+        tl.fromTo("#tag", { opacity: 0, y: -20 }, { opacity: 0.9, y: 0, duration: 0.5, ease: IN }, 0.3);
+        tl.to("#hi", { scale: 1.035, duration: 1.0, ease: "none" }, 0.6);
+
+        // ---------- 2. الورق يصعد + «أنا» على الظل (1.7 – 3.1)
+        gsap.set("#sil", { transformOrigin: "370px 271px", x: 60, y: -633, scale: 2.3 });
+        gsap.set(["#ana", "#anaCaret"], { opacity: 0 });
+        gsap.set(["#n1", "#n2"], { opacity: 0 });
+        tl.to("#hi", { y: -120, opacity: 0, filter: "blur(12px)", duration: 0.3, ease: OUT }, 1.55);
+        tl.to("#paper", { clipPath: "inset(0% 0 0 0)", duration: 0.45, ease: MOVE }, 1.62);
+        tl.to("#tag", { color: "#0B0B0C", duration: 0.3 }, 1.75);
+        tl.fromTo("#ana", { scale: 1.25, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: IN }, 2.0);
+        tl.fromTo("#anaCaret", { scaleY: 0, opacity: 1 }, { scaleY: 1, duration: 0.25, ease: IN }, 2.0);
+        tl.to("#tag", { color: "#F5F3EE", duration: 0.2 }, 2.0);
+        tl.to("#sil", { scale: 2.36, duration: 1.0, ease: "none" }, 2.0);
+
+        // ---------- 3. الظل يصغر + الاسم + النقطة (3.1 – 5.4)
+        leave(["#ana", "#anaCaret"], 3.0, 0.28);
+        tl.to("#tag", { color: "#0B0B0C", duration: 0.3 }, 3.1);
+        tl.to("#sil", { x: 0, y: 0, scale: 1, duration: 0.75, ease: MOVE }, 3.05);
+        tl.set("#nameCaret", { opacity: 1 }, 3.6);
+        rise("#n1", 3.62, 0.45, 40);
+        rise("#n2", 4.05, 0.45, 40);
+        tl.fromTo("#nameCaret", { x: 0 }, { x: -410, duration: 0.8, ease: "power2.out" }, 3.6);
+        tl.to("#nameCaret", { opacity: 0, duration: 0.12 }, 4.6);
+        tl.to("#name", { scaleX: 0.04, scaleY: 0.3, opacity: 0, filter: "blur(8px)", duration: 0.35, ease: "power3.in" }, 4.95);
+        tl.to("#dot", { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 5.15);
+        tl.to("#sil", { y: 820, duration: 0.45, ease: "power3.in" }, 4.95);
+
+        // ---------- 4. الكبسولة على الأسود (5.4 – 7.1)
+        tl.to("#paper", { clipPath: "inset(0 0 100% 0)", duration: 0.4, ease: MOVE }, 5.45);
+        tl.to("#tag", { color: "#F5F3EE", duration: 0.25 }, 5.5);
+        tl.set("#capWrap", { opacity: 1 }, 5.45);
+        tl.fromTo("#cap", { scaleX: 0.25, scaleY: 0.25, opacity: 0 }, { scaleX: 1, scaleY: 1, opacity: 1, duration: 0.55, ease: IN }, 5.55);
+        tl.fromTo("#orb", { scale: 0, x: 0 }, { scale: 1, duration: 0.45, ease: "back.out(1.8)" }, 5.7);
+        tl.fromTo("#capOrbit", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: IN }, 5.8);
+        tl.to("#orb", { x: -360, rotation: -200, duration: 0.85, ease: MOVE }, 6.05);
+        tl.to("#capOrbit", { x: -180, duration: 0.85, ease: MOVE }, 6.05);
+        // الكبسولة تكبر حتى تغطي الشاشة: تصبح الورقة
+        tl.to("#orb", { scale: 0, duration: 0.25, ease: "power2.in" }, 6.75);
+        tl.to("#capOrbit", { opacity: 0, duration: 0.2 }, 6.75);
+        tl.to("#cap", { scaleX: 1.6, scaleY: 7.2, borderRadius: 0, duration: 0.42, ease: "power3.in" }, 6.8);
+        tl.set("#paper", { clipPath: "inset(0% 0 0 0)" }, 7.2);
+        tl.set(["#sil", "#name", "#dot"], { opacity: 0 }, 7.2);
+        tl.set("#capWrap", { opacity: 0 }, 7.22);
+        tl.to("#tag", { color: "#0B0B0C", duration: 0.2 }, 7.05);
+
+        // ---------- 5. التعريف (7.2 – 13.65)
+        const J = [["#j1", 7.25, 8.05], ["#j2", 8.1, 9.55], ["#j3", 9.6, 10.95], ["#j4", 11.0, 12.4], ["#j5", 12.45, 13.85]];
+        J.forEach(([id, a, b]) => {
+          rise(id, a, 0.45, 60);
+          const bar = document.querySelector(id + " .bar");
+          if (bar) mark(bar, a + 0.3, 0.28);
+          leave(id, b, 0.28, -70);
+        });
+        tl.fromTo("#paper", { scale: 1 }, { scale: 1.03, duration: 6.7, ease: "none" }, 7.2);
+        const D = 13.65; // بداية الصورة
+
+        // ---------- 6. الصورة في دائرة (D – D+1.3)
+        tl.fromTo("#card", { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(1.5)" }, D);
+        tl.fromTo("#photo", { scale: 0.82, y: 246 }, { scale: 0.74, y: 246, duration: 1.3, ease: "power2.out" }, D);
+        tl.fromTo("#cName", { y: 30, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: IN }, D + 0.3);
+
+        // ---------- 7. الدائرة → بطاقة كاملة على الأسود (D+1.3 – D+4.0)
+        tl.to("#cName", { opacity: 0, duration: 0.2 }, D + 1.2);
+        tl.to("#paper", { clipPath: "inset(0 0 100% 0)", duration: 0.5, ease: MOVE }, D + 1.25);
+        tl.to("#tag", { opacity: 0, duration: 0.25 }, D + 1.25);
+        tl.to("#card", { clipPath: "circle(1150px at 540px 960px)", duration: 0.75, ease: MOVE }, D + 1.3);
+        tl.to("#photo", { scale: 1, y: 0, duration: 0.5, ease: "power3.out" }, D + 1.3);
+        tl.to("#shade", { opacity: 1, duration: 0.5 }, D + 1.6);
+        rise("#cTag", D + 1.85, 0.5, 30);
+        rise("#bigName", D + 1.95, 0.55, 60);
+        rise("#subLine", D + 2.2, 0.5, 40);
+        tl.to("#photo", { scale: 1.04, duration: 2.0, ease: "none" }, D + 2.05);
+
+        // ---------- 8. الاسم الكبير → إنستغرام (D+4.0 – D+6.5)
+        const E = D + 4.0;
+        tl.to("#card", { opacity: 0, duration: 0.35, ease: "power2.in" }, E - 0.05);
+        leave(["#cTag", "#bigName", "#subLine"], E - 0.1, 0.32, -60);
+        tl.fromTo("#endName", { scale: 0.86, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: IN }, E + 0.2);
+        tl.to("#endName", { opacity: 0.16, filter: "blur(7px)", scale: 1.05, duration: 0.45, ease: MOVE }, E + 0.95);
+        tl.to("#ig", { scale: 1, duration: 0.55, ease: "back.out(1.9)" }, E + 1.0);
+        tl.to("#igFill", { scale: 1, duration: 0.35, ease: "power2.out" }, E + 1.45);
+        tl.to("#igSvg", { stroke: "#0B0B0C", duration: 0.2 }, E + 1.5);
+        tl.to("#igDot", { fill: "#0B0B0C", duration: 0.2 }, E + 1.5);
+        rise("#igHandle", E + 1.3, 0.5, 40);
+        rise("#igCta", E + 1.55, 0.5, 30);
+
+        // ---------- 9. البطاقة الختامية (D+6.5 – D+9.4)
+        const F = E + 2.5;
+        tl.to("#endSheet", { yPercent: 0, duration: 0.5, ease: MOVE }, F - 0.05);
+        tl.to("#zf", { scale: 1, duration: 0.5, ease: "back.out(2)" }, F + 0.35);
+        rise("#pz", F + 0.5, 0.5, 40);
+        rise("#pzH", F + 0.6, 0.5, 30);
+        rise("#pzCta", F + 0.7, 0.5, 40);
+        mark("#ctaBar", F + 0.95, 0.3);
+        tl.fromTo("#endSheet", { scale: 1 }, { scale: 1.025, duration: 2.9, ease: "none" }, F);
+        tl.to({}, { duration: 0.01 }, F + 2.89);
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      });
+    </script>
+  </body>
+</html>
