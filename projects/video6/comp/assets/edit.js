@@ -2,12 +2,12 @@
 // Big idea: «العدّاد ديال الشهور» — a glass card behind the teacher: 6 شهور → struck by رمضان / العطلة / الفروض → 3 شهور ونص.
 // Motion brief: calm and professional, one element moving at a time, expo/cubic eases, springs damping ≥ 0.82.
 window.EDIT = (() => {
-  const FPS = 30, CLIP = 35.833, DUR = 38.333;
+  const FPS = 30, CLIP = 36.333, DUR = 38.833;
   const CAPS = window.CAPTIONS || [];
   const L = 2 / FPS;
 
   // section cuts (punch-in alternates to hide the jump)
-  const JUMPS = [4.29, 10.62, 17.48, 22.23, 26.02, 29.89];
+  const JUMPS = [4.29, 10.62, 17.48, 22.73, 26.52, 30.39];
   function punch(t) { let i = 0; while (i < JUMPS.length && t >= JUMPS[i]) i++; return i % 2 ? 1.05 : 1.0; }
 
   const rise = (t, a, b, { dy = 50, blur = 8, out = 0.25 } = {}) => {
@@ -26,8 +26,8 @@ window.EDIT = (() => {
   function ui(t, tt) {
     for (const k in els) delete els[k];
     // the counter card lives behind the teacher from frame 0 until the CTA
-    const cIn = easeOutExpo(prog(t, 0.0, 0.7)), cOut = easeInCubic(prog(t, 25.45, 25.8));
-    S("card", { on: t < 25.8, y: lerp(-40, 0, cIn) - 50 * cOut, o: clamp(t * 4) * (1 - cOut), blur: 6 * cOut, s: 1 });
+    const cIn = easeOutExpo(prog(t, 0.0, 0.7)), cOut = easeInCubic(prog(t, 25.95, 26.3));
+    S("card", { on: t < 26.3, y: lerp(-40, 0, cIn) - 50 * cOut, o: clamp(t * 4) * (1 - cOut), blur: 6 * cOut, s: 1 });
     S("cLabel", { on: true, y: 0, o: 1, s: 1 });
     // phase A (0 → 10.5): «6 شهور»
     S("cSix", { on: t < 10.62, y: 0, o: 1 - prog(t, 10.3, 10.62), s: 1 });
@@ -38,17 +38,16 @@ window.EDIT = (() => {
     S("p3", popIn(t, 7.27 - L, 10.4)); S("p3x", draw(t, 7.5, 0.3));
     // phase B (10.6 → CTA): the card keeps «3 شهور ونص»
     S("cNew", rise(t, 10.5, 99, { dy: 40 }));
-    S("cRing", { on: t >= 18.3 && t < 19.9, y: 0, o: clamp((t - 18.3) * 5) * (1 - prog(t, 19.5, 19.9)), s: 1 });
+    S("cRing", { on: t >= 18.3 && t < 20.4, y: 0, o: clamp((t - 18.3) * 5) * (1 - prog(t, 20, 20.4)), s: 1 });
     // the reveal on the chest: «3 شهور ونص»
     S("big", popIn(t, 8.57 - L, 10.55, 0.3)); S("bigMk", draw(t, 8.85, 0.4));
     // hook: level words rise from behind the head
     S("bBac", behind(t, 0.48 - L, 2.45)); S("bFirst", behind(t, 1.06 - L, 2.6));
     // the answer, said in June
-    S("ans", rise(t, 24.0 - L, 25.85, { dy: 60 })); S("ansOk", popIn(t, 24.47, 25.85)); S("ansMk", draw(t, 24.87, 0.45));
+    S("ans", rise(t, 24.5 - L, 26.35, { dy: 60 })); S("ansOk", popIn(t, 24.97, 26.35)); S("ansMk", draw(t, 25.37, 0.45));
     // CTA
-    S("icSend", popIn(t, 26.6 - L, 29.8)); S("icPrep", popIn(t, 29.3 - L, 29.8, 0.15));
-    S("icInsta", popIn(t, 31.18 - L, 35.8));
-    S("b2First", behind(t, 33.18 - L, 35.85)); S("b2Bac", behind(t, 33.93 - L, 35.85));
+    S("icSend", popIn(t, 27.1 - L, 30.3)); S("icPrep", popIn(t, 29.8 - L, 30.3, 0.15));
+    S("phone", rise(t, 31.68 - L, 36.3, { dy: 120, out: 0.3 }));
     // end card
     const eIn = CLIP;
     S("endSheet", { on: tt >= eIn, y: 1920 * (1 - easeOutExpo(prog(tt, eIn, eIn + 0.6))) });
@@ -59,7 +58,7 @@ window.EDIT = (() => {
 
   // captions: chest height; hidden while a front graphic owns that zone
   const ZONE_TOP = { full: 1190 };
-  const zoneAt = (t) => ((t >= 8.5 && t < 10.6) || (t >= 24.0 && t < 25.85) || t >= CLIP ? null : "full");
+  const zoneAt = (t) => ((t >= 8.5 && t < 10.6) || (t >= 24.5 && t < 26.35) || t >= CLIP ? null : "full");
   function wordState(t, start) {
     const d = t - (start - L), s = spring(d, { freq: 1.9, damping: 0.84 });
     return { y: lerp(46, 0, s), blur: lerp(8, 0, clamp(s * 1.4)), o: clamp(d * 8), mk: easeOutCubic(prog(t, start + 0.04, start + 0.3)) };
@@ -76,9 +75,25 @@ window.EDIT = (() => {
       l1: c.t1.map((s) => wordState(t, s)), l2: c.t2.map((s) => wordState(t, s)) };
   }
 
+  // «الوقت كيتكتك»: darkness closes in with each lost chunk of time, light returns on «بدا من دابا»
+  const DARK = [[4.87, 0.35], [6.89, 0.55], [7.27, 0.7], [8.57, 0.85]];
+  function vignette(t) {
+    let v = 0;
+    for (const [a, lv] of DARK) v = lerp(v, lv, easeInOutCubic(prog(t, a - L, a + 0.6)));
+    return v * (1 - easeInOutCubic(prog(t, 22.73, 23.9)));
+  }
+  // «التجميد» on «شهر 6»: half a second frozen in black and white
+  const FZ = [19.467, 19.967];
+  function freeze(t) {
+    const on = easeOutCubic(prog(t, FZ[0], FZ[0] + 0.08)), off = easeInOutCubic(prog(t, FZ[1], FZ[1] + 0.25));
+    return { g: on * (1 - off), frame: on * (1 - easeInCubic(prog(t, FZ[1], FZ[1] + 0.15))) };
+  }
+  // the Instagram profile zooms onto the «الأولى باك / الثانية باك» highlights
+  const phoneZoom = (t) => easeInOutCubic(prog(t, 33.5, 34.6));
+
   function sceneAt(f) {
     const tt = f / FPS, t = Math.min(tt, CLIP - 0.001);
-    return { t: tt, k: punch(t), footOn: tt < CLIP, ui: ui(t, tt), zone: zoneAt(tt), caps: CAPS.map((c, i) => capState(c, tt, i)) };
+    return { t: tt, k: punch(t), vig: vignette(t), fz: freeze(t), pz: phoneZoom(t), footOn: tt < CLIP, ui: ui(t, tt), zone: zoneAt(tt), caps: CAPS.map((c, i) => capState(c, tt, i)) };
   }
   return { FPS, DUR, CLIP, CAPS, ZONE_TOP, sceneAt };
 })();
