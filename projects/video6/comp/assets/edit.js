@@ -26,8 +26,9 @@ window.EDIT = (() => {
   function ui(t, tt) {
     for (const k in els) delete els[k];
     // the counter card lives behind the teacher from frame 0 until the CTA
-    const cIn = easeOutExpo(prog(t, 0.0, 0.7)), cOut = easeInCubic(prog(t, 25.95, 26.3));
-    S("card", { on: t < 26.3, y: lerp(-40, 0, cIn) - 50 * cOut, o: clamp(t * 4) * (1 - cOut), blur: 6 * cOut, s: 1 });
+    // rises from behind the teacher's head and settles above it (never under the hair)
+    const cIn = spring(t - 0.05, { freq: 0.9, damping: 0.9 }), cOut = easeInCubic(prog(t, 25.95, 26.3));
+    S("card", { on: t < 26.3, y: lerp(420, 0, cIn) + 380 * cOut, o: clamp(t * 6) * (1 - cOut), blur: 0, s: 1 });
     S("cLabel", { on: true, y: 0, o: 1, s: 1 });
     // phase A (0 → 10.5): «6 شهور»
     S("cSix", { on: t < 10.62, y: 0, o: 1 - prog(t, 10.3, 10.62), s: 1 });
