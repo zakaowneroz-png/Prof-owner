@@ -1,18 +1,38 @@
 [
 {
+"t": 2.66,
+"file": "sfx/tick.wav",
+"gain": -22
+},
+{
+"t": 2.98,
+"file": "sfx/tock.wav",
+"gain": -22
+},
+{
 "t": 0.48,
 "file": "sfx/whoosh-short.mp3",
-"gain": -16
+"gain": -18
 },
 {
 "t": 1.06,
 "file": "sfx/whoosh-short.mp3",
-"gain": -16
+"gain": -18
+},
+{
+"t": 3.74,
+"file": "sfx/swell.wav",
+"gain": -20
+},
+{
+"t": 3.76,
+"file": "sfx/boom.wav",
+"gain": -12
 },
 {
 "t": 4.87,
 "file": "sfx/pop.mp3",
-"gain": -20
+"gain": -22
 },
 {
 "t": 5.3,
@@ -22,7 +42,7 @@
 {
 "t": 6.89,
 "file": "sfx/pop.mp3",
-"gain": -20
+"gain": -22
 },
 {
 "t": 7.2,
@@ -32,7 +52,7 @@
 {
 "t": 7.27,
 "file": "sfx/pop.mp3",
-"gain": -20
+"gain": -22
 },
 {
 "t": 7.62,
@@ -45,57 +65,97 @@
 "gain": -12
 },
 {
-"t": 8.6,
+"t": 8.57,
 "file": "sfx/impact-bass-2.mp3",
 "gain": -10
 },
 {
-"t": 19.47,
-"file": "sfx/impact-bass-1.mp3",
-"gain": -6
-},
-{
-"t": 24.47,
-"file": "sfx/pop.mp3",
+"t": 9.05,
+"file": "sfx/heartbeat.wav",
 "gain": -16
 },
 {
-"t": 24.97,
+"t": 12.02,
+"file": "sfx/heartbeat.wav",
+"gain": -18
+},
+{
+"t": 16.2,
+"file": "sfx/bell.wav",
+"gain": -26
+},
+{
+"t": 18.25,
+"file": "sfx/swell.wav",
+"gain": -20
+},
+{
+"t": 18.6,
+"file": "sfx/boom.wav",
+"gain": -9
+},
+{
+"t": 20.06,
+"file": "sfx/heartbeat.wav",
+"gain": -17
+},
+{
+"t": 20.95,
+"file": "sfx/heartbeat.wav",
+"gain": -19
+},
+{
+"t": 21.6,
+"file": "sfx/shimmer.wav",
+"gain": -22
+},
+{
+"t": 23.4,
+"file": "sfx/pop.mp3",
+"gain": -18
+},
+{
+"t": 23.85,
 "file": "sfx/ping.mp3",
 "gain": -18
 },
 {
-"t": 26.31,
+"t": 25.95,
 "file": "sfx/whoosh-short.mp3",
 "gain": -18
 },
 {
-"t": 27.1,
+"t": 26.4,
 "file": "sfx/pop.mp3",
-"gain": -18
+"gain": -20
 },
 {
-"t": 29.8,
+"t": 28.65,
 "file": "sfx/pop.mp3",
-"gain": -18
+"gain": -20
 },
 {
-"t": 32.18,
+"t": 30.5,
 "file": "sfx/whoosh.mp3",
 "gain": -16
 },
 {
-"t": 34.0,
-"file": "sfx/whoosh-short.mp3",
-"gain": -20
+"t": 31.12,
+"file": "sfx/ding.wav",
+"gain": -18
 },
 {
-"t": 36.333,
+"t": 32.4,
+"file": "sfx/whoosh-short.mp3",
+"gain": -22
+},
+{
+"t": 35.167,
 "file": "sfx/whoosh.mp3",
 "gain": -12
 },
 {
-"t": 36.75,
+"t": 35.6,
 "file": "sfx/ping.mp3",
 "gain": -14
 }

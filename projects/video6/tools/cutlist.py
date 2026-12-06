@@ -1,6 +1,6 @@
 # v2: energy-based cuts at 10 ms resolution. Keep ranges = chosen takes; inside them drop pauses > MAXGAP.
 import wave, struct, math, json
-KEEP = [(20.80,26.70,'G1-B hook'),(30.85,39.25,'shock'),(48.75,56.40,'G2-B'),(74.85,81.20,'G3-B'),(127.85,132.40,'G4-E'),(168.95,173.20,'G5-D cta'),(175.60,182.60,'G6-B insta')]
+KEEP = [(20.80,26.70,'G1-B hook'),(30.85,39.25,'shock'),(48.75,56.40,'G2-B'),(77.0,81.20,'G3-B'),(127.85,132.40,'G4-E'),(168.95,173.20,'G5-D cta'),(175.60,182.60,'G6-B insta')]
 THR, STEP, MAXGAP, PAD = -40.0, 0.01, 0.16, 0.05
 w = wave.open('work/audio16k.wav'); sr = w.getframerate()
 def frames(a, b):
