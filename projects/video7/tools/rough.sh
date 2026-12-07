@@ -19,7 +19,7 @@ w=wave.open('work/orig48k.wav'); sr=w.getframerate(); A=np.frombuffer(w.readfram
 out=[]
 for s,e,l in json.load(open('cuts.json')):
     N=round((e-s)*30)*1600; a=int(round(s*sr)); seg=A[a:a+N].copy()
-    fi,fo=int(.012*sr),int(.015*sr); seg[:fi]*=np.linspace(0,1,fi)[:,None]; seg[-fo:]*=np.linspace(1,0,fo)[:,None]; out.append(seg)
+    fi,fo=int(.012*sr),int(.04*sr); seg[:fi]*=np.linspace(0,1,fi)[:,None]; seg[-fo:]*=np.linspace(1,0,fo)[:,None]; out.append(seg)
 V=np.vstack(out).clip(-32768,32767).astype(np.int16)
 o=wave.open('work/voice-true.wav','wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(sr); o.writeframes(V.tobytes()); o.close()
 print('voice',len(V)/sr)
