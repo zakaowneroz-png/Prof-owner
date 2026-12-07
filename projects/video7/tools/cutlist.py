@@ -1,8 +1,8 @@
 # v2: energy-based cuts at 10 ms resolution. Keep ranges = chosen takes; inside them drop pauses > MAXGAP.
 import wave, struct, math, json, os
 KEEP = [(24.4,29.6,'hook'),(36.5,41.0,'arastu2300'),(52.6,59.8,'intro'),(62.2,63.85,'intro2'),(85.2,94.45,'G1-B'),(101.0,105.05,'manfaa'),(109.6,112.2,'manfaa2'),(119.0,127.0,'mutaa'),(140.1,142.95,'G2-C'),(149.2,155.1,'fadila'),(158.5,164.3,'fadila2'),(169.0,172.4,'fadila3'),(197.0,207.25,'G3-B hegel'),(208.55,212.2,'G4-A'),(226.8,233.55,'siraa'),(233.6,238.25,'sayyid'),(272.1,279.85,'G5-C kristeva'),(305.35,309.1,'G6-B'),(309.8,312.05,'taqabbul'),(325.8,330.1,'G7-B cta'),(334.8,341.7,'cta2')]
-THR, STEP, MAXGAP, PAD, PADEND, TAIL = -42.0, 0.01, 0.16, 0.06, 0.18, float(os.environ.get('TAIL', -53))
-TAILPAD = float(os.environ.get('TAILPAD', 0.18)); OUT = os.environ.get('OUT', 'cuts.json')  # v3: كلمات ما كتقطعش فالحرف الأخير
+THR, STEP, MAXGAP, PAD, PADEND, TAIL = -42.0, 0.01, 0.45, 0.06, 0.18, float(os.environ.get('TAIL', -53))
+TAILPAD = float(os.environ.get('TAILPAD', 0.10)); OUT = os.environ.get('OUT', 'cuts.json')  # v3: كلمات ما كتقطعش فالحرف الأخير
 w = wave.open('work/audio16k.wav'); sr = w.getframerate()
 def frames(a, b):
     w.setpos(int(a*sr)); n = int((b-a)*sr); d = struct.unpack('<%dh' % n, w.readframes(n)); k = int(STEP*sr)
