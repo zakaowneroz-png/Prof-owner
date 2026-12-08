@@ -28,3 +28,5 @@ projects/*/comp/node_modules/
 projects/*/boards/img/raw*.png
 projects/*/*/test-cutout/assets/audio/
 projects/*/*/test-cutout/.hyperframes/
+projects/*/*/comp/.hyperframes/
+projects/*/*/comp/assets/audio/voice.wav

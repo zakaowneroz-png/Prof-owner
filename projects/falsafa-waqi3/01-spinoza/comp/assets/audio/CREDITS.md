@@ -1,0 +1,3 @@
+- m22.mp3: "Piano Reflections" — Mixkit (Mixkit Music Free License) — https://mixkit.co/free-stock-music/
+- whoosh/whoosh-short/impact-bass-1/impact-bass-2/click/sparkle/pop: HyperFrames bundled library (Pixabay Content License), copied from kit/audio/sfx
+- voice.wav: Prof Zakaria Faykhi (own recording), cut + 8% faster
