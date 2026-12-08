@@ -1,0 +1,2 @@
+- spinoza.jpg: File:Spinoza.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Spinoza.jpg
+- spinoza-hab.jpg: File:Baruch Spinoza portrait HAB original.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Baruch_Spinoza_portrait_HAB_original.jpg
