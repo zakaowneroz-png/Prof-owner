@@ -27,7 +27,7 @@ window.BUILD = (tl) => {
   tl.to($("dossier"), { y: 0, duration: 0.8, ease: "expo.out" }, 7.35);
   tl.set($("dStamp"), { opacity: 0, scale: 1.35 }, 0);
   tl.to($("dStamp"), { opacity: 0.9, scale: 1, duration: 0.28, ease: "power3.out" }, 9.3);
-  tl.to($("dossier"), { y: 900, duration: 0.6, ease: "power3.inOut" }, 11.4);
+  tl.to($("dossier"), { y: 900, duration: 0.6, ease: "power3.inOut" }, 13.35);
 
   // ── الفصل 1: أرسطو
   chapter("chap1", 14.0, 16.95);
@@ -63,28 +63,27 @@ window.BUILD = (tl) => {
   // ── الفصل 3: كريستيفا
   chapter("chap3", 69.45, 71.7);
   layer("shWander", 71.6, 76.45, { k: [1, 1.035] });
-  layer("shRain", 76.35, 79.2, { k: [1, 1.03] });
-  layer("shNarc", 79.1, 82.05, { k: [1.03, 1.0] });
+  layer("shNarc", 76.33, 79.28, { k: [1.03, 1.0] });
   // ── الخلاصة: الحيط كامل
-  layer("wall3", 81.95, 84.0, { inner: "wall3In", k: [1.035, 1.0] });
-  land("qc", 82.0); land("f1", 82.1); land("f2", 82.2); land("f3", 82.3);
-  ["sf1", "sf2", "sf3"].forEach((id) => { tl.set($(id), { opacity: 0 }, 0); tl.set($(id), { opacity: 1 }, 82.4); });
-  ["fn1", "fn2", "fn3"].forEach((id, i) => inSoft(tl, $(id), 82.6 + i * 0.25));
+  layer("wall3", 79.18, 81.23, { inner: "wall3In", k: [1.035, 1.0] });
+  land("qc", 79.23); land("f1", 79.33); land("f2", 79.43); land("f3", 79.53);
+  ["sf1", "sf2", "sf3"].forEach((id) => { tl.set($(id), { opacity: 0 }, 0); tl.set($(id), { opacity: 1 }, 79.63); });
+  ["fn1", "fn2", "fn3"].forEach((id, i) => inSoft(tl, $(id), 79.83 + i * 0.25));
   // ── الدعوة
   tl.set($("cmt"), { opacity: 0 }, 0);
-  tl.fromTo($("cmt"), { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 88.0);
-  tl.to($("cmt"), { opacity: 0, duration: 0.3 }, 92.1);
+  tl.fromTo($("cmt"), { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 85.23);
+  tl.to($("cmt"), { opacity: 0, duration: 0.3 }, 89.33);
 
   // ملي كتبان لوحة فالنص التحتاني: الأستاذ كيطلع شوية وكيصغر باش تبانو يديه
   const UP = { y: -170, scale: 1 };
   tl.set($("footWrap"), UP, 0);
-  [[0, 7.3], [22.1, 25.75], [27.8, 33.1], [42.35, 47.6], [53.7, 57.5], [71.6, 82.05]].forEach(([a, b]) => {
+  [[0, 7.3], [22.1, 25.75], [27.8, 33.1], [42.35, 47.6], [53.7, 57.5], [71.6, 79.28]].forEach(([a, b]) => {
     if (a > 0) tl.to($("footWrap"), { ...UP, duration: 0.5, ease: "power2.inOut" }, a);
     tl.to($("footWrap"), { y: 0, scale: 1, duration: 0.5, ease: "power2.inOut" }, b - 0.3);
   });
-  V7.captions(tl, $("caps"), V7.CAPS, { hide: [[7.0, 11.6]] });
+  V7.captions(tl, $("caps"), V7.CAPS, { hide: [[7.0, 13.96]] });
   // حبيبات حية
-  for (let f = 0; f < 95 * 10; f++) tl.set($("grain"), { backgroundPosition: `${(f * 97) % 300}px ${(f * 53) % 300}px` }, f / 10);
+  for (let f = 0; f < 92.23 * 10; f++) tl.set($("grain"), { backgroundPosition: `${(f * 97) % 300}px ${(f * 53) % 300}px` }, f / 10);
   // النهاية: «يتبع…»
-  tl.set($("end"), { opacity: 0 }, 0); tl.to($("end"), { opacity: 1, duration: 0.5 }, 92.3);
+  tl.set($("end"), { opacity: 0 }, 0); tl.to($("end"), { opacity: 1, duration: 0.5 }, 89.53);
 };
