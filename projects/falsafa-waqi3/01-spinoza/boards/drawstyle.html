@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(../../boards/img/alexandria-arabic-900-normal.woff2)}
+@font-face{font-family:P;src:url(../../boards/img/ibm-plex-sans-arabic-arabic-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{background:#141416;color:#eee;font-family:P;padding:36px 44px;width:1700px}
+h1{font-family:A;font-size:40px}
+.sub{color:#aaa;font-size:19px;margin:6px 0 26px}
+.row{display:flex;gap:28px}
+.opt{width:380px}
+.n{font-family:A;font-size:34px;color:#FFC400}
+.t{font-family:A;font-size:22px;margin:2px 0 6px}
+.opt p{font-size:15px;color:#bbb;height:68px;line-height:1.5}
+.fr{width:360px;height:640px;border-radius:14px;overflow:hidden;position:relative;margin-top:8px}
+.fr svg{width:100%;height:100%;display:block}
+.cap{position:absolute;left:14px;right:14px;top:372px;text-align:center;font-family:P;font-size:17px;line-height:1.55;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.y{background:#FFC400;color:#0B0B0C;padding:0 5px;text-shadow:none}
+.grain{position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 55% 40%,transparent 40%,rgba(0,0,0,.7));pointer-events:none}
+/* style A: white lines on black */
+.A{--bg:#0B0B0C;--ln:#F5F3EE;--lw:4;--wall:#0B0B0C;--fr:#0B0B0C;--sed:#0B0B0C;--cu:#0B0B0C;--cp:#0B0B0C;--wd:#0B0B0C;--mt:#0B0B0C;--sk:#0B0B0C;--cl:#0B0B0C;--dad:#0B0B0C;--pp:#0B0B0C;--belt:#FFC400;--gold:#0B0B0C;--sh:transparent}
+/* style B: ink on paper */
+.B{--bg:#EFE4CC;--ln:#1D1D22;--lw:4;--wall:#EFE4CC;--fr:#EFE4CC;--sed:#EFE4CC;--cu:#E6D8B8;--cp:#E6D8B8;--wd:#EFE4CC;--mt:#EFE4CC;--sk:#EFE4CC;--cl:#EFE4CC;--dad:#1D1D22;--pp:#fff;--belt:#FFC400;--gold:#E6D8B8;--sh:rgba(29,29,34,.12)}
+/* style C: flat Moroccan colours */
+.C{--bg:#E8D6B3;--ln:transparent;--lw:0;--wall:#E8D6B3;--fr:#2E6A5A;--sed:#8E1B22;--cu:#C79A45;--cp:#6B0F17;--wd:#8B5A2B;--mt:#B8B8BE;--sk:#C68B5E;--cl:#2F4F7F;--dad:#2A2320;--pp:#FFFFFF;--belt:#1B1714;--gold:#C79A45;--sh:rgba(0,0,0,.18)}
+/* style D: flat colours at night, cinematic */
+.D{--bg:#3A3328;--ln:rgba(10,8,6,.85);--lw:3;--wall:#5A4A36;--fr:#1F4038;--sed:#5E1218;--cu:#8E6A2E;--cp:#3E0A0F;--wd:#4E3218;--mt:#8C8C92;--sk:#9A6A47;--cl:#22385C;--dad:#141110;--pp:#E9E2D2;--belt:#0B0908;--gold:#8E6A2E;--sh:rgba(0,0,0,.35)}
+svg .s{stroke:var(--ln);stroke-width:var(--lw);stroke-linejoin:round;stroke-linecap:round}
+</style></head><body>
+<h1>ستايل الرسم · نفس المشهد بـ 4 طرق</h1>
+<div class="sub">الجملة 6: «والسمطة معلقة فالصالون… بحال شي لوحة فنية». مرسوم بالكود، بلا ذكاء اصطناعي. فالفيديو كلشي غادي يتحرك (الخطوط كتترسم، الدري كيتنفس، الظل كيكبر).</div>
+<div class="row" id="row"></div>
+<script>
+const sceneT=`
+<svg viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <pattern id="star-__K__" width="120" height="120" patternUnits="userSpaceOnUse">
+  <rect width="120" height="120" fill="var(--fr)"/>
+  <path class="s" d="M60 14 L72 48 L106 60 L72 72 L60 106 L48 72 L14 60 L48 48Z" fill="var(--gold)"/>
+  <circle class="s" cx="60" cy="60" r="12" fill="var(--fr)"/>
+ </pattern>
+</defs>
+<rect width="1080" height="1920" fill="var(--bg)"/>
+<rect class="s" x="-10" y="0" width="1100" height="1380" fill="var(--wall)"/>
+<rect class="s" x="-10" y="330" width="1100" height="120" fill="url(#star-__K__)"/>
+<line class="s" x1="-10" y1="460" x2="1090" y2="460"/>
+<!-- frame with belt -->
+<rect x="560" y="575" width="360" height="430" fill="var(--sh)" transform="translate(14 16)"/>
+<rect class="s" x="560" y="575" width="360" height="430" rx="6" fill="var(--gold)"/>
+<rect class="s" x="590" y="605" width="300" height="370" fill="var(--wall)"/>
+<circle class="s" cx="740" cy="650" r="9" fill="var(--ln)"/>
+<path class="s" d="M716 668 L764 668 L770 728 L710 728Z" fill="none" stroke="var(--belt)" stroke-width="10" style="stroke:var(--belt)"/>
+<path d="M724 728 L724 940 Q740 962 756 940 L756 728" fill="var(--belt)" stroke="var(--ln)" stroke-width="var(--lw)"/>
+<circle cx="740" cy="790" r="5" fill="var(--wall)"/><circle cx="740" cy="830" r="5" fill="var(--wall)"/>
+<!-- sedari -->
+<rect class="s" x="-20" y="1010" width="1120" height="190" rx="26" fill="var(--sed)"/>
+${[0,1,2,3,4].map(i=>`<rect class="s" x="${-10+i*225}" y="1030" width="205" height="160" rx="30" fill="var(--cu)"/><circle class="s" cx="${92+i*225}" cy="1110" r="40" fill="var(--sed)"/>`).join('')}
+<rect class="s" x="-20" y="1190" width="1120" height="150" rx="18" fill="var(--sed)"/>
+<rect class="s" x="-20" y="1330" width="1120" height="50" fill="var(--wd)"/>
+<!-- carpet -->
+<rect class="s" x="-10" y="1380" width="1100" height="560" fill="var(--cp)"/>
+<rect class="s" x="40" y="1430" width="1000" height="460" fill="none" stroke-dasharray="18 14"/>
+<!-- table + tea -->
+<ellipse cx="300" cy="1600" rx="230" ry="40" fill="var(--sh)"/>
+<rect class="s" x="270" y="1460" width="60" height="150" fill="var(--wd)"/>
+<ellipse class="s" cx="300" cy="1450" rx="240" ry="54" fill="var(--wd)"/>
+<ellipse class="s" cx="300" cy="1440" rx="160" ry="30" fill="var(--mt)"/>
+<path class="s" d="M260 1430 C240 1390 250 1350 290 1340 L310 1340 C350 1350 360 1390 340 1430Z" fill="var(--mt)"/>
+<path class="s" d="M290 1340 L294 1316 L306 1316 L310 1340Z" fill="var(--mt)"/>
+<circle class="s" cx="300" cy="1308" r="9" fill="var(--mt)"/>
+<path class="s" d="M342 1400 C380 1390 392 1370 410 1340" fill="none"/>
+<path class="s" d="M380 1440 L386 1404 L410 1404 L416 1440Z" fill="var(--pp)"/>
+<path class="s" d="M190 1440 L196 1404 L220 1404 L226 1440Z" fill="var(--pp)"/>
+<!-- boy with report card -->
+<ellipse cx="770" cy="1795" rx="90" ry="16" fill="var(--sh)"/>
+<path class="s" d="M720 1790 L728 1650 L812 1650 L820 1790" fill="var(--cl)"/>
+<path class="s" d="M700 1660 C700 1590 720 1560 770 1555 C820 1560 840 1590 840 1660Z" fill="var(--cl)"/>
+<circle class="s" cx="770" cy="1505" r="52" fill="var(--sk)"/>
+<path class="s" d="M722 1490 C730 1452 812 1452 818 1490 C800 1474 740 1474 722 1490Z" fill="var(--ln)" style="fill:var(--dad)"/>
+<path class="s" d="M752 1520 Q770 1512 788 1520" fill="none"/>
+<rect class="s" x="728" y="1620" width="84" height="104" fill="var(--pp)" transform="rotate(-6 770 1672)"/>
+<line class="s" x1="742" y1="1648" x2="798" y2="1644"/><line class="s" x1="742" y1="1668" x2="798" y2="1664"/>
+<text x="768" y="1712" text-anchor="middle" font-family="A" font-size="30" fill="#C0392B">7/20</text>
+<!-- father (cropped, foreground left) -->
+<path d="M-40 1920 L-40 1250 C-30 1130 40 1090 120 1080 C200 1090 250 1140 260 1250 L270 1920Z" fill="var(--dad)" stroke="var(--ln)" stroke-width="var(--lw)"/>
+<circle cx="120" cy="985" r="88" fill="var(--dad)" stroke="var(--ln)" stroke-width="var(--lw)"/>
+</svg>`;
+const S=[
+ {k:'A',t:'خطوط بيضاء على الكحل',p:'نفس الرسم بالخطوط اللي فالدليل. السمطة بالأصفر. نقي وسينمائي، وكيمشي مع الإمضاء الكحل.'},
+ {k:'B',t:'خطوط كحلة على الورق',p:'بحال دفتر ديال الذكريات. فاتح ودافي، والسمطة هي الحاجة الوحيدة الصفراء.'},
+ {k:'C',t:'ألوان الصالون المغربي',p:'أشكال ملونة مبسطة (Flat): الحمر والذهبي والأخضر ديال الجبس. ملون وقريب من الناس.'},
+ {k:'D',t:'ألوان بالليل، سينمائي',p:'نفس الألوان ولكن غامقين، مع حبوب وظلال. كيحافظ على الإحساس السينمائي ديال الدليل.'}];
+document.getElementById('row').innerHTML=S.map(s=>`<div class="opt"><div class="n">${s.k}</div><div class="t">${s.t}</div><p>${s.p}</p>
+<div class="fr ${s.k}">${sceneT.split('__K__').join(s.k)}${s.k==='D'?'<div class="vig"></div><div class="grain"></div>':''}${s.k==='B'?'<div class="grain" style="opacity:.3"></div>':''}
+<div class="cap" style="${s.k==='B'?'color:#1D1D22;text-shadow:none':''}">والسمطة معلقة فالصالون…<br>بحال شي <span class="y">لوحة فنية</span>.</div></div></div>`).join('');
+</script></body></html>
