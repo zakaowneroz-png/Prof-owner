@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة الإخراج · فيديو 7</title>
+<meta name="claude:search" content="صفحة إخراج لفيديو تعليمي قصير: النص جملة بجملة مع صورة المشهد المقترح لكل جملة، وخانة لتصحيح الكلمات، وزر موافق أو بدّل، وملاحظة. ستايل ملف تحقيق داكن بالأصفر. تشبه لوحة القصة (storyboard) لمراجعة مونطاج.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: هادئ، سينمائي، مكتب محقق فالليل
+   IDEA: ملف التحقيق «ملف رقم 03»: كل جملة ورقة مثبتة فيها الصورة والكلام
+   PICTURE: صور المشاهد الحقيقية (9:16) هي البطل، كبار حدا كل جملة
+   COLOUR and TYPE: أسود الاستوديو، ورق مانيلا، أصفر القلم كلون وحيد للفعل؛ Alexandria للعناوين و IBM Plex للنص
+   LAYOUT: عمود واحد للتليفون؛ فوق 760px الصورة على اليمين والكلام على اليسار */
+:root{color-scheme:dark;--bg:#0E0D0C;--card:#1A1816;--card2:#221F1C;--ink:#F5F3EE;--mute:#A9A6A0;--line:rgba(245,243,238,.12);--y:#FFC400;--manila:#CDB88C;--ok:#7FC48C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.ttl{font-family:Alexandria,sans-serif}
+.top{position:sticky;top:0;z-index:5;background:rgba(14,13,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(4vw,14px);display:flex;gap:12px;align-items:center;justify-content:space-between}
+.top b{font:800 16px Alexandria}
+.prog{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden;max-width:260px}
+.prog i{display:block;height:100%;width:0;background:var(--y);transition:width .3s}
+.save{font-size:13px;color:var(--mute);white-space:nowrap}
+.save.ok{color:var(--ok)}
+.hero{padding:28px max(5vw,16px) 10px;max-width:980px;margin:auto}
+.folder{position:relative;background:linear-gradient(170deg,#d6c296,#b89f72);color:#1a140c;border-radius:6px 22px 6px 6px;padding:26px 24px 22px;box-shadow:0 20px 40px rgba(0,0,0,.5);margin-top:26px}
+.folder:before{content:"";position:absolute;top:-22px;right:34px;width:150px;height:26px;background:var(--manila);border-radius:12px 12px 0 0}
+.folder small{font:800 15px Alexandria;opacity:.75}
+.folder h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 10px;text-wrap:balance}
+.folder p{margin:0;font-size:16px;max-width:60ch}
+.stamp{position:absolute;left:18px;top:16px;border:4px solid #a3221b;color:#a3221b;font:900 20px Alexandria;padding:2px 12px;border-radius:8px;rotate:-10deg}
+.how{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px}
+.how li:before{content:"●";color:var(--y);margin-left:6px}
+main{max-width:980px;margin:auto;padding:0 max(5vw,16px) 40px}
+h2{font-size:24px;margin:38px 0 12px}
+.sc{display:grid;grid-template-columns:1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 14px;scroll-margin-top:70px}
+.sc.ok{border-color:rgba(127,196,140,.55)}
+.sc.ch{border-color:var(--y)}
+.shots{display:flex;gap:8px;justify-content:center}
+.shots img{width:100%;max-width:200px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000;display:block;flex:1}
+.meta{display:flex;align-items:center;gap:10px;font:800 14px Alexandria;color:var(--mute)}
+.meta .n{background:var(--card2);border-radius:999px;padding:2px 12px;color:var(--ink)}
+.meta .tm{direction:ltr;unicode-bidi:isolate}
+.scene{margin:6px 0 10px;color:var(--mute);font-size:15px}
+.scene:before{content:"المشهد: ";color:var(--ink);font-weight:700}
+label{display:block;font-size:13px;color:var(--mute);margin:8px 0 4px}
+textarea{width:100%;font:17px/1.6 "IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical;min-height:52px}
+textarea:focus,button:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.ask{background:rgba(255,196,0,.1);border-right:4px solid var(--y);border-radius:8px;padding:6px 12px;font-size:15px;margin:8px 0 0}
+.ask:before{content:"❓ "}
+.act{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.act button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:800 16px Alexandria;cursor:pointer}
+.act button.on.okb{background:var(--ok);color:#0b0b0c;border-color:var(--ok)}
+.act button.on.chb{background:var(--y);color:#0b0b0c;border-color:var(--y)}
+.tk{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.tk p{margin:0}.tk small{color:var(--mute);display:block}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:var(--card2);color:var(--ink);font:700 14px "IBM Plex Sans Arabic";cursor:pointer}
+.seg button.on{background:var(--y);color:#0b0b0c}
+.final{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.big{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--y);color:#0b0b0c;font:900 20px Alexandria;cursor:pointer;margin-top:12px}
+.done{display:none;margin-top:12px;color:var(--ok);font-weight:700}
+.done.show{display:block}
+.jump{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;margin-top:14px}
+.jump a{flex:none;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px}
+.jump a.ok{color:#0b0b0c;background:var(--ok);border-color:var(--ok)}
+.jump a.ch{color:#0b0b0c;background:var(--y);border-color:var(--y)}
+@media(min-width:760px){.sc{grid-template-columns:260px 1fr;gap:20px;padding:18px}.shots{flex-direction:column}.shots img{max-width:260px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><b>ملف رقم 03</b><div class="prog" aria-label="التقدم"><i id="pg"></i></div><span id="sv" class="save">كيتحمّل…</span></div>
+<header class="hero">
+  <div class="folder">
+    <span class="stamp">للمراجعة</span>
+    <small>صفحة الإخراج · فيديو 7 · الستايل الوثائقي</small>
+    <h1>العلاقة مع الغير</h1>
+    <p>هادو 21 جملة ديال الفيديو. حدا كل جملة الصورة ديال المشهد كيف غيبان فالفيديو. صحح الكلام إلا كان شي غلط، وقول «موافق» ولا «بدّل» مع ملاحظة.</p>
+  </div>
+  <ul class="how"><li>كلشي كيتحفظ بوحدو</li><li>❓ = جملة ما فهمتهاش مزيان</li><li>فالأخير: «موافق على كلشي»</li></ul>
+  <nav class="jump" id="jump" aria-label="الجمل"></nav>
+</header>
+<main>
+  <h2>الجمل والمشاهد</h2>
+  <div id="list"></div>
+  <h2>اللقطات المعاودة اللي اخترت</h2>
+  <p style="color:var(--mute);margin-top:-4px">ملي عاودتي شي جملة، خديت الكاملة بلا تعثر. إلا بغيتي محاولة أخرى، اختار «بدّلها».</p>
+  <div id="takes"></div>
+  <div class="final">
+    <h2 style="margin-top:0">ملاحظات عامة</h2>
+    <label for="gen">الموسيقى، الإيقاع، الألوان، أي حاجة أخرى</label>
+    <textarea id="gen" rows="3" placeholder="مثلاً: الموسيقى طالعة شوية، ولا: زيد لوحة فالبداية…"></textarea>
+    <button class="big" id="all">موافق على كلشي</button>
+    <p class="done" id="dn">توصلت. رجع للمحادثة وقول ليا «ساليت»، وغنبدا المسودة الكاملة.</p>
+  </div>
+</main>
+<script>
+{
+const DATA = __DATA__;
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let st = { s: {}, k: {}, gen: "", done: false, at: "" };
+const KEY = "v7-review";
+try { const l = JSON.parse(localStorage.getItem(KEY) || "null"); if (l) st = Object.assign(st, l); } catch (e) {}
+
+function render() {
+  $("#list").innerHTML = DATA.s.map((x, i) => {
+    const v = st.s[x.id] || {};
+    return `<section class="sc ${v.d === "ok" ? "ok" : v.d === "ch" ? "ch" : ""}" id="${x.id}">
+      <div class="shots">${x.img.map((m) => `<img src="img/${m}.jpg" alt="مشهد الجملة ${i + 1}" loading="lazy">`).join("")}</div>
+      <div>
+        <div class="meta"><span class="n">${i + 1}</span><span class="tm">${x.t}</span></div>
+        <p class="scene">${esc(x.scene)}</p>
+        <label for="t-${x.id}">الكلام (صححو إلا كان شي غلط)</label>
+        <textarea id="t-${x.id}" data-id="${x.id}" data-f="txt" rows="2">${esc(v.txt ?? x.text)}</textarea>
+        ${x.ask ? `<p class="ask">${esc(x.ask)}</p>` : ""}
+        <div class="act">
+          <button class="okb ${v.d === "ok" ? "on" : ""}" data-id="${x.id}" data-d="ok">موافق</button>
+          <button class="chb ${v.d === "ch" ? "on" : ""}" data-id="${x.id}" data-d="ch">بدّل المشهد</button>
+        </div>
+        <label for="n-${x.id}">ملاحظة</label>
+        <textarea id="n-${x.id}" data-id="${x.id}" data-f="note" rows="1" placeholder="اختيارية: أشنو تبدل؟ صورة أخرى، كتابة، توقيت…">${esc(v.note || "")}</textarea>
+      </div></section>`;
+  }).join("");
+  $("#takes").innerHTML = DATA.k.map(([id, what, pick]) => {
+    const v = st.k[id] || "keep";
+    return `<div class="tk"><p>${esc(what)}<small>${esc(pick)}</small></p>
+      <div class="seg" role="group"><button data-k="${id}" data-v="keep" class="${v === "keep" ? "on" : ""}">خليها</button><button data-k="${id}" data-v="swap" class="${v === "swap" ? "on" : ""}">بدّلها</button></div></div>`;
+  }).join("");
+  $("#gen").value = st.gen || "";
+  jump();
+}
+function jump() {
+  let n = 0;
+  $("#jump").innerHTML = DATA.s.map((x, i) => { const d = (st.s[x.id] || {}).d; if (d) n++;
+    return `<a href="#${x.id}" class="${d || ""}">${i + 1}</a>`; }).join("");
+  $("#pg").style.width = (n / DATA.s.length * 100) + "%";
+  $("#dn").classList.toggle("show", !!st.done);
+}
+
+let db = null, timer = null, chain = Promise.resolve();
+function status(t, ok) { const e = $("#sv"); e.textContent = t; e.classList.toggle("ok", !!ok); }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    if (!db) { status("محفوظ فهاد الجهاز فقط"); return; }
+    const body = JSON.parse(JSON.stringify(st));
+    chain = chain.then(() => db.doc("review/main").set(body)).then(() => status("محفوظ ✓", true), () => status("ما تحفظش، عاود جرب"));
+  }, 700);
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.d) { const v = st.s[b.dataset.id] = st.s[b.dataset.id] || {}; v.d = v.d === b.dataset.d ? "" : b.dataset.d;
+    const sc = document.getElementById(b.dataset.id); sc.className = "sc " + (v.d || "");
+    sc.querySelectorAll(".act button").forEach((x) => x.classList.toggle("on", x.dataset.d === v.d));
+    if (v.d === "ch") sc.querySelector('[data-f="note"]').focus();
+    jump(); save(); }
+  else if (b.dataset.k) { st.k[b.dataset.k] = b.dataset.v; b.parentNode.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); save(); }
+  else if (b.id === "all") { DATA.s.forEach((x) => { const v = st.s[x.id] = st.s[x.id] || {}; if (!v.d) v.d = "ok"; });
+    st.done = true; const d = new Date(); st.at = d.toLocaleString("ar-MA"); render(); save(); $("#dn").scrollIntoView({ block: "center" }); }
+});
+document.addEventListener("input", (e) => {
+  const t = e.target;
+  if (t.id === "gen") st.gen = t.value;
+  else if (t.dataset.id) { const v = st.s[t.dataset.id] = st.s[t.dataset.id] || {}; v[t.dataset.f] = t.value; }
+  else return;
+  status("كيتحفظ…"); save();
+});
+render(); status("محفوظ فهاد الجهاز فقط");
+(async () => {
+  try {
+    const h = window.claude && (await window.claude.use("db"));
+    if (!h) return; db = h;
+    const to = setTimeout(() => status("محفوظ فهاد الجهاز فقط"), 10000);
+    const snap = await db.doc("review/main").get();
+    clearTimeout(to);
+    const remote = snap && (snap.data ? snap.data() : snap);
+    if (remote && remote.s) { st = Object.assign(st, remote); render(); }
+    status("محفوظ ✓", true);
+  } catch (e) { status("محفوظ فهاد الجهاز فقط"); }
+})();
+}
+</script>
+</body>
+</html>
