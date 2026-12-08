@@ -15,7 +15,7 @@
   .layer { position: absolute; inset: 0; overflow: hidden; }
   .el { position: absolute; }
   #foot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 700px; filter: saturate(.72) contrast(1.06) sepia(.12) brightness(.92); }
-  .shot { background-size: cover; background-position: center; transform-origin: 50% 45%; filter: saturate(.55) sepia(.22) contrast(1.08) brightness(.82); }
+  .shot { inset: 960px 0 0 0 !important; box-shadow: 0 -10px 30px rgba(0,0,0,.6); border-top: 3px solid rgba(255,196,0,.55); background-size: cover; background-position: center; transform-origin: 50% 45%; filter: saturate(.55) sepia(.22) contrast(1.08) brightness(.82); }
   .pol { position: absolute; background: #F2EFE6; padding: 16px 16px 66px; box-shadow: 0 16px 34px rgba(0,0,0,.55); }
   .pol .ph { width: 100%; height: 100%; background-size: cover; background-position: 50% 22%; filter: grayscale(.5) sepia(.25) contrast(1.05); }
   .pol .nm { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font: 900 38px var(--font-title); color: #1a140c; }
@@ -68,9 +68,9 @@
   <div id="tSayed" class="el tag y" style="right:150px;top:300px">السيد</div>
   <div id="tAbd" class="el tag" style="left:150px;top:420px">العبد</div>
 
-  <div id="shTwo" class="layer shot" style="background-image:url(assets/img/twomen.jpg);background-position:8% 50%;transform-origin:30% 55%;filter:saturate(.6) sepia(.2) contrast(1.08) brightness(1.18)"></div>
+  <div id="shTwo" class="layer shot" style="background-image:url(assets/img/twomen.jpg);background-position:22% 50%;filter:saturate(.6) sepia(.2) contrast(1.08) brightness(1.18)"></div>
   <div id="shLone" class="layer shot" style="background-image:url(assets/img/hammershoi.jpg);background-position:50% 50%"></div>
-  <div id="shAthens" class="layer shot" style="background-image:url(assets/img/athens.jpg);background-position:50% 42%"><div id="aName" class="pol" style="left:600px;top:420px;width:300px;height:330px;rotate:3deg"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/aristotle.jpg)"></div><div class="nm">أرسطو</div></div><div id="aSince" class="el since" style="right:120px;top:1180px">قبل <span class="n">2300</span> عام</div></div>
+  <div id="shAthens" class="layer shot" style="background-image:url(assets/img/athens.jpg);background-position:50% 42%"><div id="aName" class="pol" style="left:680px;top:120px;width:300px;height:330px;rotate:3deg"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/aristotle.jpg)"></div><div class="nm">أرسطو</div></div><div id="aSince" class="el since" style="left:80px;top:80px">قبل <span class="n">2300</span> عام</div></div>
   <div id="dossier" class="el dossier"><div class="tab"></div><div class="no">ملف رقم <span class="n">03</span></div><div class="ttl">العلاقة مع الغير</div>
     <div class="line" style="top:290px"></div><div class="line" style="top:330px;width:340px"></div><div class="line" style="top:370px;width:380px"></div>
     <div id="dStamp" class="el stamp" style="left:70px;top:380px;rotate:-12deg">خطر</div></div>
@@ -90,9 +90,9 @@
 
   <div id="shMoney" class="layer shot" style="background-image:url(assets/img/moneylender.jpg);background-position:50% 45%"></div>
   <div id="shGames" class="layer shot" style="background-image:url(assets/img/games.jpg);background-position:45% 55%"></div>
-  <div id="shTwo2" class="layer shot" style="background-image:url(assets/img/twomen.jpg);background-position:8% 50%;transform-origin:30% 55%;filter:saturate(.6) sepia(.2) contrast(1.08) brightness(1.18)"></div>
+  <div id="shTwo2" class="layer shot" style="background-image:url(assets/img/twomen.jpg);background-position:22% 50%;filter:saturate(.6) sepia(.2) contrast(1.08) brightness(1.18)"></div>
   <div id="chap2" class="layer chap"><div class="k">الفصل الثاني</div><div id="chap2P" class="pol" style="left:355px;top:560px;width:370px;height:460px;rotate:-2deg"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/hegel.jpg)"></div><div class="nm">هيغل</div></div><div class="t">الصراع</div><div id="chap2L" class="l"></div></div>
-  <div id="shCudgels" class="layer shot" style="background-image:url(assets/img/cudgels.jpg);background-position:50% 50%"><div id="hName" class="pol" style="left:600px;top:380px;width:300px;height:330px;rotate:3deg"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/hegel.jpg)"></div><div class="nm">هيغل</div></div></div>
+  <div id="shCudgels" class="layer shot" style="background-image:url(assets/img/cudgels.jpg);background-position:50% 50%"><div id="hName" class="pol" style="left:690px;top:120px;width:300px;height:330px;rotate:3deg"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/hegel.jpg)"></div><div class="nm">هيغل</div></div></div>
   <div id="wall2" class="layer wall"><div class="in" id="wall2In">
     <div id="w2Pol" class="pol" style="left:395px;top:250px;width:290px;height:350px;rotate:2deg"><div class="pin"></div><div class="ph" style="background-image:url(assets/img/hegel.jpg)"></div><div class="nm">هيغل</div></div>
     <div id="nH1" class="el note" style="left:640px;top:950px;width:340px;rotate:2deg"><b>الهيمنة</b></div>
