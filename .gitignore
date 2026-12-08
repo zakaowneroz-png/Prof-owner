@@ -26,3 +26,8 @@ projects/*/comp/assets/media/
 projects/*/audio/*.wav
 projects/*/comp/node_modules/
 projects/*/boards/img/raw*.png
+projects/*/drafts/*/assets/
+projects/*/drafts/shared/media/
+projects/*/drafts/shared/fonts/
+projects/*/drafts/shared/vendor/
+projects/*/drafts/shared/img/

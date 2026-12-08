@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>مسودة 2 · المحادثة</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/common.js"></script>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
+  .layer { position: absolute; inset: 0; overflow: hidden; }
+  .el { position: absolute; }
+  #foot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 700px; filter: brightness(.86); }
+  /* بطاقة المحادثة */
+  .chat { left: 70px; right: 70px; top: 1090px; height: 690px; border-radius: 44px; background: rgba(16,16,18,.92); box-shadow: 0 30px 70px rgba(0,0,0,.6); border: 2px solid rgba(255,255,255,.08); overflow: hidden; }
+  .chat .hd { position: absolute; left: 0; right: 0; top: 0; height: 126px; background: rgba(255,255,255,.05); border-bottom: 2px solid rgba(255,255,255,.07); }
+  .av { position: absolute; right: 34px; top: 22px; width: 82px; height: 82px; border-radius: 50%; background: var(--green); display: grid; place-items: center; font: 900 40px var(--font-title); color: var(--paper); background-size: cover; background-position: 50% 22%; }
+  .hd .nm { position: absolute; right: 140px; top: 22px; font: 800 40px var(--font-title); color: var(--paper); }
+  .hd .st { position: absolute; right: 140px; top: 74px; font: 600 28px var(--font-caption); color: #8fd19e; }
+  .hd .st.off { color: var(--text-2); }
+  .hd .st .n { direction: ltr; unicode-bidi: isolate; }
+  .msgs { position: absolute; left: 30px; right: 30px; top: 150px; bottom: 30px; }
+  .b { position: absolute; max-width: 700px; padding: 20px 30px; font: 700 40px/1.45 var(--font-caption); border-radius: 34px; }
+  .b.him { right: 0; background: var(--paper); color: var(--ink); border-top-right-radius: 10px; }
+  .b.me { left: 0; background: var(--accent); color: var(--ink); border-top-left-radius: 10px; }
+  .b .tk { font: 700 26px var(--font-caption); color: rgba(11,11,12,.55); margin-right: 14px; direction: ltr; unicode-bidi: isolate; }
+  .typing { right: 0; background: var(--paper); border-radius: 34px; padding: 26px 34px; display: flex; gap: 12px; direction: ltr; }
+  .typing i { width: 16px; height: 16px; border-radius: 50%; background: #777; display: block; }
+  .sys { left: 0; right: 0; text-align: center; }
+  .sys span { display: inline-block; font: 700 30px var(--font-caption); color: var(--paper); background: rgba(255,255,255,.12); padding: 10px 28px; border-radius: 999px; }
+  /* إشعار */
+  .notif { left: 60px; right: 60px; top: 150px; border-radius: 40px; background: rgba(245,243,238,.96); box-shadow: 0 24px 60px rgba(0,0,0,.45); padding: 30px 40px 34px; }
+  .notif .app { font: 700 30px var(--font-caption); color: #6b6862; }
+  .notif .app b { display: inline-block; width: 40px; height: 40px; border-radius: 12px; background: var(--accent); vertical-align: middle; margin-left: 12px; }
+  .notif .t { font: 900 76px/1.25 var(--font-title); color: var(--ink); margin-top: 10px; }
+  .notif .t span { background: var(--accent); padding: 0 16px; border-radius: 12px; }
+  /* الاستطلاع */
+  .poll .q { position: absolute; right: 34px; left: 34px; top: 30px; font: 800 44px/1.35 var(--font-title); color: var(--paper); }
+  .opt { position: absolute; left: 34px; right: 34px; height: 104px; border-radius: 26px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .opt .fill { position: absolute; top: 0; bottom: 0; right: 0; width: 100%; background: var(--accent); transform-origin: 100% 50%; }
+  .opt .lb { position: absolute; right: 34px; top: 0; line-height: 104px; font: 800 44px var(--font-title); color: var(--paper); }
+  .opt .lb2 { color: var(--ink); top: 4px; }
+  .opt .ck { position: absolute; left: 30px; top: 27px; width: 50px; height: 50px; border-radius: 50%; border: 4px solid rgba(255,255,255,.35); }
+  .opt .ck2 { border-color: var(--ink); background: var(--ink); }
+  .opt .ck2::after { content: ""; position: absolute; left: 14px; top: 7px; width: 12px; height: 22px; border: solid var(--accent); border-width: 0 6px 6px 0; rotate: 45deg; }
+  #caps .cap { position: absolute; left: 70px; right: 70px; top: 930px; text-align: center; text-shadow: var(--cap-edge), 0 2px 18px rgba(0,0,0,.6); }
+  .cap .ln { display: block; font: 700 54px/1.42 var(--font-caption); color: var(--paper); text-wrap: balance; }
+  .cap .y { font: 900 62px var(--font-title); color: var(--accent); }
+  .cap .n { direction: ltr; unicode-bidi: isolate; font-family: var(--font-title); font-weight: 900; }
+  #black { background: #000; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22.8" data-width="1080" data-height="1920">
+  <div class="layer"><video id="foot" src="assets/media/clip.mp4" data-start="0" data-duration="22.2" data-volume="0" muted playsinline></video></div>
+
+  <!-- 1: الصاحب اللي غبر -->
+  <div id="chat1" class="el chat">
+    <div class="hd"><div id="av1" class="av">ص</div><div class="nm">صاحبي</div>
+      <div id="st1" class="st" style="position:absolute">متصل الآن</div>
+      <div id="st1b" class="st off" style="position:absolute">آخر ظهور: من <span class="n">3</span> شهور</div></div>
+    <div class="msgs">
+      <div id="m1" class="b him" style="top:0">خويا، عافاك صيفط ليا الدروس</div>
+      <div id="m2" class="b him" style="top:116px">نتا صاحبي ديال بصّح</div>
+      <div id="m3" class="b me" style="top:232px">هاهوما، كاملين <span class="tk">✓✓</span></div>
+      <div id="m4" class="b me" style="top:348px">فينك؟ <span class="tk">✓✓</span></div>
+      <div id="sys1" class="el sys" style="top:460px"><span>ما بقاش كيجاوب…</span></div>
+    </div>
+  </div>
+  <!-- 2: أرسطو -->
+  <div id="chat2" class="el chat">
+    <div class="hd"><div class="av" style="background-image:url(assets/img/aristotle.jpg)"></div><div class="nm">أرسطو</div>
+      <div class="st off" style="position:absolute">آخر ظهور: قبل <span class="n">2300</span> عام</div></div>
+    <div class="msgs">
+      <div id="ty2" class="el typing" style="top:0"><i></i><i></i><i></i></div>
+      <div id="m21" class="b him" style="top:0">هادشي شرحتو كامل فكتابي «الأخلاق إلى نيقوماخوس»</div>
+      <div id="m22" class="b him" style="top:190px">الصداقة عندي تلاتة ديال الأنواع</div>
+    </div>
+  </div>
+  <!-- 3: إشعار الدرس -->
+  <div id="notif" class="el notif">
+    <div class="app"><b></b>درس جديد · المحور التالت</div>
+    <div class="t"><span>العلاقة مع الغير</span></div>
+  </div>
+  <!-- 4: الاستطلاع -->
+  <div id="poll" class="el chat poll">
+    <div class="q">أنواع الصداقة عند أرسطو</div>
+    <div id="o1" class="opt" style="top:150px"><div id="o1f" class="fill"></div><div class="lb">؟</div><div class="ck"></div>
+      <div id="o1d" style="position:absolute;inset:0"><div class="lb lb2">المنفعة</div><div class="ck ck2"></div></div></div>
+    <div id="o2" class="opt" style="top:280px"><div class="lb">؟</div><div class="ck"></div></div>
+    <div id="o3" class="opt" style="top:410px"><div class="lb">؟</div><div class="ck"></div></div>
+    <div id="pollNote" class="el sys" style="top:560px"><span>اللي ما كيدوموش… واللي كيدوم</span></div>
+  </div>
+
+  <div id="caps" class="layer"></div>
+  <div id="black" class="layer"></div>
+</div>
+<script>
+V7.start((tl) => {
+  const $ = (id) => document.getElementById(id), { inSoft, outSoft } = V7;
+  V7.teacherJumps(tl, "#foot");
+  const cardIn = (id, at, from = { y: 760 }) => { tl.set($(id), { opacity: 0, ...from }, 0); tl.to($(id), { opacity: 1, x: 0, y: 0, duration: 0.6, ease: "expo.out" }, at); };
+  const cardOut = (id, at, to = { y: 760 }) => tl.to($(id), { ...to, opacity: 0, duration: 0.45, ease: "power3.in" }, at);
+  const bubble = (id, at) => { tl.set($(id), { opacity: 0, scale: 0.86, y: 18 }, 0);
+    tl.to($(id), { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "power3.out" }, at); };
+  $("m1").style.transformOrigin = $("m2").style.transformOrigin = "100% 0"; $("m3").style.transformOrigin = $("m4").style.transformOrigin = "0 0";
+  // 1: الصاحب
+  cardIn("chat1", 0, { y: 120 });
+  bubble("m1", 0.25); bubble("m2", 0.95); bubble("m3", 1.7); bubble("m4", 2.45);
+  tl.set($("st1b"), { opacity: 0 }, 0);
+  tl.to($("st1"), { opacity: 0, duration: 0.3 }, 3.0); tl.to($("st1b"), { opacity: 1, duration: 0.3 }, 3.05);
+  tl.to($("av1"), { filter: "grayscale(1) brightness(.6)", duration: 0.4 }, 3.05);
+  inSoft(tl, $("sys1"), 3.1);
+  cardOut("chat1", 3.7, { x: 900 });
+  // 2: أرسطو
+  cardIn("chat2", 3.85, { x: -900 });
+  tl.set($("ty2"), { opacity: 0 }, 0); tl.to($("ty2"), { opacity: 1, duration: 0.2 }, 4.2);
+  $("ty2").querySelectorAll("i").forEach((d, i) => { for (let k = 0; k < 4; k++) tl.fromTo(d, { y: 0 }, { y: -10, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.25 + k * 0.45 + i * 0.12); });
+  tl.to($("ty2"), { opacity: 0, duration: 0.15 }, 5.05);
+  $("m21").style.transformOrigin = $("m22").style.transformOrigin = "100% 0";
+  bubble("m21", 5.1); bubble("m22", 6.1);
+  cardOut("chat2", 6.95);
+  // 3: الإشعار
+  tl.set($("notif"), { opacity: 0, y: -260 }, 0);
+  tl.to($("notif"), { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 7.25);
+  tl.to($("notif"), { y: -260, opacity: 0, duration: 0.5, ease: "power3.in" }, 12.6);
+  // 4: الاستطلاع
+  cardIn("poll", 14.15);
+  ["o1", "o2", "o3"].forEach((id, i) => inSoft(tl, $(id), 17.0 + i * 0.2));
+  tl.set($("o1f"), { scaleX: 0 }, 0); tl.to($("o1f"), { scaleX: 1, duration: 1.2, ease: "power2.inOut" }, 20.1);
+  tl.set($("o1d"), { opacity: 0 }, 0); tl.to($("o1d"), { opacity: 1, duration: 0.3 }, 21.35);
+  inSoft(tl, $("pollNote"), 15.0);
+  // الكتابة: فوق البطاقة؛ مخبية ملي الإشعار فيه نفس العنوان
+  V7.captions(tl, $("caps"), V7.CAPS, { hide: [[7.0, 9.6]] });
+  tl.set($("black"), { opacity: 0 }, 0); tl.to($("black"), { opacity: 1, duration: 0.5 }, 22.25);
+});
+</script>
+</body>
+</html>
