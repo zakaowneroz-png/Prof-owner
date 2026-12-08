@@ -1,0 +1,3 @@
+- station.jpg: File:Casa Voyageurs Railway Station - Casablanca - Sept 2014 - 6 (15922031025).jpg — CC BY-SA 2.0 — https://commons.wikimedia.org/wiki/File:Casa_Voyageurs_Railway_Station_-_Casablanca_-_Sept_2014_-_6_(15922031025).jpg
+- nietzsche.jpg: File:Nietzsche187a.jpg — Public domain — https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg
+- studio.jpg: frame from video6 footage (own)
