@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Alexandria;src:url(assets/fonts/alexandria-arabic-900-normal.woff2);font-weight:900}
+@font-face{font-family:Plex;src:url(assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+*{box-sizing:border-box;margin:0}body{background:#141416;color:#eee;font-family:Plex;padding:30px 36px;width:1760px}
+h1{font-family:Alexandria;font-weight:900;font-size:38px}.sub{color:#aaa;font-size:18px;margin:6px 0 20px}
+.row{display:flex;gap:18px;margin-bottom:26px}.c{width:330px}.c b{font-family:Alexandria;font-size:22px;color:#FFC400}.c span{display:block;font-size:14px;color:#aaa;height:22px}
+.fr{width:330px;height:500px;border-radius:12px;overflow:hidden;position:relative;margin-top:6px}.fr svg{width:100%;height:100%}
+.sm .fr{height:330px}
+</style></head><body><h1>الشخصيات · cut-out محسن</h1><div class="sub">كل جزء كيتحرك بوحدو: الراس، العينين (كيرمشو وكيشوفو)، الحواجب، الفم (مع الصوت)، الدراع على جوج مفاصل. مرسومين بالكود.</div>
+<div class="row" id="r1"></div><div class="row sm" id="r2"></div>
+<script src="assets/draw.js"></script><script src="assets/rig.js"></script>
+<script>
+{const D=DRAW,R=RIG,P=D.P;
+const bg=`<rect width="1080" height="1920" fill="${P.wall}"/>${D.frieze(260)}<rect y="1500" width="1080" height="420" fill="${P.carpet}"/>`;
+const full=[['dad','باه','الجلابة، الشارب الكبير، الشيب'],['abd','عبد الإله (38)','موظف، القميص، الشارب'],['kid','عبد الإله الصغير','1994، التريكو'],['son','ولد عبد الإله','2024'],['spin','سبينوزا (مرسوم)','لمشاهد صانع العدسات']];
+document.getElementById('r1').innerHTML=full.map(([k,t,d])=>`<div class="c"><b>${t}</b><span>${d}</span><div class="fr"><svg viewBox="0 0 1080 1920">${bg}${R.make('s_'+k,k,{x:540,y:1720,sc:k==='kid'||k==='son'?1.45:1.25,poseR:k==='dad'?'point':'down'})}</svg></div></div>`).join('');
+const ex=[['dad','غضبان','angry',true],['abd','فخور','proud',false],['kid','خايف','sad',false],['abd','كيتفكر','think',false],['dad','كيهضر','talk',true]];
+document.getElementById('r2').innerHTML=ex.map(([k,t,e,pt],i)=>`<div class="c"><b>${t}</b><div class="fr"><svg viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="${P.wall2}"/>${R.bust('e'+i,k,{x:540,y:520,sc:1.55,pointR:pt})}</svg></div></div>`).join('');
+const set=(id,a,v)=>{const el=document.getElementById(id);if(el)el.setAttribute(a,v)};
+// expressions (static, for the sheet)
+set('e0-browL','transform','rotate(14 -34 -40)');set('e0-browR','transform','rotate(-14 34 -40)');
+set('e1-browL','transform','translate(0 -6)');set('e1-browR','transform','translate(0 -6)');set('e1-mouthC','d','M-28 64 Q0 90 28 64');
+set('e2-browL','transform','rotate(-14 -36 -36)');set('e2-browR','transform','rotate(14 36 -36)');set('e2-mouthC','d','M-22 72 Q0 58 22 72');set('e2-pupils','transform','translate(0 6)');
+set('e3-pupils','transform','translate(10 -6)');set('e3-browR','transform','translate(0 -10)');set('e3-mouthC','d','M-18 70 Q4 72 22 66');
+set('e4-mouthO','opacity','1');set('e4-browL','transform','rotate(10 -34 -40)');set('e4-browR','transform','rotate(-10 34 -40)');
+set('s_kid-lids','opacity','0');}
+</script></body></html>
