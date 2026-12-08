@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>مسودة 3 · السبورة</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/common.js"></script>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
+  .layer { position: absolute; inset: 0; overflow: hidden; }
+  .el { position: absolute; }
+  #foot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 520px; }
+  /* السبورة */
+  #board { left: 0; right: 0; top: 1040px; bottom: 0; background: #1F3A33;
+    background-image: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255,255,255,.07), transparent 70%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>");
+    box-shadow: inset 0 0 120px rgba(0,0,0,.55); }
+  #frame { left: 0; right: 0; top: 1022px; height: 22px; background: linear-gradient(#8a6a45, #5b4128); box-shadow: 0 6px 14px rgba(0,0,0,.5); }
+  svg.chalk { position: absolute; left: 0; top: 1040px; width: 1080px; height: 880px; overflow: visible; }
+  svg.chalk .s { fill: none; stroke: rgba(245,243,238,.92); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; filter: url(#rough); }
+  svg.chalk .s.y { stroke: #FFD84D; }
+  svg.chalk text { font-family: "Alexandria"; font-weight: 800; fill: rgba(245,243,238,.94); filter: url(#roughT); }
+  svg.chalk text.y { fill: #FFD84D; }
+  svg.chalk text.n { direction: ltr; unicode-bidi: isolate; }
+  .bust { left: 400px; top: 1180px; width: 280px; height: 330px; background: url(assets/img/aristotle.jpg) 50% 20% / cover; filter: grayscale(1) contrast(1.7) brightness(1.05); mix-blend-mode: screen; opacity: .85;
+    -webkit-mask-image: radial-gradient(ellipse 60% 62% at 50% 45%, #000 55%, transparent 75%); mask-image: radial-gradient(ellipse 60% 62% at 50% 45%, #000 55%, transparent 75%); }
+  #caps .cap { position: absolute; left: 60px; right: 60px; top: 1075px; text-align: center; }
+  .cap .ln { display: block; font: 700 52px/1.4 var(--font-caption); color: rgba(245,243,238,.96); text-wrap: balance; filter: url(#roughT); }
+  .cap .y { font: 900 58px var(--font-title); color: #FFD84D; }
+  .cap .n { direction: ltr; unicode-bidi: isolate; font-family: var(--font-title); font-weight: 900; }
+  #wipe { left: 0; right: 0; top: 1040px; bottom: 0; background: #1F3A33; opacity: 0; }
+  #black { background: #000; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22.8" data-width="1080" data-height="1920">
+  <div class="layer"><video id="foot" src="assets/media/clip.mp4" data-start="0" data-duration="22.2" data-volume="0" muted playsinline style="top:-140px"></video></div>
+  <div id="board" class="el"></div>
+  <div id="frame" class="el"></div>
+  <div id="bust" class="el bust"></div>
+
+  <svg class="chalk" viewBox="0 0 1080 880">
+    <defs>
+      <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+      <filter id="roughT"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3"/></filter>
+    </defs>
+    <!-- 1: أنا وصاحبي -->
+    <g id="g1">
+      <circle class="s p1" cx="740" cy="300" r="48"/><path class="s p1" d="M740 348 L740 520 M740 400 L670 470 M740 400 L810 470 M740 520 L690 640 M740 520 L790 640"/>
+      <g id="friend"><circle class="s p2" cx="340" cy="300" r="48"/><path class="s p2" d="M340 348 L340 520 M340 400 L270 470 M340 400 L410 470 M340 520 L290 640 M340 520 L390 640"/></g>
+      <path id="link" class="s y" d="M650 420 C 600 360, 480 360, 430 420"/>
+      <text x="740" y="730" font-size="52" text-anchor="middle">أنا</text>
+      <text id="fname" x="340" y="730" font-size="52" text-anchor="middle">صاحبي</text>
+      <text id="qm" class="y" x="340" y="250" font-size="110" text-anchor="middle">؟</text>
+    </g>
+    <!-- 2: أرسطو -->
+    <g id="g2">
+      <path id="fr2" class="s" d="M380 120 L700 120 L700 500 L380 500 Z"/>
+      <text x="540" y="590" font-size="64" text-anchor="middle">أرسطو</text>
+      <text id="since" class="y" x="540" y="680" font-size="46" text-anchor="middle">قبل 2300 عام</text>
+    </g>
+    <!-- 3: العنوان -->
+    <g id="g3">
+      <text x="540" y="230" font-size="46" text-anchor="middle" style="opacity:.75">المحور التالت</text>
+      <text x="540" y="345" font-size="92" text-anchor="middle">العلاقة مع الغير</text>
+      <path id="ul3" class="s y" d="M820 385 C 700 400, 380 395, 260 380"/>
+      <text x="800" y="580" font-size="64" text-anchor="middle">أنا</text>
+      <text x="280" y="580" font-size="64" text-anchor="middle">الآخر</text>
+      <path id="ar3" class="s" d="M700 560 L380 560 M700 560 L670 535 M700 560 L670 585 M380 560 L410 535 M380 560 L410 585"/>
+      <text id="haq" class="y" x="540" y="720" font-size="56" text-anchor="middle">والحقيقة ديالها؟</text>
+    </g>
+    <!-- 4: شجرة الصداقة -->
+    <g id="g4">
+      <text x="540" y="230" font-size="72" text-anchor="middle">الصداقة</text>
+      <text id="sub4" x="540" y="300" font-size="40" text-anchor="middle" style="opacity:.75">عند أرسطو</text>
+      <path id="br1" class="s" d="M540 330 C 600 390, 780 400, 830 470"/>
+      <path id="br2" class="s" d="M540 330 L540 470"/>
+      <path id="br3" class="s" d="M540 330 C 480 390, 300 400, 250 470"/>
+      <path id="bx1" class="s" d="M720 480 L940 480 L940 620 L720 620 Z"/>
+      <path id="bx2" class="s" d="M430 480 L650 480 L650 620 L430 620 Z"/>
+      <path id="bx3" class="s" d="M140 480 L360 480 L360 620 L140 620 Z"/>
+      <text id="q1" x="830" y="575" font-size="64" text-anchor="middle">؟</text>
+      <text id="q2" x="540" y="575" font-size="64" text-anchor="middle">؟</text>
+      <text id="q3" x="250" y="575" font-size="64" text-anchor="middle">؟</text>
+      <text id="a1" class="y" x="830" y="572" font-size="50" text-anchor="middle">المنفعة</text>
+      <path id="ul4" class="s y" d="M920 640 C 860 650, 790 650, 740 640"/>
+    </g>
+  </svg>
+  <div id="caps" class="layer" style="pointer-events:none"></div>
+  <div id="black" class="layer"></div>
+</div>
+<script>
+V7.start((tl) => {
+  const $ = (id) => document.getElementById(id), { inSoft, outSoft, draw } = V7;
+  V7.teacherJumps(tl, "#foot");
+  const sel = (q) => [...document.querySelectorAll(q)];
+  const write = (el, at, d = 0.5) => { tl.set(el, { opacity: 0 }, 0);
+    tl.fromTo(el, { opacity: 0, clipPath: "inset(0 0 0 100%)" }, { opacity: 1, clipPath: "inset(0 0 0 0%)", duration: d, ease: "power1.inOut" }, at); };
+  const group = (id, a, b) => { tl.set($(id), { opacity: 0 }, 0); tl.set($(id), { opacity: 1 }, a); tl.to($(id), { opacity: 0, duration: 0.3, ease: "power1.in" }, b - 0.3); };
+  // السبورة كتطلع
+  tl.set(["#board", "#frame"], { y: 880 }, 0); tl.to(["#board", "#frame"], { y: 0, duration: 0.6, ease: "expo.out" }, 0);
+  // 1
+  group("g1", 0.2, 3.85);
+  sel(".p1").forEach((p, i) => draw(tl, p, 0.25 + i * 0.12, 0.45));
+  sel(".p2").forEach((p, i) => draw(tl, p, 0.6 + i * 0.12, 0.45));
+  tl.set("#link", { opacity: 0 }, 0); tl.set("#link", { opacity: 1 }, 1.1); draw(tl, $("link"), 1.1, 0.6);
+  sel("#g1 text:not(#qm)").forEach((t, i) => write(t, 0.9 + i * 0.3));
+  tl.to("#link", { strokeDashoffset: $("link").getTotalLength(), duration: 0.5, ease: "power2.in" }, 2.95);
+  tl.to(["#friend", "#fname"], { opacity: 0.18, filter: "blur(3px)", duration: 0.6 }, 3.0);
+  write($("qm"), 3.15, 0.3);
+  // 2
+  group("g2", 3.85, 7.2);
+  draw(tl, $("fr2"), 3.9, 0.7);
+  tl.set("#bust", { opacity: 0 }, 0); tl.to("#bust", { opacity: 0.85, duration: 0.6 }, 4.3); tl.to("#bust", { opacity: 0, duration: 0.3 }, 6.9);
+  write(sel("#g2 text")[0], 4.5); write($("since"), 5.5);
+  // 3
+  group("g3", 7.2, 14.15);
+  write(sel("#g3 text")[0], 7.25, 0.4); write(sel("#g3 text")[1], 7.8, 0.8); draw(tl, $("ul3"), 8.7, 0.5);
+  write(sel("#g3 text")[2], 9.7, 0.3); write(sel("#g3 text")[3], 10.1, 0.3); draw(tl, $("ar3"), 10.5, 0.8);
+  write($("haq"), 12.85, 0.5);
+  // 4
+  group("g4", 14.15, 22.4);
+  write(sel("#g4 text")[0], 14.3, 0.5); write($("sub4"), 17.2, 0.4);
+  ["br1", "br2", "br3"].forEach((id, i) => draw(tl, $(id), 17.6 + i * 0.3, 0.5));
+  ["bx1", "bx2", "bx3"].forEach((id, i) => draw(tl, $(id), 19.3 + i * 0.2, 0.45));
+  ["q1", "q2", "q3"].forEach((id, i) => write($(id), 19.7 + i * 0.2, 0.25));
+  tl.to("#q1", { opacity: 0, duration: 0.2 }, 21.3); write($("a1"), 21.4, 0.5); draw(tl, $("ul4"), 21.8, 0.35);
+  // الكتابة: مكتوبة فوق السبورة
+  V7.captions(tl, $("caps"), V7.CAPS, { hide: [[7.0, 9.6]] });
+  tl.set($("black"), { opacity: 0 }, 0); tl.to($("black"), { opacity: 1, duration: 0.5 }, 22.25);
+});
+</script>
+</body>
+</html>

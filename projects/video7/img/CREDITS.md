@@ -1,0 +1,3 @@
+- athens.jpg: Raphael, «The School of Athens» — Public domain — https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg
+- aristotle.jpg: Aristotle, Altemps Inv8575 (photo Jastrow) — Public domain — https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg
+- twomen.jpg, hammershoi.jpg: من video5 (أنظر projects/video5/img/CREDITS.md)
