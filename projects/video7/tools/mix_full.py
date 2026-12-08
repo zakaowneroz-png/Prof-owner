@@ -12,7 +12,7 @@ AIR = [3.6, 7.2, 13.9, 16.7, 22.0, 25.6, 27.7, 32.8, 42.2, 47.4, 49.8, 53.6, 57.
 THUD = [4.1, 7.8, 17.1, 21.4, 33.5, 36.6, 41.5, 54.0, 57.45, 58.5, 59.45, 66.7, 67.55, 79.23, 85.23]
 mix = np.zeros((int(DUR*SR),2), np.float32)
 place(mix, 0, load('work/voice-true.wav'), 1.0)
-place(mix, 0, load('audio/music-full.wav'), db(-17))
+place(mix, 0, load('audio/music-full.wav'), db(-20))
 air, thud = load('audio/air.wav'), load('audio/thud.wav')
 # «هوا» محيّد: الأستاذ لقاه مزعج ملي كتبان وكتمشي الصورة
 # for t in AIR: place(mix, t, air, db(-17))
