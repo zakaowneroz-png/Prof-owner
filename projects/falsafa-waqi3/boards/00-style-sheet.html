@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Alx;src:url(img/alexandria-arabic-900-normal.woff2);font-weight:900}
+@font-face{font-family:AlxL;src:url(img/alexandria-latin-900-normal.woff2);font-weight:900}
+@font-face{font-family:Plex;src:url(img/ibm-plex-sans-arabic-arabic-600-normal.woff2);font-weight:600}
+@font-face{font-family:Plex;src:url(img/ibm-plex-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+*{box-sizing:border-box;margin:0}
+body{background:#141416;color:#eee;font-family:Plex;padding:40px 50px;width:1760px}
+h1{font-family:Alx;font-weight:900;font-size:44px}
+.sub{color:#aaa;font-size:20px;margin:6px 0 24px}
+.row{display:flex;gap:24px;margin-bottom:34px}
+.cell{width:395px}
+.cell .t{font-family:Alx;font-weight:900;font-size:21px;margin-bottom:4px}
+.cell .t b{color:#FFC400}
+.cell p{font-size:15px;color:#aaa;height:46px;line-height:1.45}
+.fr{width:340px;height:604px;position:relative;overflow:hidden;border-radius:14px;background:#000;margin-top:8px}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.film{filter:saturate(.75) contrast(1.15) brightness(.8) sepia(.15) hue-rotate(-12deg)}
+.tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,60,80,.35),rgba(255,120,40,.12))}
+.grain{position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.75))}
+.subt{position:absolute;left:16px;right:16px;bottom:70px;text-align:center;font-weight:600;font-size:19px;line-height:1.55;color:#fff;text-shadow:0 1px 4px #000}
+.y{background:#FFC400;color:#0B0B0C;padding:0 6px;text-shadow:none}
+.photo{position:absolute;background:url(img/nietzsche.jpg) center 25%/cover;filter:grayscale(1) contrast(1.1)}
+.chip{display:inline-block;font-size:14px;padding:4px 12px;border-radius:30px;border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.pal{display:flex;gap:14px;margin:0 0 30px}
+.sw{width:150px;font-size:14px;color:#ccc}.sw div{height:54px;border-radius:10px;margin-bottom:6px;border:1px solid #333}
+</style></head><body>
+<h1>دليل الستايل · فلسفة الواقع</h1>
+<div class="sub">ريلز 30–60 ثانية · 1080×1920 · 30fps · الدارجة · موقف ← نتا ← الفيلسوف ← الدرس ← الإمضاء</div>
+<div class="pal">
+<div class="sw"><div style="background:#0B0B0C"></div>#0B0B0C الكحل</div>
+<div class="sw"><div style="background:#F5F3EE"></div>#F5F3EE الأبيض</div>
+<div class="sw"><div style="background:#FFC400"></div>#FFC400 الأصفر (كلمة وحدة)</div>
+<div class="sw"><div style="background:#EFE4CC"></div>#EFE4CC الورق</div>
+<div class="sw"><div style="background:linear-gradient(90deg,#00495a,#ff8a3d)"></div>تلوين: ظلال زرقاء / ضو برتقالي</div>
+</div>
+<div class="row" id="r1"></div>
+<div class="row" id="r2"></div>
+<script>
+const fig=(x,s)=>`<g transform="translate(${x} 0) scale(${s})" fill="none" stroke="#f5f3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="-90" r="16"/><path d="M-24 0 C-24 -40 -18 -62 0 -66 C18 -62 24 -40 24 0"/><rect x="-9" y="-66" width="14" height="22" rx="3" fill="#FFC400" stroke="#FFC400" transform="rotate(-10)"/></g>`;
+const st=`<div class="bg film" style="background-image:url(img/station.jpg);background-position:30% center"></div><div class="tint"></div><div class="vig"></div>`;
+const so=`<div class="bg film" style="background-image:url(img/studio.jpg)"></div><div class="tint"></div><div class="vig"></div>`;
+const R1=[
+{t:'<b>1</b> الموقف',p:'لقطة جاهزة حقيقية (بلا AI) + تلوين الفيلم + حبوب. سبتايتل أبيض، كلمة صفراء.',
+ h:`${st}<div class="subt">كتسنى… وكلشي كيشوف فالتيليفون.<br><span class="y">وانت معاهم.</span></div><div class="grain"></div>`},
+{t:'<b>1b</b> رسم فوق الواقع',p:'خطوط بيضاء (3px) كترسم الفكرة فوق اللقطة. الأصفر غير لتفصيلة وحدة.',
+ h:`<div class="bg film" style="background-image:url(img/station.jpg);background-position:30% center;filter:saturate(.6) brightness(.5) hue-rotate(-12deg)"></div><div class="tint"></div><svg viewBox="0 0 340 604" style="position:absolute;inset:0"><g transform="translate(0 380)">${fig(60,1)}${fig(130,1.1)}${fig(200,.95)}${fig(270,1.05)}</g></svg><div class="subt">كلشي كيدير <span class="y">بحال</span> كلشي.</div><div class="grain"></div>`},
+{t:'<b>2</b> نتا فالاستوديو',p:'نفس الاستوديو الأسود، نفس التلوين. الشاشة كاملة، بلا أشرطة.',
+ h:`${so}<div class="subt">علاش كندير <span class="y">بحال الناس</span>؟</div><div class="grain"></div>`},
+{t:'<b>3a</b> الفيلسوف · شاشة مقسومة',p:'التصويرة الحقيقية (أبيض وكحل) فوق على الورق، ونتا لتحت كتكمل.',
+ h:`<div class="bg" style="background:#efe4cc;bottom:50%"></div><div class="photo" style="right:30px;top:40px;width:150px;height:210px;border:6px solid #fff;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(0,0,0,.3)"></div><div style="position:absolute;top:90px;left:22px;width:120px;color:#1d1d22"><div style="font-family:Alx;font-weight:900;font-size:28px">نيتشه</div><div style="font-size:15px;margin-top:6px">1844 – 1900</div></div><div style="position:absolute;top:50%;left:0;right:0;bottom:0;overflow:hidden"><div class="bg film" style="background-image:url(img/studio.jpg);background-position:center 30%"></div><div class="tint"></div></div><div style="position:absolute;top:calc(50% - 10px);left:0;right:0;height:20px;background:#efe4cc;clip-path:polygon(0 0,100% 0,100% 40%,90% 80%,75% 45%,60% 90%,45% 50%,30% 85%,15% 40%,0 75%)"></div><div class="subt">«<span class="y">القطيع</span> كيفكر عليك.»</div><div class="grain"></div>`}];
+const R2=[
+{t:'<b>3b</b> الفيلسوف · لقطة كاملة',p:'التصويرة كتاخد الشاشة، أبيض وكحل، زوم بطيء 100→108%، الاسم والتاريخ صغار.',
+ h:`<div class="photo" style="inset:0;background-position:center 20%;filter:grayscale(1) contrast(1.25) brightness(.8)"></div><div class="vig"></div><div style="position:absolute;top:40px;right:24px;font-size:15px;letter-spacing:1px;color:#ddd">فريدريك نيتشه · 1844–1900</div><div class="subt">«<span class="y">القطيع</span> كيفكر عليك.»</div><div class="grain" style="opacity:.3"></div>`},
+{t:'<b>4a</b> الدرس · فوق راسك',p:'كتبقى فالاستوديو، واسم الدرس كيطلع فوق الراس بحال عنوان فيلم.',
+ h:`${so}<div style="position:absolute;top:70px;left:0;right:0;text-align:center"><div class="chip">2 باك · الوضع البشري</div><div style="font-family:Alx;font-weight:900;font-size:32px;color:#fff;margin-top:10px;text-shadow:0 2px 10px #000">درس <span class="y">الشخص</span></div></div><div class="subt">هادشي كامل… هو <span class="y">درس الشخص</span>.</div><div class="grain"></div>`},
+{t:'<b>4b / 4c</b> رجوع للواقع · ورقة الدرس',p:'لقطة البداية مضببة + اسم الدرس، ولا ورقة دفتر فيها الدرس والإشكال.',
+ h:`<div class="bg film" style="background-image:url(img/station.jpg);background-position:30% center;filter:saturate(.6) brightness(.45) blur(3px) hue-rotate(-12deg)"></div><div class="tint"></div><div style="position:absolute;left:28px;right:28px;top:170px;height:280px;background:#efe4cc;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.5);padding:40px 22px;color:#1d1d22;text-align:center"><div style="font-size:14px;color:#8a6a40">2 باك · مجزوءة الوضع البشري</div><div style="font-family:Alx;font-weight:900;font-size:40px;margin:10px 0">درس <span class="y">الشخص</span></div><div style="font-size:16px;line-height:1.6">واش الشخص حر،<br>ولا محكوم بالضرورة؟</div></div><div class="grain"></div>`},
+{t:'<b>5</b> الإمضاء السينمائي',p:'كحل، ZAKARIA FAYKHI بمسافات، خط أصفر صغير، والحساب. ~2 ثواني.',
+ h:`<div class="bg" style="background:#000"></div><div style="position:absolute;top:250px;left:0;right:0;text-align:center"><div style="font-family:AlxL;font-weight:900;font-size:20px;letter-spacing:6px;color:#f5f3ee">ZAKARIA FAYKHI</div><div style="width:40px;height:3px;background:#FFC400;margin:14px auto"></div><div style="font-size:14px;color:#888" dir="ltr">@zakaria.faykhi</div></div><div class="grain"></div>`}];
+const R=(L)=>L.map(o=>`<div class="cell"><div class="t">${o.t}</div><p>${o.p}</p><div class="fr">${o.h}</div></div>`).join('');
+document.getElementById('r1').innerHTML=R(R1);document.getElementById('r2').innerHTML=R(R2);
+</script></body></html>
