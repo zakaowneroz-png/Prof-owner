@@ -75,6 +75,13 @@ window.BUILD = (tl) => {
   tl.fromTo($("cmt"), { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 88.0);
   tl.to($("cmt"), { opacity: 0, duration: 0.3 }, 92.1);
 
+  // ملي كتبان لوحة فالنص التحتاني: الأستاذ كيطلع شوية وكيصغر باش تبانو يديه
+  const UP = { y: -170, scale: 1 };
+  tl.set($("footWrap"), UP, 0);
+  [[0, 7.3], [22.1, 25.75], [27.8, 33.1], [42.35, 47.6], [53.7, 57.5], [71.6, 82.05]].forEach(([a, b]) => {
+    if (a > 0) tl.to($("footWrap"), { ...UP, duration: 0.5, ease: "power2.inOut" }, a);
+    tl.to($("footWrap"), { y: 0, scale: 1, duration: 0.5, ease: "power2.inOut" }, b - 0.3);
+  });
   V7.captions(tl, $("caps"), V7.CAPS, { hide: [[7.0, 11.6]] });
   // حبيبات حية
   for (let f = 0; f < 95 * 10; f++) tl.set($("grain"), { backgroundPosition: `${(f * 97) % 300}px ${(f * 53) % 300}px` }, f / 10);
