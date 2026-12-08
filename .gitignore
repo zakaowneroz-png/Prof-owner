@@ -34,3 +34,9 @@ projects/*/drafts/shared/img/
 projects/*/comp/assets/fonts/
 projects/*/comp/assets/vendor/
 projects/*/comp/assets/media/
+projects/*/publish/trailer*/assets/fonts/
+projects/*/publish/trailer*/assets/vendor/
+projects/*/publish/trailer*/assets/img/*.mp4
+projects/*/publish/trailer4k/
+projects/*/publish/*/*.woff2
+projects/*/publish/*/*-4k.png
