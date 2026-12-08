@@ -26,8 +26,8 @@ window.BUILD = (tl) => {
   tl.set($("dossier"), { y: 900 }, 0);
   tl.to($("dossier"), { y: 0, duration: 0.8, ease: "expo.out" }, 7.35);
   tl.set($("dStamp"), { opacity: 0, scale: 1.35 }, 0);
-  tl.to($("dStamp"), { opacity: 0.9, scale: 1, duration: 0.28, ease: "power3.out" }, 9.3);
-  tl.to($("dossier"), { y: 900, duration: 0.6, ease: "power3.inOut" }, 13.35);
+  tl.to($("dStamp"), { opacity: 0.9, scale: 1, duration: 0.28, ease: "power3.out" }, 8.2);
+  tl.to($("dossier"), { y: 900, duration: 0.6, ease: "power3.inOut" }, 9.0);
 
   // ── الفصل 1: أرسطو
   chapter("chap1", 14.0, 16.95);
@@ -81,7 +81,7 @@ window.BUILD = (tl) => {
     if (a > 0) tl.to($("footWrap"), { ...UP, duration: 0.5, ease: "power2.inOut" }, a);
     tl.to($("footWrap"), { y: 0, scale: 1, duration: 0.5, ease: "power2.inOut" }, b - 0.3);
   });
-  V7.captions(tl, $("caps"), V7.CAPS, { hide: [[7.0, 13.96]] });
+  V7.captions(tl, $("caps"), V7.CAPS, { hide: [[7.0, 9.56]] });
   // حبيبات حية
   for (let f = 0; f < 92.23 * 10; f++) tl.set($("grain"), { backgroundPosition: `${(f * 97) % 300}px ${(f * 53) % 300}px` }, f / 10);
   // النهاية: «يتبع…»
