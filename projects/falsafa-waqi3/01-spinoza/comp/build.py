@@ -94,15 +94,15 @@ for sid, a, b in SHOTS:
         inner += '<div id="s27sig" class="sig"><div class="sn">ZAKARIA FAYKHI</div><div class="sl"></div><div class="sh">@zakaria.faykhi</div></div>'
     shot_html.append(f'  <div id="{sid}" class="shot clip" data-start="{a:.2f}" data-duration="{b - a:.2f}" data-track-index="1" style="z-index:1">{inner}</div>')
 
-SFX = [  # id, file, start, volume
-    ('x1', 'impact-bass-1', 2.05, 0.55), ('x2', 'sparkle', 9.50, 0.45), ('x3', 'whoosh-short', 11.30, 0.5),
-    ('x4', 'whoosh', 17.30, 0.6), ('x5', 'whoosh-short', 23.05, 0.45), ('x6', 'sparkle', 26.55, 0.45),
-    ('x7', 'whoosh', 34.40, 0.6), ('x8', 'pop', 36.15, 0.5), ('x9', 'impact-bass-2', 45.95, 0.5),
-    ('x10', 'click', 54.25, 0.5), ('x11', 'click', 55.65, 0.5), ('x12', 'click', 57.05, 0.5),
-    ('x13', 'whoosh-short', 59.40, 0.45), ('x14', 'pop', 70.60, 0.6), ('x15', 'whoosh-short', 80.18, 0.45),
-    ('x16', 'click', 86.50, 0.5), ('x17', 'click', 86.80, 0.5), ('x18', 'pop', 87.90, 0.5),
-    ('x19', 'whoosh-short', 99.00, 0.5), ('x20', 'sparkle', 102.35, 0.4), ('x21', 'whoosh-short', 113.00, 0.45),
-    ('x22', 'whoosh-short', 118.00, 0.45), ('x23', 'impact-bass-2', 121.45, 0.45)]
+SFX = [  # id, file, start, volume  (Mixkit free sound effects, see assets/audio/CREDITS.md)
+    ('x1', 'sfx-stamp', 2.05, 0.7), ('x2', 'sfx-glint', 9.50, 0.45), ('x3', 'sfx-slide', 11.30, 0.5),
+    ('x4', 'sfx-rewind', 17.30, 0.5), ('x5', 'sfx-whoosh', 23.05, 0.45), ('x6', 'sfx-glint', 26.55, 0.45),
+    ('x7', 'sfx-fforward', 34.40, 0.5), ('x8', 'sfx-slide', 36.15, 0.5), ('x9', 'sfx-heartbeat', 45.95, 0.6),
+    ('x10', 'sfx-page', 54.25, 0.5), ('x11', 'sfx-page', 55.65, 0.5), ('x12', 'sfx-page', 57.05, 0.5),
+    ('x13', 'sfx-whoosh', 59.40, 0.4), ('x14', 'sfx-bigpage', 70.60, 0.6), ('x15', 'sfx-whoosh', 80.18, 0.4),
+    ('x16', 'sfx-machine', 86.50, 0.45), ('x18', 'sfx-tone', 87.90, 0.4),
+    ('x19', 'sfx-whoosh', 99.00, 0.45), ('x20', 'sfx-glint', 102.35, 0.35), ('x21', 'sfx-slide', 113.00, 0.45),
+    ('x22', 'sfx-slide', 118.00, 0.45), ('x23', 'sfx-deepimpact', 121.45, 0.5)]
 sfx_html = [f'  <audio id="{i}" class="clip" src="assets/audio/{f}.mp3" data-start="{s:.2f}" data-track-index="{6 + (n % 2)}" data-volume="{v}"></audio>' for n, (i, f, s, v) in enumerate(SFX)]
 
 env = open('assets/env.json').read().strip()
