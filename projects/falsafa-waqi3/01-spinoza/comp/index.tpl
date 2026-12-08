@@ -54,7 +54,7 @@ __CAPS__
   <div id="vig" data-layout-ignore></div>
   <div id="grain" data-layout-ignore></div>
   <audio id="voice" class="clip" src="assets/audio/voice.wav" data-start="0" data-track-index="4" data-volume="1"></audio>
-  <audio id="music" class="clip" src="assets/audio/m22.mp3" data-start="0" data-duration="__END__" data-track-index="5" data-volume="0.11" data-fade-in="1.5" data-fade-out="2.5"></audio>
+  <audio id="music" class="clip" src="assets/audio/music-bed.mp3" data-start="0" data-duration="__END__" data-track-index="5" data-volume="1"></audio>
 __SFX__
 </div>
 
