@@ -1,7 +1,7 @@
 # Original upbeat promo bed (no licence needed): 112 BPM, four-on-the-floor, bass, plucked arpeggio, pad,
 # risers into each new area and a soft landing on the end card. usage: python3 tools/music.py out.wav
 import sys, wave, numpy as np
-SR=48000; DUR=46.0; BPM=112; B=60/BPM
+SR=48000; DUR=47.0; BPM=112; B=60/BPM
 t=np.arange(int(SR*DUR))/SR; out=np.zeros((len(t),2))
 rng=np.random.default_rng(3)
 def put(at,s,g=1.0,pan=0.0):
@@ -36,7 +36,7 @@ def riser(d):
 # chords (A minor feel, hopeful): Am F C G
 PROG=[(220.0,[220,261.63,329.63]),(174.61,[174.61,220,261.63]),(130.81,[261.63,329.63,392]),(196.0,[196,246.94,293.66])]
 bar=4*B; nb=int(DUR/bar)+1
-END=41.6
+END=42.6
 for b in range(nb):
     t0=b*bar; root,ch=PROG[b%4]
     if t0>=DUR: break
@@ -54,7 +54,7 @@ for b in range(nb):
     for s in range(8):
         ts=t0+s*B/2
         if ts<END and t0>=1.0: put(ts,pluck(arp[s%4]),.16,(-.4 if s%2 else .4))
-for at in [3.2,5.6,14.4,23.0,31.8,38.6]:
+for at in [3.2,5.6,14.4,23.0,31.8,39.6]:
     put(at-1.0,riser(1.0),.18)
     put(at,kick(),.6); 
 # end: warm chord + soft hit

@@ -2,7 +2,7 @@
 // Map: Esri World Imagery layers in one world space (Web-Mercator pixels at zoom 13, see tools/layers.py),
 // drawn on a tilted CSS 3D plane. The camera (look-at x,y, zoom, pitch, bearing) is keyframed below.
 window.EDIT = (() => {
-  const FPS = 30, DUR = 46.0;
+  const FPS = 30, DUR = 47.0;
   const G = window.GEO;
   const C = G.centres;
   const ORDER = ["sc-othmane", "achraf", "sc-moumen", "top"];
@@ -24,7 +24,7 @@ window.EDIT = (() => {
     return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
   }
   const fitZ = (b, screenW) => 13 + Math.log2(screenW / Math.max(b.w, b.h * 0.75));
-  const D = { casa: G.districts["casablanca"], so: G.districts["sidi-othmane"], mr: G.districts["moulay-rachid"], sm: G.districts["sidi-moumen"] };
+  const D = { casa: G.districts["casablanca"], so: G.districts["sidi-othmane"], mr: G.districts["moulay-rachid"], sm: G.districts["sidi-moumen"], an: G.districts["anassi"] };
   const BB = Object.fromEntries(Object.entries(D).map(([k, d]) => [k, bbox(d)]));
 
   // ---------- camera ----------
@@ -43,8 +43,8 @@ window.EDIT = (() => {
     so: { fd: 5.6, hd: 6.9, fc: 8.0, lm: 9.2, ft: 11.4, end: 14.4 },
     mr: { fd: 14.4, hd: 15.6, fc: 16.6, lm: 17.8, ft: 20.0, end: 23.0 },
     sm: { fd: 23.0, hd: 24.3, fc: 25.4, lm: 26.6, ft: 28.8, end: 31.8 },
-    top: { fd: 31.8, hd: 31.8, fc: 31.8, lm: 33.4, ft: 35.6, end: 38.6 },
-    fin: [38.6, 41.6], endc: [41.6, DUR],
+    top: { fd: 31.8, hd: 33.0, fc: 34.0, lm: 35.2, ft: 36.6, end: 39.6 },
+    fin: [39.6, 42.6], endc: [42.6, DUR],
   };
   // camera segments: [t0, t1, from, to, arc]
   const SEG = [
@@ -63,10 +63,12 @@ window.EDIT = (() => {
     [24.3, 25.4, DIST("sm"), DIST("sm", 0.15), 0],
     [25.4, 26.6, DIST("sm", 0.15), CLOSE("sc-moumen", -8), 0],
     [26.6, 31.8, CLOSE("sc-moumen", -8), CLOSE2("sc-moumen", -3), 0],
-    [31.8, 33.4, CLOSE2("sc-moumen", -3), CLOSE("top", 6), 2.4],
-    [33.4, 38.6, CLOSE("top", 6), CLOSE2("top", 2), 0],
-    [38.6, 40.2, CLOSE2("top", 2), OVER, 0],
-    [40.2, DUR, OVER, OVER2, 0],
+    [31.8, 33.0, CLOSE2("sc-moumen", -3), DIST("an"), 0],
+    [33.0, 34.0, DIST("an"), DIST("an", 0.15), 0],
+    [34.0, 35.2, DIST("an", 0.15), CLOSE("top", 6), 0],
+    [35.2, 39.6, CLOSE("top", 6), CLOSE2("top", 2), 0],
+    [39.6, 41.2, CLOSE2("top", 2), OVER, 0],
+    [41.2, DUR, OVER, OVER2, 0],
   ];
   function camAt(t) {
     let s = SEG[SEG.length - 1];
@@ -86,7 +88,8 @@ window.EDIT = (() => {
     ["casa", [3.5, 5.95], [3.55, 5.6]],
     ["so", [5.95, 14.75], [6.3, 8.1]],
     ["mr", [14.75, 23.35], [15.2, 16.75]],
-    ["sm", [23.35, 38.9], [24.0, 25.55]],
+    ["sm", [23.35, 32.15], [24.0, 25.55]],
+    ["an", [32.6, 39.9], [32.95, 34.15]],
   ];
   const CT = { "sc-othmane": "so", achraf: "mr", "sc-moumen": "sm", top: "top" };
 
@@ -130,8 +133,8 @@ window.EDIT = (() => {
     for (const k of ORDER) { const r = $("rg-" + k); r.setAttribute("r", (26 / Sc).toFixed(4)); r.setAttribute("stroke-width", (6 / Sc).toFixed(4)); }
 
     // ---------- beams + logo cards ----------
-    const allOn = win(t, 0.25, 3.35, 0.5, 0.3) + win(t, 39.6, DUR, 0.5, 0.01);
-    const cardsAll = win(t, 0.45, 3.25, 0.5, 0.3) + win(t, 39.9, 41.9, 0.5, 0.3);
+    const allOn = win(t, 0.25, 3.35, 0.5, 0.3) + win(t, 40.6, DUR, 0.5, 0.01);
+    const cardsAll = win(t, 0.45, 3.25, 0.5, 0.3) + win(t, 40.9, 42.9, 0.5, 0.3);
     const cityOn = win(t, 3.2, 5.7, 0.3, 0.3);
     ORDER.forEach((k, i) => {
       const sc = S[CT[k]];
@@ -218,14 +221,14 @@ window.EDIT = (() => {
     }
 
     // ---------- finale + end card ----------
-    show($("fin"), win(t, 39.9, 41.9, 0.5, 0.3));
-    const ec = win(t, 41.6, DUR + 1, 0.5, 0.01);
+    show($("fin"), win(t, 40.9, 42.9, 0.5, 0.3));
+    const ec = win(t, 42.6, DUR + 1, 0.5, 0.01);
     show($("dim"), ec * 0.78);
-    const cp = expo(prog(t, 41.75, 42.45));
+    const cp = expo(prog(t, 42.75, 43.45));
     $("igcard").style.transform = `translateY(${(1 - cp) * 120}px)`; show($("igcard"), cp);
-    const dm = expo(prog(t, 42.5, 43.0));
+    const dm = expo(prog(t, 43.5, 44.0));
     $("dmline").style.transform = `translateY(${(1 - dm) * 30}px)`; show($("dmline"), dm);
-    show($("credit"), t < 41.6 ? 1 : 0.6);
+    show($("credit"), t < 42.6 ? 1 : 0.6);
   }
   return { FPS, DUR, render, C, ORDER };
 })();

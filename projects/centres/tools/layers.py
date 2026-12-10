@@ -21,7 +21,7 @@ def ring(f):
     g=json.load(open(f))['features'][0]['geometry']
     r=g['coordinates'][0] if g['type']=='Polygon' else max((p[0] for p in g['coordinates']),key=len)
     return 'M'+' L'.join('%.1f %.1f'%W(la,lo) for lo,la in r)+' Z'
-D={k:ring(f'geo/{k}.json') for k in ['casablanca','moulay-rachid','sidi-othmane','sidi-moumen']}
+D={k:ring(f'geo/{k}.json') for k in ['casablanca','moulay-rachid','sidi-othmane','sidi-moumen','anassi']}
 LM={
  'sc-othmane':[('road','Av. Anoual',None,'1 min'),('tram','Tram · Nil',(33.5665552,-7.564823),'2 min'),('cafe','Café Al Hawzia',(33.563515,-7.5699404),'7 min')],
  'achraf':[('road','Bd Driss El Harti',None,'1 min'),('tram',"Tram · Faculté Ben M'Sik",(33.5660893,-7.5430586),'3 min'),('uni',"Faculté des Sciences Ben M'Sik",(33.5659475,-7.5408662),'5 min')],

@@ -6,7 +6,7 @@ lay=''
 for l in G['layers']:
     n=l['src'].split('/')[-1][:-4]; zmin,zmax=Z.get(n,(15.9,99))
     lay+=f'<img class="lyr" id="ly-{n}" src="{l["src"]}" data-zmin="{zmin}" data-zmax="{zmax}" data-x="{l["x"]:.3f}" data-y="{l["y"]:.3f}" data-w="{l["w"]:.3f}" data-h="{l["h"]:.3f}" alt="">\n'
-regs={'casa':'casablanca','so':'sidi-othmane','mr':'moulay-rachid','sm':'sidi-moumen'}
+regs={'casa':'casablanca','so':'sidi-othmane','mr':'moulay-rachid','sm':'sidi-moumen','an':'anassi'}
 svg=''
 for k,d in regs.items():
     p=G['districts'][d]
@@ -46,9 +46,9 @@ SUBJ={'sc-othmane':[('1ère Bac','Arabe'),('2ème Bac','Philosophie'),('3ème AC
       'achraf':[('1ère Bac','Arabe'),('2ème Bac','Philosophie')],
       'sc-moumen':[('1ère Bac','Arabe'),('2ème Bac','Philosophie'),('3ème AC','Arabe')],
       'top':[(None,'Éducation islamique'),('3ème AC','Arabe')]}
-AREA={'sc-othmane':'Sidi Othmane','achraf':'Moulay Rachid','sc-moumen':'Sidi Moumen','top':'Sidi Moumen'}
+AREA={'sc-othmane':'Sidi Othmane','achraf':'Moulay Rachid','sc-moumen':'Sidi Moumen','top':'Anassi'}
 CTN={'sc-othmane':'Super Cours','achraf':'Achraf Academy','sc-moumen':'Super Cours','top':'Top Cours'}
-T={'sc-othmane':(11.4,14.75),'achraf':(20.0,23.35),'sc-moumen':(28.8,32.15),'top':(35.6,38.95)}
+T={'sc-othmane':(11.4,14.75),'achraf':(20.0,23.35),'sc-moumen':(28.8,32.15),'top':(36.6,39.95)}
 def subj(k): return '<div class="subj">'+''.join(f'<div>{f"<em>{a}</em>" if a else ""}<span>{b}</span></div>' for a,b in SUBJ[k])+'</div>'
 def flogo(k): return f'<div class="flogo">{CARD[k]}</div>'
 grad='<div class="fgrad"></div>'
@@ -58,7 +58,7 @@ ft+=f'<div class="foot" id="ft-achraf"><img class="bgimg" src="assets/img/achraf
 s,e=T['sc-moumen']; ft+=f'<div class="foot" id="ft-sc-moumen"><video id="v-sm" class="clip kb" src="assets/media/sm.mp4" data-start="{s}" data-duration="{e-s:.2f}" data-track-index="3" muted playsinline></video>{grad}{flogo("sc-moumen")}{subj("sc-moumen")}</div>\n'
 ft+=f'<div class="foot" id="ft-top"><img class="bgimg kb" src="assets/img/top-z19.jpg" alt=""><div class="tpin"><div class="tring"></div><div class="tbeam"></div></div>{grad}{flogo("top")}{subj("top")}<div class="credit2">Imagery © Esri, Maxar</div></div>\n'
 ct=''.join(f'<div class="ctitle" id="ct-{k}"><div class="crumb">Casablanca › {AREA[k]}</div><div class="big">{CTN[k]}</div></div>\n' for k in ORDER)
-rt=''.join(f'<div class="rtitle" id="rt-{k}"><div class="crumb">{c}</div><div class="big">{n}</div></div>\n' for k,c,n in [('casa','Maroc ›','Casablanca'),('so','Casablanca ›','Sidi Othmane'),('mr','Casablanca ›','Moulay Rachid'),('sm','Casablanca ›','Sidi Moumen')])
+rt=''.join(f'<div class="rtitle" id="rt-{k}"><div class="crumb">{c}</div><div class="big">{n}</div></div>\n' for k,c,n in [('casa','Maroc ›','Casablanca'),('so','Casablanca ›','Sidi Othmane'),('mr','Casablanca ›','Moulay Rachid'),('sm','Casablanca ›','Sidi Moumen'),('an','Casablanca ›','Anassi')])
 html=open('tools/index.tpl.html').read()
 for a,b in [('{{LAYERS}}',lay),('{{SVG}}','<g id="gw">'+svg+rings+'</g>'),('{{PTS}}',pts),('{{FX}}',fx),('{{LM}}',lm),('{{FOOT}}',ft),('{{CT}}',ct),('{{RT}}',rt)]: html=html.replace(a,b)
 open('comp/index.html','w').write(html)
