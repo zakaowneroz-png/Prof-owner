@@ -157,6 +157,7 @@ window.EDIT = (() => {
     });
 
     // ---------- landmarks ----------
+    const prevTy = {};
     for (const k of ORDER) {
       const sc = S[CT[k]];
       C[k].lm.forEach((m, j) => {
@@ -174,7 +175,9 @@ window.EDIT = (() => {
           pin.style.transform = `translate(${xr}px, ${y}px) translate(-100%, -50%) scale(${(0.85 + 0.15 * expo(prog(t, a, a + 0.45))).toFixed(3)})`;
         } else {
           const [px, py] = proj(`l-${k}-${j}`);
-          const ty = Math.max(py + 90, cy + 110 + (j - 1) * 120);
+          let ty = Math.max(py + 90, cy + 110 + (j - 1) * 120);
+          if (prevTy[k] !== undefined) ty = Math.max(ty, prevTy[k] + 86);
+          prevTy[k] = ty;
           const len = (ty - py) * expo(prog(t, a, a + 0.4));
           stem.style.transform = `translate(${px - 2}px, ${py}px)`; stem.style.height = Math.max(0, len) + "px"; stem.style.width = "4px";
           dot.style.transform = `translate(${px - 8}px, ${py - 8}px)`;

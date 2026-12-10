@@ -27,7 +27,7 @@
       /* screen-space marks */
       #fx > * { position: absolute; left: 0; top: 0; visibility: hidden; }
       .beam { width: 20px; border-radius: 10px; }
-      .lcard { background: #fff; border-radius: 26px; padding: 12px 16px; display: flex; align-items: center; gap: 16px; box-shadow: 0 14px 36px rgba(0,0,0,.5); transform-origin: 50% 100%; white-space: nowrap; }
+      .lcard { z-index: 6; background: #fff; border-radius: 26px; padding: 12px 16px; display: flex; align-items: center; gap: 16px; box-shadow: 0 14px 36px rgba(0,0,0,.5); transform-origin: 50% 100%; white-space: nowrap; }
       .lcard::after { content: ""; position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); border: 17px solid transparent; border-bottom: 0; border-top-color: #fff; }
       .lcard img { display: block; }
       .lcard b { display: block; font: 900 40px/1.1 var(--font-title); color: #0B0B0C; }
