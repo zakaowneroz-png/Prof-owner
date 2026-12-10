@@ -1,0 +1,62 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.map{position:absolute;inset:0;background:url(img/city.jpg) center/cover}
+.dot{position:absolute;width:2px;height:2px}
+.ttl{position:absolute;top:300px;left:0;right:0;text-align:center;direction:ltr;z-index:5}
+.ttl .n{font:900 84px Alex;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.ttl .s{display:inline-block;margin-top:14px;font:800 40px Alex;padding:10px 28px;border-radius:999px}
+.lbl{position:absolute;direction:ltr;transform:translate(-50%,-100%);white-space:nowrap;z-index:4;text-align:center}
+.lbl b{display:block;font:900 34px Alex}.lbl i{display:block;font:600 24px Alex;font-style:normal;opacity:.85}
+.credit{position:absolute;bottom:250px;left:40px;font:600 18px Alex;color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:6px;direction:ltr}
+/* 1: 3D */
+.tilt{position:absolute;inset:-300px -200px;perspective:1400px}
+.tilt .plane{position:absolute;inset:0;transform:rotateX(40deg) scale(1.25);transform-origin:50% 55%}
+.tilt .plane .map{inset:300px 200px}
+.beam{position:absolute;width:16px;transform:translateX(-50%);border-radius:8px;z-index:3}
+.ring{position:absolute;width:90px;height:34px;border-radius:50%;transform:translate(-50%,-50%);z-index:2}
+.glass{position:absolute;transform:translate(-50%,-100%);padding:12px 22px;border-radius:22px;direction:ltr;z-index:4;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+/* 2: route */
+.pin{position:absolute;width:74px;height:74px;border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);display:grid;place-items:center;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.pin span{transform:rotate(45deg);font:900 36px Alex}
+/* 3: dark */
+.glow{position:absolute;width:30px;height:30px;border-radius:50%;background:#FFC400;transform:translate(-50%,-50%);box-shadow:0 0 0 10px rgba(255,196,0,.25),0 0 0 26px rgba(255,196,0,.12),0 0 40px 10px rgba(255,196,0,.6);z-index:3}
+/* 4: logo cards */
+.lcard{position:absolute;transform:translate(-50%,-100%);background:#fff;border-radius:26px;padding:12px;z-index:4;box-shadow:0 14px 34px rgba(0,0,0,.45);direction:ltr;text-align:center}
+.lcard img{display:block;border-radius:16px}
+.lcard::after{content:"";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);border:18px solid transparent;border-bottom:0;border-top-color:#fff}
+.lcard i{display:block;font:800 22px Alex;font-style:normal;color:#0B0B0C;margin-top:6px}
+
+.tl{position:absolute;inset:-300px -200px;perspective:1400px}
+.tl .pl{position:absolute;inset:0;transform:rotateX(40deg) scale(1.25);transform-origin:50% 55%}
+.tl .pl .map{inset:300px 200px}
+.tl svg{position:absolute;left:0;top:0;overflow:visible}
+.dn{position:absolute;transform:translate(-50%,-50%);direction:ltr;z-index:6;text-align:center;white-space:nowrap}
+
+.pt{position:absolute;width:2px;height:2px}
+.pill{position:absolute;transform:translate(-50%,-100%);direction:ltr;z-index:6;display:flex;align-items:center;gap:12px;background:#fff;color:#0B0B0C;border-radius:999px;padding:10px 24px 10px 12px;font:800 30px Alex;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ic svg{width:32px;height:32px}
+.num{position:absolute;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:#FFC400;color:#0B0B0C;font:900 36px Alex;display:grid;place-items:center;z-index:6;box-shadow:0 0 0 6px #0B0B0C88}
+.leg{position:absolute;left:110px;right:110px;direction:ltr;z-index:6;background:#0B0B0Cd9;border-radius:30px;padding:26px 30px;display:flex;flex-direction:column;gap:16px}
+.leg div{display:flex;align-items:center;gap:18px;font:800 34px Alex;color:#fff}
+.leg b{width:52px;height:52px;border-radius:50%;background:#FFC400;color:#0B0B0C;display:grid;place-items:center;font:900 30px Alex;flex:none}
+.walk{font:900 26px Alex;background:#FFC400;color:#0B0B0C;border-radius:999px;padding:4px 14px;margin-left:6px}
+.stem{position:absolute;width:4px;background:#fff;transform:translateX(-50%);z-index:5}
+</style></head><body><h1>المرحلة 6 · <span>الأماكن المشهورة</span> — اختر واحدًا</h1><div class="row"><div class="opt"><div class="lab"><b>1</b><div>بطاقات بأيقونات<small>كل مكان في بطاقة بيضاء بأيقونته (كلية، ترام، شارع)</small></div></div><div class="wrap"><div class="f" data-mode="pill"><div class="tl"><div class="pl"><div class="map" style="background-image:url(img/ac18.jpg);filter:brightness(.85)">
+<svg width="1080" height="1920"></svg><div class="dot" data-k="achraf" style="left:358.2px;top:1028.3px"></div><div class="pt" data-p="0" style="left:720.2px;top:909.9px"></div><div class="pt" data-p="1" style="left:515.9px;top:894.1px"></div><div class="pt" data-p="2" style="left:740px;top:780px"></div></div></div></div><div class="fx"></div><div class="lm"></div><div style="position:absolute;inset:0;background:linear-gradient(#0B0B0Cdd 0,#0B0B0C00 26%,#0B0B0C00 70%,#0B0B0Cbb)"></div><div class="credit">Imagery © Esri, Maxar · © OpenStreetMap</div><div class="ttl" style="top:280px"><div style="font:700 36px Alex;color:#F5F3EE;direction:ltr">Casablanca › Moulay Rachid</div><div class="n" style="font-size:70px">Achraf Academy</div></div></div></div><p class="note">مثل جوجل ماب · يعرفه الجميع</p></div><div class="opt"><div class="lab"><b>2</b><div>أرقام + قائمة<small>أرقام صفراء على الخريطة، والأسماء في قائمة تحت</small></div></div><div class="wrap"><div class="f" data-mode="num"><div class="tl"><div class="pl"><div class="map" style="background-image:url(img/ac18.jpg);filter:brightness(.85)">
+<svg width="1080" height="1920"></svg><div class="dot" data-k="achraf" style="left:358.2px;top:1028.3px"></div><div class="pt" data-p="0" style="left:720.2px;top:909.9px"></div><div class="pt" data-p="1" style="left:515.9px;top:894.1px"></div><div class="pt" data-p="2" style="left:740px;top:780px"></div></div></div></div><div class="fx"></div><div class="lm"></div><div style="position:absolute;inset:0;background:linear-gradient(#0B0B0Cdd 0,#0B0B0C00 26%,#0B0B0C00 70%,#0B0B0Cbb)"></div><div class="credit">Imagery © Esri, Maxar · © OpenStreetMap</div><div class="ttl" style="top:280px"><div style="font:700 36px Alex;color:#F5F3EE;direction:ltr">Casablanca › Moulay Rachid</div><div class="n" style="font-size:70px">Achraf Academy</div></div><div class="leg" style="top:1350px"><div><b>1</b>Faculté des Sciences Ben M'Sik</div><div><b>2</b>Tram · Faculté Ben M'Sik</div><div><b>3</b>Bd Driss El Harti</div></div></div></div><p class="note">الخريطة نظيفة · الأسماء سهلة القراءة</p></div><div class="opt"><div class="lab"><b>3</b><div>المسافة بالمشي<small>بجانب كل مكان: كم دقيقة مشيًا إلى المركز</small></div></div><div class="wrap"><div class="f" data-mode="walk"><div class="tl"><div class="pl"><div class="map" style="background-image:url(img/ac18.jpg);filter:brightness(.85)">
+<svg width="1080" height="1920"></svg><div class="dot" data-k="achraf" style="left:358.2px;top:1028.3px"></div><div class="pt" data-p="0" style="left:720.2px;top:909.9px"></div><div class="pt" data-p="1" style="left:515.9px;top:894.1px"></div><div class="pt" data-p="2" style="left:740px;top:780px"></div></div></div></div><div class="fx"></div><div class="lm"></div><div style="position:absolute;inset:0;background:linear-gradient(#0B0B0Cdd 0,#0B0B0C00 26%,#0B0B0C00 70%,#0B0B0Cbb)"></div><div class="credit">Imagery © Esri, Maxar · © OpenStreetMap</div><div class="ttl" style="top:280px"><div style="font:700 36px Alex;color:#F5F3EE;direction:ltr">Casablanca › Moulay Rachid</div><div class="n" style="font-size:70px">Achraf Academy</div></div></div></div><p class="note">يجيب على سؤال التلميذ: هل هو قريب مني؟</p></div><div class="opt"><div class="lab"><b>4</b><div>الشارع بالأصفر<small>الشارع الرئيسي يُرسم بالأصفر، والأماكن بأيقونات</small></div></div><div class="wrap"><div class="f" data-mode="iconroad"><div class="tl"><div class="pl"><div class="map" style="background-image:url(img/ac18.jpg);filter:brightness(.85)">
+<svg width="1080" height="1920"><path d="M 0 1186 L 1080 574" fill="none" stroke="#FFC400" stroke-width="16" stroke-linecap="round" style="filter:drop-shadow(0 0 10px #FFC400)"/></svg><div class="dot" data-k="achraf" style="left:358.2px;top:1028.3px"></div><div class="pt" data-p="0" style="left:720.2px;top:909.9px"></div><div class="pt" data-p="1" style="left:515.9px;top:894.1px"></div><div class="pt" data-p="2" style="left:740px;top:780px"></div></div></div></div><div class="fx"></div><div class="lm"></div><div style="position:absolute;inset:0;background:linear-gradient(#0B0B0Cdd 0,#0B0B0C00 26%,#0B0B0C00 70%,#0B0B0Cbb)"></div><div class="credit">Imagery © Esri, Maxar · © OpenStreetMap</div><div class="ttl" style="top:280px"><div style="font:700 36px Alex;color:#F5F3EE;direction:ltr">Casablanca › Moulay Rachid</div><div class="n" style="font-size:70px">Achraf Academy</div></div></div></div><p class="note">يوضح الطريق للوصول</p></div></div><script>
+const LM=[["uni", "Facult\u00e9 des Sciences Ben M'Sik", "5 min"], ["tram", "Tram \u00b7 Facult\u00e9 Ben M'Sik", "3 min"], ["road", "Bd Driss El Harti", "1 min"]],I={"uni": "<svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M12 3 1 9l11 6 9-4.9V17h2V9z\"/><path d=\"M5 13.2v3.6L12 21l7-4.2v-3.6L12 17z\"/></svg>", "tram": "<svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M8 2h8v2h-3v2h3a3 3 0 0 1 3 3v8a3 3 0 0 1-2 2.8L18 22h-2l-1.5-2h-5L8 22H6l1-2.2A3 3 0 0 1 5 17V9a3 3 0 0 1 3-3h3V4H8zm0 6a1 1 0 0 0-1 1v4h10V9a1 1 0 0 0-1-1zm0 8.5a1.2 1.2 0 1 0 0 .01zm8 0a1.2 1.2 0 1 0 0 .01z\"/></svg>", "road": "<svg viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M9 2h2l-1 20H6zm4 0h2l3 20h-4zM11.4 6h1.2v3h-1.2zm0 5h1.2v3h-1.2zm0 5h1.2v3h-1.2z\"/></svg>"},COL={"uni": "#1E4FC2", "tram": "#0F8A5F", "road": "#6b675f"};
+document.querySelectorAll('.f').forEach(f=>{const fx=f.querySelector('.fx'),lm=f.querySelector('.lm'),mode=f.dataset.mode;const R=f.getBoundingClientRect(),s=R.width/1080;
+const P=e=>{const r=e.getBoundingClientRect();return[(r.left-R.left)/s,(r.top-R.top)/s]};
+const [x,y]=P(f.querySelector('.dot[data-k]')),c='#F7CE76',h=300;
+fx.insertAdjacentHTML('beforeend',`<div class="ring" style="left:${x}px;top:${y}px;border:5px solid ${c};box-shadow:0 0 24px ${c}"></div><div class="beam" style="left:${x}px;top:${y-h}px;height:${h}px;background:linear-gradient(${c}00,${c})"></div><div class="lcard" style="left:${x}px;top:${y-h-10}px;padding:8px"><img src="img/achraf-logo.jpg" width="230"></div>`);
+const off=[[-60,330],[-40,520],[-20,200]];
+f.querySelectorAll('.pt').forEach(p=>{const i=+p.dataset.p,[k,n,w]=LM[i],[px,py]=P(p);
+ if(mode=='num'){lm.insertAdjacentHTML('beforeend',`<div class="num" style="left:${px}px;top:${py}px">${i+1}</div>`);return}
+ const lx=px+off[i][0],ly=py+off[i][1];
+ const ic=`<div class="ic" style="background:${COL[k]}">${I[k]}</div>`;
+ const txt=mode=='walk'?`${n}<span class="walk">🚶 ${w}</span>`.replace('🚶 ',''):n;
+ lm.insertAdjacentHTML('beforeend',`<div class="stem" style="left:${px}px;top:${py}px;height:${ly-py}px"></div><div style="position:absolute;left:${px}px;top:${py}px;width:16px;height:16px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);z-index:5"></div><div class="pill" style="left:${lx}px;top:${ly}px;transform:translate(-50%,0)">${mode=='iconroad'&&k=='road'?'':ic}${txt}</div>`)})})
+</script></body></html>

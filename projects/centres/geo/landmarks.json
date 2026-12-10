@@ -1,0 +1,1034 @@
+{
+ "achraf": [
+  {
+   "name": "Groupe 3 Hay Moulay Rachid",
+   "kind": "bus_stop",
+   "m": 183,
+   "lat": 33.5650229,
+   "lng": -7.5427773,
+   "orig": "Groupe 3 Hay Moulay Rachid"
+  },
+  {
+   "name": "Boulevard du Commandant Driss El Harti",
+   "kind": "primary",
+   "m": 195,
+   "lat": 33.5660914,
+   "lng": -7.543212,
+   "orig": "Boulevard du Commandant Driss El Harti شارع القائد إدريس الحارثي"
+  },
+  {
+   "name": "Faculté de Ben M'Sick",
+   "kind": "tram_stop",
+   "m": 205,
+   "lat": 33.5660893,
+   "lng": -7.5430586,
+   "orig": "Faculté de Ben M'Sick"
+  },
+  {
+   "name": "Bim fayçaliya",
+   "kind": "supermarket",
+   "m": 278,
+   "lat": 33.5646176,
+   "lng": -7.5417673,
+   "orig": "Bim fayçaliya"
+  },
+  {
+   "name": "Hay El Falah",
+   "kind": "tram_stop",
+   "m": 348,
+   "lat": 33.5632396,
+   "lng": -7.5479507,
+   "orig": "Hay El Falah"
+  },
+  {
+   "name": "Hay El Massira",
+   "kind": "bus_stop",
+   "m": 362,
+   "lat": 33.5630166,
+   "lng": -7.5479605,
+   "orig": "Hay El Massira"
+  },
+  {
+   "name": "Faculté des Sciences Ben M'sik",
+   "kind": "college",
+   "m": 378,
+   "lat": 33.5659475,
+   "lng": -7.5408662,
+   "orig": "Faculté des Sciences Ben M'sik"
+  },
+  {
+   "name": "Khayriat",
+   "kind": "bus_stop",
+   "m": 495,
+   "lat": 33.5679482,
+   "lng": -7.5486475,
+   "orig": "Khayriat"
+  },
+  {
+   "name": "BMCI Bank",
+   "kind": "bank",
+   "m": 517,
+   "lat": 33.5676867,
+   "lng": -7.540281,
+   "orig": "BMCI Bank"
+  },
+  {
+   "name": "Casa Hay El Falah",
+   "kind": "post_office",
+   "m": 584,
+   "lat": 33.561,
+   "lng": -7.549,
+   "orig": "Casa Hay El Falah"
+  },
+  {
+   "name": "Bim Massira2",
+   "kind": "supermarket",
+   "m": 590,
+   "lat": 33.5699032,
+   "lng": -7.5468586,
+   "orig": "Bim Massira2"
+  },
+  {
+   "name": "OFPPT, ISTA MOULAY RACHID",
+   "kind": "school",
+   "m": 630,
+   "lat": 33.5660037,
+   "lng": -7.5380741,
+   "orig": "التكوين المهني مولاي رشيد (نيڤو باك)"
+  },
+  {
+   "name": "Bim Hay Falah",
+   "kind": "supermarket",
+   "m": 654,
+   "lat": 33.5614647,
+   "lng": -7.5505,
+   "orig": "Bim Hay Falah"
+  },
+  {
+   "name": "Bim",
+   "kind": "supermarket",
+   "m": 654,
+   "lat": 33.5617979,
+   "lng": -7.5507645,
+   "orig": "Bim"
+  },
+  {
+   "name": "Bim bled elkheir",
+   "kind": "supermarket",
+   "m": 658,
+   "lat": 33.5681803,
+   "lng": -7.5506722,
+   "orig": "Bim bled elkheir"
+  },
+  {
+   "name": "Etablissement Imane",
+   "kind": "bus_stop",
+   "m": 686,
+   "lat": 33.5620865,
+   "lng": -7.5381404,
+   "orig": "Etablissement Imane"
+  },
+  {
+   "name": "Bim bouziane",
+   "kind": "supermarket",
+   "m": 690,
+   "lat": 33.5707238,
+   "lng": -7.5421778,
+   "orig": "Bim bouziane"
+  },
+  {
+   "name": "Bouziane",
+   "kind": "bus_stop",
+   "m": 698,
+   "lat": 33.5707937,
+   "lng": -7.5421693,
+   "orig": "Bouziane"
+  },
+  {
+   "name": "Groupe 4 Moulay Rachid",
+   "kind": "bus_stop",
+   "m": 701,
+   "lat": 33.5679451,
+   "lng": -7.5381201,
+   "orig": "Groupe 4 Moulay Rachid"
+  },
+  {
+   "name": "Bim Khalifa",
+   "kind": "supermarket",
+   "m": 710,
+   "lat": 33.5624446,
+   "lng": -7.537658,
+   "orig": "Bim Khalifa"
+  },
+  {
+   "name": "مسجد الإمام مالك",
+   "kind": "place_of_worship",
+   "m": 743,
+   "lat": 33.5699556,
+   "lng": -7.5395066,
+   "orig": "مسجد الإمام مالك"
+  },
+  {
+   "name": "Stade Hay Moulay Rachid",
+   "kind": "stadium",
+   "m": 745,
+   "lat": 33.5659594,
+   "lng": -7.5367992,
+   "orig": "ستاد حي مولاي رشيد"
+  },
+  {
+   "name": "Cinéma El Falah",
+   "kind": "bus_stop",
+   "m": 784,
+   "lat": 33.560553,
+   "lng": -7.5514347,
+   "orig": "Cinéma El Falah"
+  },
+  {
+   "name": "Lycée Jaâfar Al Fassi",
+   "kind": "school",
+   "m": 785,
+   "lat": 33.5636741,
+   "lng": -7.5531163,
+   "orig": "Lycée Jaâfar Al Fassi"
+  },
+  {
+   "name": "Bank of Africa",
+   "kind": "bank",
+   "m": 800,
+   "lat": 33.5594228,
+   "lng": -7.5503862,
+   "orig": "Bank of Africa ⵍⴱⴰⵏⴽ ⵏ ⴰⴼⵔⵉⵇⵢⴰ بنك أفريقيا"
+  },
+  {
+   "name": "20 août 1953",
+   "kind": "school",
+   "m": 808,
+   "lat": 33.558312,
+   "lng": -7.5409958,
+   "orig": "20 août 1953"
+  },
+  {
+   "name": "École maternelle mama hiba",
+   "kind": "school",
+   "m": 808,
+   "lat": 33.5694154,
+   "lng": -7.5379072,
+   "orig": "مدرسة التعليم الاولي ماما هبة"
+  },
+  {
+   "name": "Casablanca Hay Sadri",
+   "kind": "post_office",
+   "m": 810,
+   "lat": 33.57,
+   "lng": -7.551,
+   "orig": "Casablanca Hay Sadri"
+  },
+  {
+   "name": "Bim Sahraoui",
+   "kind": "supermarket",
+   "m": 828,
+   "lat": 33.5575209,
+   "lng": -7.5433652,
+   "orig": "Bim Sahraoui"
+  },
+  {
+   "name": "Pharmacie Dokkala",
+   "kind": "bus_stop",
+   "m": 831,
+   "lat": 33.5595951,
+   "lng": -7.5384035,
+   "orig": "Pharmacie Dokkala"
+  },
+  {
+   "name": "مدرسة عبد الرحمان الناصر",
+   "kind": "school",
+   "m": 839,
+   "lat": 33.5714109,
+   "lng": -7.5493252,
+   "orig": "مدرسة عبد الرحمان الناصر"
+  },
+  {
+   "name": "Banque Populaire",
+   "kind": "bank",
+   "m": 849,
+   "lat": 33.5583008,
+   "lng": -7.5494112,
+   "orig": "Banque Populaire البنك الشعبي"
+  },
+  {
+   "name": "Bim Ghalina",
+   "kind": "supermarket",
+   "m": 858,
+   "lat": 33.5703918,
+   "lng": -7.5382404,
+   "orig": "Bim Ghalina"
+  },
+  {
+   "name": "Résidence El Hamd",
+   "kind": "bus_stop",
+   "m": 867,
+   "lat": 33.5573105,
+   "lng": -7.5424947,
+   "orig": "Résidence El Hamd"
+  },
+  {
+   "name": "مسجد المسيرة 2",
+   "kind": "place_of_worship",
+   "m": 872,
+   "lat": 33.5724117,
+   "lng": -7.5474777,
+   "orig": "مسجد المسيرة 2"
+  },
+  {
+   "name": "Mohamed Joudar",
+   "kind": "tram_stop",
+   "m": 877,
+   "lat": 33.5684312,
+   "lng": -7.536277,
+   "orig": "Mohamed Joudar"
+  },
+  {
+   "name": "Mosquée Omar ibn Al-Khattab",
+   "kind": "place_of_worship",
+   "m": 884,
+   "lat": 33.5685563,
+   "lng": -7.5532314,
+   "orig": "Mosquée Omar ibn Al-Khattab مسجد عمر بن الخطاب"
+  },
+  {
+   "name": "Théâtre Moulay Rachid",
+   "kind": "bus_stop",
+   "m": 893,
+   "lat": 33.5638901,
+   "lng": -7.5543283,
+   "orig": "Théâtre Moulay Rachid"
+  }
+ ],
+ "top": [
+  {
+   "name": "Anassi",
+   "kind": "bus_stop",
+   "m": 102,
+   "lat": 33.5918386,
+   "lng": -7.490219,
+   "orig": "Anassi"
+  },
+  {
+   "name": "BIM la mosquée",
+   "kind": "supermarket",
+   "m": 130,
+   "lat": 33.5925748,
+   "lng": -7.4882884,
+   "orig": "BIM la mosquée"
+  },
+  {
+   "name": "Projet Salam",
+   "kind": "bus_stop",
+   "m": 420,
+   "lat": 33.5896491,
+   "lng": -7.4869229,
+   "orig": "Projet Salam"
+  },
+  {
+   "name": "Bim Omaraa",
+   "kind": "supermarket",
+   "m": 450,
+   "lat": 33.5903648,
+   "lng": -7.4856742,
+   "orig": "Bim Omaraa"
+  },
+  {
+   "name": "Bureau Police Anassi",
+   "kind": "bus_stop",
+   "m": 471,
+   "lat": 33.5900218,
+   "lng": -7.493703,
+   "orig": "Bureau Police Anassi"
+  },
+  {
+   "name": "Masjid Allal al- Fassi",
+   "kind": "place_of_worship",
+   "m": 547,
+   "lat": 33.5924809,
+   "lng": -7.4956062,
+   "orig": "Masjid Allal al- Fassi"
+  },
+  {
+   "name": "Primarios",
+   "kind": "bus_stop",
+   "m": 551,
+   "lat": 33.5975124,
+   "lng": -7.4908813,
+   "orig": "Primarios"
+  },
+  {
+   "name": "BIM Zafzaf",
+   "kind": "supermarket",
+   "m": 560,
+   "lat": 33.5935945,
+   "lng": -7.49564,
+   "orig": "BIM Zafzaf"
+  },
+  {
+   "name": "مسجد الرضوان أناسي",
+   "kind": "place_of_worship",
+   "m": 607,
+   "lat": 33.5871807,
+   "lng": -7.4898932,
+   "orig": "مسجد الرضوان أناسي"
+  },
+  {
+   "name": "الثانوية التأهيلية مولاي يوسف",
+   "kind": "school",
+   "m": 612,
+   "lat": 33.5981552,
+   "lng": -7.4896262,
+   "orig": "الثانوية التأهيلية مولاي يوسف"
+  },
+  {
+   "name": "CIH Bank",
+   "kind": "bank",
+   "m": 624,
+   "lat": 33.5981241,
+   "lng": -7.4882139,
+   "orig": "CIH Bank القرض العقاري والسياحي"
+  },
+  {
+   "name": "مستشفى اهل الغلام الأزهر",
+   "kind": "hospital",
+   "m": 644,
+   "lat": 33.5984149,
+   "lng": -7.4889641,
+   "orig": "مستشفى اهل الغلام الأزهر"
+  },
+  {
+   "name": "Bacha. Al Azhar",
+   "kind": "bus_stop",
+   "m": 664,
+   "lat": 33.5985671,
+   "lng": -7.4886774,
+   "orig": "Bacha. Al Azhar"
+  },
+  {
+   "name": "مدرسة 11 يناير",
+   "kind": "school",
+   "m": 723,
+   "lat": 33.5991534,
+   "lng": -7.4896328,
+   "orig": "مدرسة 11 يناير"
+  },
+  {
+   "name": "مسجد الإمام مالك",
+   "kind": "place_of_worship",
+   "m": 723,
+   "lat": 33.5987942,
+   "lng": -7.4871179,
+   "orig": "مسجد الإمام مالك"
+  },
+  {
+   "name": "Saham Bank",
+   "kind": "bank",
+   "m": 744,
+   "lat": 33.5983565,
+   "lng": -7.4854915,
+   "orig": "Saham Bank سهام بنك"
+  },
+  {
+   "name": "Bank of Africa",
+   "kind": "bank",
+   "m": 762,
+   "lat": 33.5982301,
+   "lng": -7.4849114,
+   "orig": "Bank of Africa ⵍⴱⴰⵏⴽ ⵏ ⴰⴼⵔⵉⵇⵢⴰ بنك أفريقيا"
+  },
+  {
+   "name": "Sevam",
+   "kind": "bus_stop",
+   "m": 795,
+   "lat": 33.5980302,
+   "lng": -7.4840331,
+   "orig": "Sevam"
+  },
+  {
+   "name": "Résidence El Baida",
+   "kind": "bus_stop",
+   "m": 839,
+   "lat": 33.5933904,
+   "lng": -7.4987223,
+   "orig": "Résidence El Baida"
+  },
+  {
+   "name": "Sté. Tecna",
+   "kind": "bus_stop",
+   "m": 849,
+   "lat": 33.5980722,
+   "lng": -7.4961588,
+   "orig": "Sté. Tecna"
+  },
+  {
+   "name": "Attijariwafa Bank",
+   "kind": "bank",
+   "m": 886,
+   "lat": 33.5942635,
+   "lng": -7.4990809,
+   "orig": "Attijariwafa Bank التجاري وفا بنك"
+  },
+  {
+   "name": "BIM Amazon",
+   "kind": "supermarket",
+   "m": 886,
+   "lat": 33.5938609,
+   "lng": -7.4991681,
+   "orig": "BIM Amazon"
+  }
+ ],
+ "sc-moumen": [
+  {
+   "name": "مسجد جوهرة",
+   "kind": "place_of_worship",
+   "m": 174,
+   "lat": 33.5925249,
+   "lng": -7.5187515,
+   "orig": "مسجد جوهرة"
+  },
+  {
+   "name": "BMCI",
+   "kind": "bank",
+   "m": 221,
+   "lat": 33.5939965,
+   "lng": -7.5182305,
+   "orig": "BMCI البنك المغربي للتجارة والصناعة"
+  },
+  {
+   "name": "Bank of Africa",
+   "kind": "bank",
+   "m": 243,
+   "lat": 33.5930749,
+   "lng": -7.5178161,
+   "orig": "Bank of Africa ⵍⴱⴰⵏⴽ ⵏ ⴰⴼⵔⵉⵇⵢⴰ بنك أفريقيا"
+  },
+  {
+   "name": "AXA",
+   "kind": "bank",
+   "m": 244,
+   "lat": 33.5944523,
+   "lng": -7.5182413,
+   "orig": "AXA"
+  },
+  {
+   "name": "Saham Bank",
+   "kind": "bank",
+   "m": 249,
+   "lat": 33.5936268,
+   "lng": -7.5177826,
+   "orig": "Saham Bank سهام بنك"
+  },
+  {
+   "name": "Said Shop 1",
+   "kind": "marketplace",
+   "m": 262,
+   "lat": 33.5929832,
+   "lng": -7.5176172,
+   "orig": "Said Shop 1"
+  },
+  {
+   "name": "JPM المشعشع",
+   "kind": "marketplace",
+   "m": 266,
+   "lat": 33.5929298,
+   "lng": -7.5175838,
+   "orig": "JPM المشعشع"
+  },
+  {
+   "name": "Plus",
+   "kind": "supermarket",
+   "m": 275,
+   "lat": 33.5930481,
+   "lng": -7.5174715,
+   "orig": "Plus"
+  },
+  {
+   "name": "Doha",
+   "kind": "bus_stop",
+   "m": 337,
+   "lat": 33.5920367,
+   "lng": -7.5170891,
+   "orig": "Doha"
+  },
+  {
+   "name": "CIH",
+   "kind": "bank",
+   "m": 367,
+   "lat": 33.5911344,
+   "lng": -7.5173682,
+   "orig": "CIH"
+  },
+  {
+   "name": "Atacadão",
+   "kind": "supermarket",
+   "m": 369,
+   "lat": 33.5960324,
+   "lng": -7.5225868,
+   "orig": "Atacadão"
+  },
+  {
+   "name": "Carrières Rehamna",
+   "kind": "bus_stop",
+   "m": 370,
+   "lat": 33.5900352,
+   "lng": -7.5193059,
+   "orig": "Carrières Rehamna"
+  },
+  {
+   "name": "Said Shop 2",
+   "kind": "marketplace",
+   "m": 408,
+   "lat": 33.5895615,
+   "lng": -7.5201879,
+   "orig": "Said Shop 2"
+  },
+  {
+   "name": "Groupe Scolare Henri Matisse",
+   "kind": "school",
+   "m": 432,
+   "lat": 33.5969825,
+   "lng": -7.5191957,
+   "orig": "Groupe Scolare Henri Matisse"
+  },
+  {
+   "name": "Clinique Adoha",
+   "kind": "clinic",
+   "m": 447,
+   "lat": 33.597025,
+   "lng": -7.5220535,
+   "orig": "Clinique Adoha"
+  },
+  {
+   "name": "Masjid ar- Rahma",
+   "kind": "place_of_worship",
+   "m": 528,
+   "lat": 33.5927694,
+   "lng": -7.5147575,
+   "orig": "Masjid ar- Rahma مسجد الرحمة"
+  },
+  {
+   "name": "BİM",
+   "kind": "supermarket",
+   "m": 586,
+   "lat": 33.5982648,
+   "lng": -7.5223526,
+   "orig": "BİM"
+  },
+  {
+   "name": "Maroc Bureau",
+   "kind": "bus_stop",
+   "m": 607,
+   "lat": 33.5986938,
+   "lng": -7.5207244,
+   "orig": "Maroc Bureau"
+  },
+  {
+   "name": "مسجد كريان الرحامنة",
+   "kind": "place_of_worship",
+   "m": 625,
+   "lat": 33.5878906,
+   "lng": -7.5182958,
+   "orig": "مسجد كريان الرحامنة"
+  },
+  {
+   "name": "Clinique Doha",
+   "kind": "bus_stop",
+   "m": 631,
+   "lat": 33.5952592,
+   "lng": -7.5268072,
+   "orig": "Clinique Doha"
+  },
+  {
+   "name": "Diar Essaada",
+   "kind": "bus_stop",
+   "m": 636,
+   "lat": 33.5880701,
+   "lng": -7.5234254,
+   "orig": "Diar Essaada"
+  },
+  {
+   "name": "Masjid Al Doha",
+   "kind": "place_of_worship",
+   "m": 648,
+   "lat": 33.5988749,
+   "lng": -7.5222007,
+   "orig": "Masjid Al Doha"
+  },
+  {
+   "name": "Arbi zawi",
+   "kind": "stadium",
+   "m": 674,
+   "lat": 33.5938489,
+   "lng": -7.5276932,
+   "orig": "Arbi zawi العربي الزاوي"
+  },
+  {
+   "name": "مسجد دوار الرحامنة",
+   "kind": "place_of_worship",
+   "m": 794,
+   "lat": 33.5860847,
+   "lng": -7.5207708,
+   "orig": "مسجد دوار الرحامنة"
+  },
+  {
+   "name": "Résidence Al Kawtar",
+   "kind": "bus_stop",
+   "m": 802,
+   "lat": 33.5945222,
+   "lng": -7.5119018,
+   "orig": "Résidence Al Kawtar"
+  },
+  {
+   "name": "Casa Hay Rhamna",
+   "kind": "post_office",
+   "m": 877,
+   "lat": 33.594,
+   "lng": -7.511,
+   "orig": "Casa Hay Rhamna"
+  },
+  {
+   "name": "Masjid Asaada",
+   "kind": "place_of_worship",
+   "m": 901,
+   "lat": 33.5851098,
+   "lng": -7.5205827,
+   "orig": "Masjid Asaada"
+  },
+  {
+   "name": "Parc d'Aïn-Sebaâ",
+   "kind": "park",
+   "m": 933,
+   "lat": 33.5988513,
+   "lng": -7.5279349,
+   "orig": "Parc d'Aïn-Sebaâ"
+  },
+  {
+   "name": "Faculté de Aïn Sebaa",
+   "kind": "university",
+   "m": 1005,
+   "lat": 33.5933211,
+   "lng": -7.531309,
+   "orig": "Faculté de Aïn Sebaa"
+  },
+  {
+   "name": "Autoroute Urbaine de Casablanca",
+   "kind": "trunk",
+   "m": 2128,
+   "lat": 33.6057053,
+   "lng": -7.5029546,
+   "orig": "Autoroute Urbaine de Casablanca الطريق السيار الحضري للدار البيضاء"
+  }
+ ],
+ "sc-othmane": [
+  {
+   "name": "Nil",
+   "kind": "tram_stop",
+   "m": 127,
+   "lat": 33.5665552,
+   "lng": -7.564823,
+   "orig": "Nil"
+  },
+  {
+   "name": "Caserne Forces Auxliares",
+   "kind": "bus_stop",
+   "m": 232,
+   "lat": 33.5660706,
+   "lng": -7.5638216,
+   "orig": "Caserne Forces Auxliares"
+  },
+  {
+   "name": "اعدادية عبد الخالق الطريس",
+   "kind": "school",
+   "m": 255,
+   "lat": 33.5674449,
+   "lng": -7.5688089,
+   "orig": "اعدادية عبد الخالق الطريس"
+  },
+  {
+   "name": "مسجد ديار السلام",
+   "kind": "place_of_worship",
+   "m": 389,
+   "lat": 33.5696118,
+   "lng": -7.563625,
+   "orig": "مسجد ديار السلام"
+  },
+  {
+   "name": "Boulevard Abou Horaira",
+   "kind": "secondary",
+   "m": 412,
+   "lat": 33.5639707,
+   "lng": -7.5690156,
+   "orig": "Boulevard Abou Horaira"
+  },
+  {
+   "name": "شطيبة",
+   "kind": "supermarket",
+   "m": 452,
+   "lat": 33.5673343,
+   "lng": -7.5710121,
+   "orig": "شطيبة"
+  },
+  {
+   "name": "Avenue du 10 Mars 1982",
+   "kind": "primary",
+   "m": 456,
+   "lat": 33.5652368,
+   "lng": -7.5707072,
+   "orig": "Avenue du 10 Mars 1982"
+  },
+  {
+   "name": "Attijariwafa Bank",
+   "kind": "bank",
+   "m": 464,
+   "lat": 33.562905,
+   "lng": -7.5679117,
+   "orig": "Attijariwafa Bank التجاري وفا بنك"
+  },
+  {
+   "name": "Bank of Africa",
+   "kind": "bank",
+   "m": 465,
+   "lat": 33.5629564,
+   "lng": -7.5681008,
+   "orig": "Bank of Africa ⵍⴱⴰⵏⴽ ⵏ ⴰⴼⵔⵉⵇⵢⴰ بنك أفريقيا"
+  },
+  {
+   "name": "Saham Bank",
+   "kind": "bank",
+   "m": 465,
+   "lat": 33.5626648,
+   "lng": -7.5668355,
+   "orig": "Saham Bank سهام بنك"
+  },
+  {
+   "name": "Jardin Chtaiba",
+   "kind": "tram_stop",
+   "m": 471,
+   "lat": 33.5653367,
+   "lng": -7.5709283,
+   "orig": "Jardin Chtaiba"
+  },
+  {
+   "name": "Chetaiba",
+   "kind": "bus_stop",
+   "m": 479,
+   "lat": 33.5656345,
+   "lng": -7.5711461,
+   "orig": "Chetaiba"
+  },
+  {
+   "name": "Café Haouzia",
+   "kind": "bus_stop",
+   "m": 507,
+   "lat": 33.563515,
+   "lng": -7.5699404,
+   "orig": "Café Haouzia"
+  },
+  {
+   "name": "Ecole Al Akhawayn",
+   "kind": "bus_stop",
+   "m": 514,
+   "lat": 33.5621936,
+   "lng": -7.5663432,
+   "orig": "Ecole Al Akhawayn"
+  },
+  {
+   "name": "Casablanca Boulevard 10 Mars",
+   "kind": "post_office",
+   "m": 540,
+   "lat": 33.562,
+   "lng": -7.567,
+   "orig": "Casablanca Boulevard 10 Mars"
+  },
+  {
+   "name": "مسجد السلام",
+   "kind": "place_of_worship",
+   "m": 590,
+   "lat": 33.5660458,
+   "lng": -7.5598506,
+   "orig": "مسجد السلام"
+  },
+  {
+   "name": "Dar Taliba",
+   "kind": "bus_stop",
+   "m": 592,
+   "lat": 33.5629091,
+   "lng": -7.5618034,
+   "orig": "Dar Taliba"
+  },
+  {
+   "name": "Laboratoire Anhiche",
+   "kind": "bus_stop",
+   "m": 630,
+   "lat": 33.5692471,
+   "lng": -7.5600071,
+   "orig": "Laboratoire Anhiche"
+  },
+  {
+   "name": "التجاري وفا بنك",
+   "kind": "bank",
+   "m": 649,
+   "lat": 33.5701263,
+   "lng": -7.5603711,
+   "orig": "التجاري وفا بنك"
+  },
+  {
+   "name": "Hay Salama",
+   "kind": "tram_stop",
+   "m": 698,
+   "lat": 33.5680572,
+   "lng": -7.5587672,
+   "orig": "Hay Salama"
+  },
+  {
+   "name": "Mosquée Ali Ibn Abi Talib",
+   "kind": "place_of_worship",
+   "m": 721,
+   "lat": 33.561788,
+   "lng": -7.5612351,
+   "orig": "Mosquée Ali Ibn Abi Talib"
+  },
+  {
+   "name": "مسجد السعود",
+   "kind": "place_of_worship",
+   "m": 727,
+   "lat": 33.5642071,
+   "lng": -7.5733661,
+   "orig": "مسجد السعود"
+  },
+  {
+   "name": "الفضاء الرياضي بورنازيل",
+   "kind": "pitch",
+   "m": 735,
+   "lat": 33.5723531,
+   "lng": -7.5617995,
+   "orig": "الفضاء الرياضي بورنازيل"
+  },
+  {
+   "name": "Tribunal Administratif",
+   "kind": "bus_stop",
+   "m": 756,
+   "lat": 33.5600067,
+   "lng": -7.5663983,
+   "orig": "Tribunal Administratif"
+  },
+  {
+   "name": "Casablanca Hay Essalama",
+   "kind": "post_office",
+   "m": 760,
+   "lat": 33.566,
+   "lng": -7.558,
+   "orig": "Casablanca Hay Essalama"
+  },
+  {
+   "name": "Sidi Othmane - Marjane",
+   "kind": "bus_stop",
+   "m": 784,
+   "lat": 33.5608884,
+   "lng": -7.5615566,
+   "orig": "Sidi Othmane - Marjane"
+  },
+  {
+   "name": "Place de Bougafer",
+   "kind": "primary",
+   "m": 785,
+   "lat": 33.560464,
+   "lng": -7.5624259,
+   "orig": "Place de Bougafer ساحة بوغافر"
+  },
+  {
+   "name": "Espace La Pause",
+   "kind": "bus_stop",
+   "m": 786,
+   "lat": 33.5619985,
+   "lng": -7.5723909,
+   "orig": "Espace La Pause"
+  },
+  {
+   "name": "الثانوية الإعدادية عبد الرحيم بوعبيد",
+   "kind": "school",
+   "m": 811,
+   "lat": 33.5732649,
+   "lng": -7.5620368,
+   "orig": "الثانوية الإعدادية عبد الرحيم بوعبيد"
+  },
+  {
+   "name": "ENSAM Casablanca",
+   "kind": "university",
+   "m": 824,
+   "lat": 33.5593959,
+   "lng": -7.56616,
+   "orig": "ENSAM Casablanca"
+  },
+  {
+   "name": "25",
+   "kind": "police",
+   "m": 837,
+   "lat": 33.5593224,
+   "lng": -7.5671269,
+   "orig": "25"
+  },
+  {
+   "name": "Écoles Al Bayda",
+   "kind": "school",
+   "m": 838,
+   "lat": 33.5710155,
+   "lng": -7.5586268,
+   "orig": "Écoles Al Bayda"
+  },
+  {
+   "name": "Hay Bournazil",
+   "kind": "bus_stop",
+   "m": 845,
+   "lat": 33.5699904,
+   "lng": -7.557857,
+   "orig": "Hay Bournazil"
+  },
+  {
+   "name": "Marjane",
+   "kind": "supermarket",
+   "m": 846,
+   "lat": 33.5602728,
+   "lng": -7.561469,
+   "orig": "Marjane مرجان"
+  },
+  {
+   "name": "Attijariwafa bank",
+   "kind": "bank",
+   "m": 862,
+   "lat": 33.560024,
+   "lng": -7.5616434,
+   "orig": "Attijariwafa bank التجاري وفا بنك"
+  },
+  {
+   "name": "Clinique Sidi Othmane",
+   "kind": "clinic",
+   "m": 889,
+   "lat": 33.5597854,
+   "lng": -7.5615636,
+   "orig": "Clinique Sidi Othmane"
+  },
+  {
+   "name": "mosquée Pakistan",
+   "kind": "place_of_worship",
+   "m": 897,
+   "lat": 33.5597961,
+   "lng": -7.5709719,
+   "orig": "mosquée Pakistan"
+  },
+  {
+   "name": "Parc Bournazel",
+   "kind": "park",
+   "m": 923,
+   "lat": 33.5726273,
+   "lng": -7.5590253,
+   "orig": "Parc Bournazel"
+  }
+ ]
+}

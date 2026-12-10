@@ -1,0 +1,65 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.map{position:absolute;inset:0;background:url(img/city.jpg) center/cover}
+.dot{position:absolute;width:2px;height:2px}
+.ttl{position:absolute;top:300px;left:0;right:0;text-align:center;direction:ltr;z-index:5}
+.ttl .n{font:900 84px Alex;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.ttl .s{display:inline-block;margin-top:14px;font:800 40px Alex;padding:10px 28px;border-radius:999px}
+.lbl{position:absolute;direction:ltr;transform:translate(-50%,-100%);white-space:nowrap;z-index:4;text-align:center}
+.lbl b{display:block;font:900 34px Alex}.lbl i{display:block;font:600 24px Alex;font-style:normal;opacity:.85}
+.credit{position:absolute;bottom:250px;left:40px;font:600 18px Alex;color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:6px;direction:ltr}
+/* 1: 3D */
+.tilt{position:absolute;inset:-300px -200px;perspective:1400px}
+.tilt .plane{position:absolute;inset:0;transform:rotateX(40deg) scale(1.25);transform-origin:50% 55%}
+.tilt .plane .map{inset:300px 200px}
+.beam{position:absolute;width:16px;transform:translateX(-50%);border-radius:8px;z-index:3}
+.ring{position:absolute;width:90px;height:34px;border-radius:50%;transform:translate(-50%,-50%);z-index:2}
+.glass{position:absolute;transform:translate(-50%,-100%);padding:12px 22px;border-radius:22px;direction:ltr;z-index:4;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+/* 2: route */
+.pin{position:absolute;width:74px;height:74px;border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);display:grid;place-items:center;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.pin span{transform:rotate(45deg);font:900 36px Alex}
+/* 3: dark */
+.glow{position:absolute;width:30px;height:30px;border-radius:50%;background:#FFC400;transform:translate(-50%,-50%);box-shadow:0 0 0 10px rgba(255,196,0,.25),0 0 0 26px rgba(255,196,0,.12),0 0 40px 10px rgba(255,196,0,.6);z-index:3}
+/* 4: logo cards */
+.lcard{position:absolute;transform:translate(-50%,-100%);background:#fff;border-radius:26px;padding:12px;z-index:4;box-shadow:0 14px 34px rgba(0,0,0,.45);direction:ltr;text-align:center}
+.lcard img{display:block;border-radius:16px}
+.lcard::after{content:"";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);border:18px solid transparent;border-bottom:0;border-top-color:#fff}
+.lcard i{display:block;font:800 22px Alex;font-style:normal;color:#0B0B0C;margin-top:6px}
+
+.big{position:absolute;left:0;right:0;text-align:center;direction:ltr;z-index:6}
+.grid{position:absolute;left:120px;right:120px;display:grid;grid-template-columns:1fr 1fr;gap:28px;z-index:6;direction:ltr}
+.grid div{background:#fff;border-radius:28px;height:250px;display:grid;place-items:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.big .hl{display:inline-block;background:#FFC400;line-height:1.3;padding:4px 22px 14px;border-radius:14px;text-shadow:none;margin-top:8px}
+</style></head><style>
+.zf{width:200px;height:200px;border-radius:50%;background:#FFC400;color:#0B0B0C;font:900 96px Alex;display:grid;place-items:center;margin:0 auto;direction:ltr}
+.nm{font:900 60px Alex;color:#fff;direction:ltr;letter-spacing:1px}
+.hd{display:inline-block;font:900 56px Alex;background:#FFC400;color:#0B0B0C;padding:10px 34px;border-radius:999px;direction:ltr}
+.cta{font:900 64px Alex;color:#fff;line-height:1.4}
+.ig{display:inline-flex;align-items:center;gap:14px}
+.ig svg{width:56px;height:56px}
+.mini{display:flex;gap:16px;justify-content:center;direction:ltr}
+.mini div{background:#fff;border-radius:20px;padding:10px;display:grid;place-items:center;height:130px}
+</style><body><h1>المرحلة 4 · <span>نهاية الفيديو</span> — اختر واحدًا</h1><div class="row"><div class="opt"><div class="lab"><b>1</b><div>خريطة المراكز + التسجيل<small>المدينة بالمراكز الأربعة، والحساب، و«سجّل دابا»</small></div></div><div class="wrap"><div class="f"><div class="tilt"><div class="plane"><div class="map" style="">
+  <div class="dot" data-k="sco" style="left:243px;top:1074px"></div><div class="dot" data-k="achraf" style="left:409px;top:1092px"></div>
+  <div class="dot" data-k="scm" style="left:598px;top:827px"></div><div class="dot" data-k="top" style="left:837px;top:833px"></div>
+ </div></div></div><div class="fx" data-chips="0"></div><div style="position:absolute;inset:0;background:linear-gradient(#0B0B0C00 30%,#0B0B0Cf0 62%)"></div>
+<div class="big" style="top:1150px"><div class="nm">PROF ZAKARIA FAYKHI</div><div class="hd ig" style="margin:22px 0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>@zakaria.faykhi</div>
+<div class="cta">سجّل دابا،<br><span class="hl">البلايص محدودة</span></div></div><div class="credit">Imagery © Esri, Maxar</div></div></div><p class="note">الخريطة تبقى حتى النهاية · يدفع للتسجيل</p></div><div class="opt"><div class="lab"><b>2</b><div>نهايتك المعتادة<small>الأسود مع شعار ZF، مثل نهاية فيديوهاتك</small></div></div><div class="wrap"><div class="f"><div style="position:absolute;inset:0;background:#0B0B0C"></div>
+<div class="big" style="top:420px"><div class="zf">ZF</div><div class="nm" style="margin-top:40px">PROF ZAKARIA FAYKHI</div>
+<div class="hd ig" style="margin:30px 0 60px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>@zakaria.faykhi</div>
+<div class="cta">تابعني باش<br><span class="hl">تعرف المستجدات</span></div></div></div></div><p class="note">نفس هويتك في كل الفيديوهات · يقوي اسمك</p></div><div class="opt"><div class="lab"><b>3</b><div>بطاقة إنستغرام<small>بطاقة تشبه حسابك مع زر المتابعة</small></div></div><div class="wrap"><div class="f"><div class="map" style="filter:blur(8px) brightness(.5)"></div>
+<div style="position:absolute;top:520px;left:110px;right:110px;background:#fff;border-radius:48px;padding:56px 40px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.6)">
+<div class="zf" style="width:170px;height:170px;font-size:80px;box-shadow:0 0 0 8px #fff,0 0 0 14px #FFC400">ZF</div>
+<div style="font:900 52px Alex;color:#0B0B0C;margin-top:34px;direction:ltr">@zakaria.faykhi</div>
+<div style="font:700 32px Alex;color:#6b675f;margin-top:8px;direction:ltr">Prof. Arabe · Philo · Éd. islamique</div>
+<div style="margin:36px auto 0;width:420px;background:#0B0B0C;color:#FFC400;font:900 44px Alex;border-radius:22px;padding:18px">تواصل معايا</div></div>
+<div class="big" style="top:1330px"><div class="cta" style="font-size:58px">صيفط ليا <span class="hl">فالخاص</span></div></div></div></div><p class="note">يوجّه التلميذ مباشرة للرسائل</p></div><div class="opt"><div class="lab"><b>4</b><div>الشعارات + اختر مركزك<small>الشعارات على الأخضر الغامق، و«اختار المركز القريب ليك»</small></div></div><div class="wrap"><div class="f"><div class="green"></div>
+<div class="big" style="top:320px"><div class="cta">اختار المركز<br><span class="hl">القريب ليك</span></div></div>
+<div class="grid" style="top:720px"><div><img src="img/achraf-logo.jpg" width="330" style="border-radius:14px"></div><div><img src="img/top-logo.jpg" width="320"></div>
+<div><img src="img/sc-logo.png" width="170"><i style="font:800 26px Alex;font-style:normal;color:#0B0B0C;margin-top:-26px">Sidi Moumen</i></div><div><img src="img/sc-logo.png" width="170"><i style="font:800 26px Alex;font-style:normal;color:#0B0B0C;margin-top:-26px">Sidi Othmane</i></div></div>
+<div class="big" style="top:1330px"><div class="nm" style="font-size:46px">PROF ZAKARIA FAYKHI</div><div class="hd ig" style="margin-top:16px;font-size:48px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>@zakaria.faykhi</div></div></div></div><p class="note">تذكير أخير بالمراكز الأربعة</p></div></div><script>
+const C={sco:['#E6B840','sc-logo.png',150],achraf:['#F7CE76','achraf-logo.jpg',330],scm:['#E6B840','sc-logo.png',230],top:['#E07020','top-logo.jpg',120]};
+document.querySelectorAll('.f').forEach(f=>{const fx=f.querySelector('.fx');if(!fx)return;const R=f.getBoundingClientRect(),s=R.width/1080;
+f.querySelectorAll('.dot').forEach(d=>{const r=d.getBoundingClientRect(),x=(r.left-R.left)/s,y=(r.top-R.top)/s,[c,lg,h]=C[d.dataset.k];
+fx.insertAdjacentHTML('beforeend',`<div class="ring" style="left:${x}px;top:${y}px;border:5px solid ${c};box-shadow:0 0 24px ${c}"></div><div class="beam" style="left:${x}px;top:${y-h}px;height:${h}px;background:linear-gradient(${c}00,${c})"></div>`)})})
+</script></body></html>

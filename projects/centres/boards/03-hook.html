@@ -1,0 +1,62 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.map{position:absolute;inset:0;background:url(img/city.jpg) center/cover}
+.dot{position:absolute;width:2px;height:2px}
+.ttl{position:absolute;top:300px;left:0;right:0;text-align:center;direction:ltr;z-index:5}
+.ttl .n{font:900 84px Alex;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.ttl .s{display:inline-block;margin-top:14px;font:800 40px Alex;padding:10px 28px;border-radius:999px}
+.lbl{position:absolute;direction:ltr;transform:translate(-50%,-100%);white-space:nowrap;z-index:4;text-align:center}
+.lbl b{display:block;font:900 34px Alex}.lbl i{display:block;font:600 24px Alex;font-style:normal;opacity:.85}
+.credit{position:absolute;bottom:250px;left:40px;font:600 18px Alex;color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:6px;direction:ltr}
+/* 1: 3D */
+.tilt{position:absolute;inset:-300px -200px;perspective:1400px}
+.tilt .plane{position:absolute;inset:0;transform:rotateX(40deg) scale(1.25);transform-origin:50% 55%}
+.tilt .plane .map{inset:300px 200px}
+.beam{position:absolute;width:16px;transform:translateX(-50%);border-radius:8px;z-index:3}
+.ring{position:absolute;width:90px;height:34px;border-radius:50%;transform:translate(-50%,-50%);z-index:2}
+.glass{position:absolute;transform:translate(-50%,-100%);padding:12px 22px;border-radius:22px;direction:ltr;z-index:4;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+/* 2: route */
+.pin{position:absolute;width:74px;height:74px;border-radius:50% 50% 50% 0;transform:translate(-50%,-100%) rotate(-45deg);display:grid;place-items:center;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.pin span{transform:rotate(45deg);font:900 36px Alex}
+/* 3: dark */
+.glow{position:absolute;width:30px;height:30px;border-radius:50%;background:#FFC400;transform:translate(-50%,-50%);box-shadow:0 0 0 10px rgba(255,196,0,.25),0 0 0 26px rgba(255,196,0,.12),0 0 40px 10px rgba(255,196,0,.6);z-index:3}
+/* 4: logo cards */
+.lcard{position:absolute;transform:translate(-50%,-100%);background:#fff;border-radius:26px;padding:12px;z-index:4;box-shadow:0 14px 34px rgba(0,0,0,.45);direction:ltr;text-align:center}
+.lcard img{display:block;border-radius:16px}
+.lcard::after{content:"";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);border:18px solid transparent;border-bottom:0;border-top-color:#fff}
+.lcard i{display:block;font:800 22px Alex;font-style:normal;color:#0B0B0C;margin-top:6px}
+
+.big{position:absolute;left:0;right:0;text-align:center;direction:ltr;z-index:6}
+.grid{position:absolute;left:120px;right:120px;display:grid;grid-template-columns:1fr 1fr;gap:28px;z-index:6;direction:ltr}
+.grid div{background:#fff;border-radius:28px;height:250px;display:grid;place-items:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+</style></head><body><h1>المرحلة 3 · <span>أول ثانيتين</span> — اختر واحدًا</h1><div class="row"><div class="opt"><div class="lab"><b>1</b><div>سؤال مباشر للتلميذ<small>المواد بخط كبير فوق المدينة وأعمدة الضوء تشتعل</small></div></div>
+<div class="wrap"><div class="f"><div class="tilt"><div class="plane"><div class="map" style="">
+  <div class="dot" data-k="sco" style="left:243px;top:1074px"></div><div class="dot" data-k="achraf" style="left:409px;top:1092px"></div>
+  <div class="dot" data-k="scm" style="left:598px;top:827px"></div><div class="dot" data-k="top" style="left:837px;top:833px"></div>
+ </div></div></div><div class="fx" data-chips="0"></div><div style="position:absolute;inset:0;background:linear-gradient(#0B0B0Cdd 0,#0B0B0C00 35%,#0B0B0C00 70%,#0B0B0Ccc 100%)"></div>
+<div class="big" style="top:320px"><div style="font:900 64px Alex;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.8)">Arabe · Philo<br>Éducation islamique</div>
+<div style="display:inline-block;margin-top:24px;font:900 54px Alex;background:#FFC400;color:#0B0B0C;padding:10px 30px;border-radius:18px">près de chez toi ?</div></div><div class="credit">Imagery © Esri, Maxar</div></div></div>
+<p class="note">التلميذ يعرف في ثانية واحدة أن الفيديو يخصه</p></div><div class="opt"><div class="lab"><b>2</b><div>من السماء إلى الدار البيضاء<small>نبدأ من صورة المغرب ثم نغوص نحو المدينة</small></div></div>
+<div class="wrap"><div class="f"><div class="map" style="background-image:url(img/maroc8.jpg)"></div><div style="position:absolute;inset:0;background:linear-gradient(#0B0B0Cdd 0,#0B0B0C00 35%,#0B0B0C00 70%,#0B0B0Ccc 100%)"></div>
+<div class="glow" style="left:540px;top:960px"></div>
+<div class="big" style="top:1000px"><div style="font:900 52px Alex;color:#FFC400;text-shadow:var(--edge)">Casablanca</div></div>
+<div class="big" style="top:320px"><div style="font:900 84px Alex;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.8)">Prof. Zakaria Faykhi</div>
+<div style="font:700 40px Alex;color:#F5F3EE;margin-top:10px;text-shadow:var(--edge)">Où étudier avec moi cette année ?</div></div><div class="credit">Imagery © Esri, Maxar</div></div></div>
+<p class="note">بداية سينمائية مثل فيديو أشرف السابق · أبطأ قليلًا</p></div><div class="opt"><div class="lab"><b>3</b><div>الرقم 4 الكبير<small>«4 مراكز، أستاذ واحد» فوق المدينة</small></div></div>
+<div class="wrap"><div class="f"><div class="tilt"><div class="plane"><div class="map" style="filter:brightness(.8)">
+  <div class="dot" data-k="sco" style="left:243px;top:1074px"></div><div class="dot" data-k="achraf" style="left:409px;top:1092px"></div>
+  <div class="dot" data-k="scm" style="left:598px;top:827px"></div><div class="dot" data-k="top" style="left:837px;top:833px"></div>
+ </div></div></div><div class="fx" data-chips="0"></div><div style="position:absolute;inset:0;background:linear-gradient(#0B0B0Cdd 0,#0B0B0C00 35%,#0B0B0C00 70%,#0B0B0Ccc 100%)"></div>
+<div class="big" style="top:250px"><div style="font:900 380px Alex;color:#FFC400;line-height:1;text-shadow:0 10px 40px rgba(0,0,0,.6)">4</div>
+<div style="font:900 70px Alex;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.8);margin-top:-10px">centres. 1 prof.</div></div><div class="credit">Imagery © Esri, Maxar</div></div></div>
+<p class="note">قوي ومختصر · يلفت الانتباه من أول نظرة</p></div><div class="opt"><div class="lab"><b>4</b><div>الشعارات الأربعة أولًا<small>بطاقات الشعارات تظهر معًا ثم تطير إلى أماكنها في الخريطة</small></div></div>
+<div class="wrap"><div class="f"><div class="map" style="filter:blur(6px) brightness(.55)"></div>
+<div class="big" style="top:300px"><div style="font:900 76px Alex;color:#fff">Prof. Zakaria Faykhi</div><div style="display:inline-block;margin-top:14px;font:800 42px Alex;background:#FFC400;color:#0B0B0C;padding:8px 26px;border-radius:999px">Mes 4 centres</div></div>
+<div class="grid" style="top:560px"><div><img src="img/achraf-logo.jpg" width="330" style="border-radius:14px"></div><div><img src="img/top-logo.jpg" width="320"></div>
+<div><img src="img/sc-logo.png" width="190"><i style="font:800 26px Alex;font-style:normal;color:#0B0B0C;margin-top:-20px">Sidi Moumen</i></div><div><img src="img/sc-logo.png" width="190"><i style="font:800 26px Alex;font-style:normal;color:#0B0B0C;margin-top:-20px">Sidi Othmane</i></div></div><div class="credit">Imagery © Esri, Maxar</div></div></div>
+<p class="note">الشعارات المعروفة تجذب تلاميذ كل مركز</p></div></div><script>
+const C={sco:['#E6B840','sc-logo.png',150],achraf:['#F7CE76','achraf-logo.jpg',330],scm:['#E6B840','sc-logo.png',230],top:['#E07020','top-logo.jpg',120]};
+document.querySelectorAll('.f').forEach(f=>{const fx=f.querySelector('.fx');if(!fx)return;const R=f.getBoundingClientRect(),s=R.width/1080;
+f.querySelectorAll('.dot').forEach(d=>{const r=d.getBoundingClientRect(),x=(r.left-R.left)/s,y=(r.top-R.top)/s,[c,lg,h]=C[d.dataset.k];
+fx.insertAdjacentHTML('beforeend',`<div class="ring" style="left:${x}px;top:${y}px;border:5px solid ${c};box-shadow:0 0 24px ${c}"></div><div class="beam" style="left:${x}px;top:${y-h}px;height:${h}px;background:linear-gradient(${c}00,${c})"></div>`)})})
+</script></body></html>

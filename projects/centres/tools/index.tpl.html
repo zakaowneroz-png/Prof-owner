@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Mes centres à Casablanca · Prof Zakaria Faykhi</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/geo.js"></script>
+    <script src="assets/edit.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B0B0C; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #070809; font-family: var(--font-title); }
+      .layer { position: absolute; inset: 0; }
+      /* map */
+      #view { position: absolute; inset: 0; overflow: hidden; perspective: 1500px; perspective-origin: 540px 760px;
+        background: linear-gradient(#0d1620, #1a2530 40%, #0B0B0C); }
+      #plane { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; transform-style: flat; }
+      .lyr { position: absolute; display: block; max-width: none; }
+      #geo { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+      .shade { fill: #0B0B0C; opacity: 0; }
+      .outline { fill: none; stroke: #fff; stroke-width: 5; vector-effect: non-scaling-stroke; stroke-linejoin: round; opacity: 0; filter: drop-shadow(0 0 6px rgba(255,255,255,.6)); }
+      .ring { fill: none; visibility: hidden; }
+      .pt { position: absolute; width: 0.01px; height: 0.01px; }
+      #mapShade { background: linear-gradient(#0B0B0Cf2 0, #0B0B0C99 13%, #0B0B0C00 30%, #0B0B0C00 66%, #0B0B0Ccc 100%); }
+      /* screen-space marks */
+      #fx > * { position: absolute; left: 0; top: 0; visibility: hidden; }
+      .beam { width: 20px; border-radius: 10px; }
+      .lcard { background: #fff; border-radius: 26px; padding: 12px 16px; display: flex; align-items: center; gap: 16px; box-shadow: 0 14px 36px rgba(0,0,0,.5); transform-origin: 50% 100%; white-space: nowrap; }
+      .lcard::after { content: ""; position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); border: 17px solid transparent; border-bottom: 0; border-top-color: #fff; }
+      .lcard img { display: block; }
+      .lcard b { display: block; font: 900 40px/1.1 var(--font-title); color: #0B0B0C; }
+      .lcard i { display: block; font: 700 26px/1.2 var(--font-title); font-style: normal; color: #6b675f; }
+      .stem { background: #fff; border-radius: 2px; transform-origin: 0 0; box-shadow: 0 0 6px rgba(0,0,0,.6); }
+      .ldot { width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(11,11,12,.5); }
+      .pill { display: flex; align-items: center; gap: 12px; background: #fff; color: #0B0B0C; border-radius: 999px; padding: 9px 12px 9px 9px; font: 800 30px/1 var(--font-title); white-space: nowrap; box-shadow: 0 10px 26px rgba(0,0,0,.45); transform-origin: 50% 0; }
+      .pill .ic { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+      .pill .ic svg { width: 30px; height: 30px; }
+      .pill .walk { font: 900 26px/1 var(--font-title); background: #FFC400; color: #0B0B0C; border-radius: 999px; padding: 8px 14px; }
+      /* titles */
+      .t { position: absolute; left: 0; right: 0; text-align: center; visibility: hidden; }
+      #hook { top: 300px; direction: rtl; }
+      #hook .q { font: 900 76px/1.45 var(--font-title); color: #fff; text-shadow: 0 4px 22px rgba(0,0,0,.85); }
+      #hq2 { display: inline-block; margin-top: 10px; background: #FFC400; color: #0B0B0C; padding: 4px 30px 18px; border-radius: 18px; text-shadow: none; transform-origin: 50% 50%; }
+      #hchip { display: inline-block; margin-top: 30px; font: 800 38px/1 var(--font-title); background: #0B0B0Ccc; color: #FFC400; border: 3px solid #FFC400; padding: 12px 28px; border-radius: 999px; direction: ltr; }
+      .rtitle, .ctitle { position: absolute; left: 0; right: 0; top: 300px; text-align: center; visibility: hidden; direction: ltr; }
+      .crumb { font: 700 38px/1.2 var(--font-title); color: #F5F3EE; text-shadow: var(--cap-edge); }
+      .big { font: 900 92px/1.15 var(--font-title); color: #fff; text-shadow: 0 4px 22px rgba(0,0,0,.8); }
+      .ctitle .big { font-size: 64px; }
+      /* footage cards */
+      .foot { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: #0B0B0C; transform-origin: 50% 45%; }
+      .foot video, .foot .bgimg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 50%; }
+      .photo { position: absolute; left: 70px; right: 70px; top: 560px; height: 640px; border-radius: 36px; overflow: hidden; border: 6px solid #FFC400; box-shadow: 0 30px 70px rgba(0,0,0,.55); transform-origin: 50% 50%; }
+      .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+      .fgrad { position: absolute; inset: 0; background: linear-gradient(#0B0B0Cb8 0, #0B0B0C00 26%, #0B0B0C00 48%, #0B0B0Cee 82%); }
+      .flogo { position: absolute; left: 120px; top: 290px; background: #fff; border-radius: 30px; padding: 14px 20px; display: flex; align-items: center; gap: 18px; box-shadow: 0 16px 40px rgba(0,0,0,.45); visibility: hidden; }
+      .flogo b { display: block; font: 900 44px/1.1 var(--font-title); color: #0B0B0C; }
+      .flogo i { display: block; font: 700 28px/1.2 var(--font-title); font-style: normal; color: #6b675f; }
+      .subj { position: absolute; left: 120px; top: 1250px; display: flex; flex-direction: column; gap: 20px; direction: ltr; }
+      #ft-achraf .subj, #ft-top .subj { top: 1290px; }
+      .subj > div { display: flex; align-items: center; gap: 20px; font: 800 54px/1.1 var(--font-title); color: #F5F3EE; text-shadow: var(--cap-edge); visibility: hidden; }
+      .subj em { font: 900 34px/1 var(--font-title); font-style: normal; background: #FFC400; color: #0B0B0C; border-radius: 14px; padding: 10px 18px; text-shadow: none; }
+      .tpin { position: absolute; left: 540px; top: 960px; }
+      .tring { position: absolute; left: -46px; top: -20px; width: 92px; height: 40px; border-radius: 50%; border: 6px solid #E07020; box-shadow: 0 0 26px #E07020; }
+      .tbeam { position: absolute; left: -10px; top: -280px; width: 20px; height: 280px; border-radius: 10px; background: linear-gradient(#E0702000, #E07020); }
+      .credit2, #credit { position: absolute; left: 40px; bottom: 140px; font: 600 18px/1 var(--font-title); color: #fff; background: rgba(0,0,0,.5); padding: 5px 10px; border-radius: 6px; direction: ltr; }
+      /* finale + end */
+      #fin { top: 300px; direction: ltr; }
+      #fin .nm { font: 900 86px/1.15 var(--font-title); color: #fff; text-shadow: 0 4px 22px rgba(0,0,0,.85); }
+      #fin .chip { display: inline-block; margin-top: 18px; font: 800 40px/1 var(--font-title); background: #FFC400; color: #0B0B0C; padding: 14px 30px; border-radius: 999px; }
+      #dim { position: absolute; inset: 0; background: #0B0B0C; visibility: hidden; }
+      #igcard { position: absolute; left: 110px; right: 110px; top: 520px; background: #fff; border-radius: 48px; padding: 60px 40px 50px; text-align: center; box-shadow: 0 30px 70px rgba(0,0,0,.6); visibility: hidden; }
+      .zf { width: 180px; height: 180px; border-radius: 50%; background: #FFC400; color: #0B0B0C; font: 900 86px/180px var(--font-title); margin: 0 auto; box-shadow: 0 0 0 8px #fff, 0 0 0 15px #FFC400; direction: ltr; }
+      .igh { display: flex; align-items: center; justify-content: center; gap: 14px; font: 900 56px/1.2 var(--font-title); color: #0B0B0C; margin-top: 40px; direction: ltr; }
+      .igh svg { width: 56px; height: 56px; }
+      .igs { font: 700 32px/1.3 var(--font-title); color: #6b675f; margin-top: 10px; direction: ltr; }
+      .igb { margin: 40px auto 0; width: 460px; background: #0B0B0C; color: #FFC400; font: 900 48px/1 var(--font-title); border-radius: 24px; padding: 24px; direction: rtl; }
+      #dmline { top: 1330px; direction: rtl; font: 900 70px/1.4 var(--font-title); color: #fff; }
+      #dmline span { background: #FFC400; color: #0B0B0C; padding: 0 22px 10px; border-radius: 14px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46" data-width="1080" data-height="1920">
+      <div id="view" class="layer">
+        <div id="plane">
+{{LAYERS}}
+          <svg id="geo" width="1" height="1">
+{{SVG}}
+          </svg>
+{{PTS}}
+        </div>
+      </div>
+      <div id="mapShade" class="layer"></div>
+      <div id="fx" class="layer">
+{{FX}}
+{{LM}}
+      </div>
+      <div id="hook" class="t">
+        <div class="q"><div id="hq1">واش عارف بلي كنقري</div><span id="hq2">قريب ليك؟</span></div>
+        <div id="hchip">Arabe · Philo · Éducation islamique</div>
+      </div>
+{{RT}}
+{{CT}}
+      <div id="credit" data-layout-ignore>Imagery © Esri, Maxar · © OpenStreetMap</div>
+{{FOOT}}
+      <div id="fin" class="t"><div class="nm">Prof. Zakaria Faykhi</div><div class="chip">Mes centres à Casablanca</div></div>
+      <div id="dim"></div>
+      <div id="igcard">
+        <div class="zf">ZF</div>
+        <div class="igh"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="#0B0B0C"/></svg>@zakaria.faykhi</div>
+        <div class="igs">Prof. Arabe · Philo · Éducation islamique</div>
+        <div class="igb">تواصل معايا</div>
+      </div>
+      <div id="dmline" class="t">صيفط ليا <span>فالخاص</span></div>
+      <audio id="music" src="assets/media/music.wav" data-start="0" data-duration="46" data-track-index="5"></audio>
+    </div>
+    <script>
+      (function () {
+        const E = window.EDIT, FR = Math.round(E.DUR * E.FPS);
+        const proxy = { f: 0 };
+        const tl = gsap.timeline({ paused: true });
+        tl.to(proxy, { f: FR, duration: E.DUR, ease: "none", onUpdate: () => E.render(Math.min(FR - 1, Math.round(proxy.f)) / E.FPS) }, 0);
+        E.render(0);
+        window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

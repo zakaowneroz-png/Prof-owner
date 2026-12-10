@@ -1,0 +1,68 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.L{direction:ltr}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.logo{position:absolute;background:#fff;border-radius:30px;padding:14px;box-shadow:0 16px 40px rgba(0,0,0,.45);direction:ltr;display:flex;align-items:center;gap:18px}
+.logo img{display:block}
+.logo b{font:900 44px Alex;color:#0B0B0C;display:block}.logo i{font:700 28px Alex;color:#6b675f;font-style:normal;display:block}
+.subj{position:absolute;direction:ltr;display:flex;flex-direction:column;gap:18px}
+.s{display:flex;align-items:center;gap:18px;font:800 44px Alex;color:#F5F3EE}
+.s em{font-style:normal;font:900 30px Alex;background:#FFC400;color:#0B0B0C;border-radius:14px;padding:6px 16px}
+.s.dark{color:#0B0B0C}
+.beam{position:absolute;width:20px;border-radius:10px;transform:translateX(-50%)}
+.ring{position:absolute;width:130px;height:48px;border-radius:50%;transform:translate(-50%,-50%);border:6px solid #E6B840;box-shadow:0 0 30px #E6B840}
+.credit{position:absolute;bottom:250px;left:40px;font:600 18px Alex;color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:6px;direction:ltr}
+</style></head><body>
+<h1>المرحلة 2 · <span>ظهور كل مركز</span> — اختر واحدًا</h1>
+<div class="row">
+
+<!-- 1: band card -->
+<div class="opt"><div class="lab"><b>1</b><div>بطاقة الفيديو<small>الشعار فوق، فيديو الدرون في إطار أصفر، والمواد تحته</small></div></div>
+<div class="wrap"><div class="f">
+ <div class="green"></div>
+ <div class="logo" style="top:250px;left:50%;transform:translateX(-50%)"><img src="img/sc-logo.png" width="120"><div><b>Super Cours</b><i>Sidi Moumen</i></div></div>
+ <div class="card" style="top:470px;left:110px;right:110px;height:860px;background-image:url(img/scm-drone.jpg);background-position:50% 40%"></div>
+ <div class="subj" style="top:1380px;left:150px">
+  <div class="s"><em>1ère Bac</em>Arabe</div><div class="s"><em>2ème Bac</em>Philosophie</div><div class="s"><em>3ème AC</em>Arabe</div></div>
+</div></div>
+<p class="note">على نمط فيديوهاتك (الأخضر الغامق + الإطار الأصفر) · منظم وواضح</p></div>
+
+<!-- 2: full-screen drone -->
+<div class="opt"><div class="lab"><b>2</b><div>الدرون بكامل الشاشة<small>الفيديو يملأ الشاشة، والشعار والمواد فوقه</small></div></div>
+<div class="wrap"><div class="f">
+ <div class="bg" style="background-image:url(img/scm-drone2.jpg)"></div>
+ <div style="position:absolute;inset:0;background:linear-gradient(#0B0B0Cb0 0,#0B0B0C00 30%,#0B0B0C00 50%,#0B0B0Ce6 80%)"></div>
+ <div class="logo" style="top:290px;left:120px"><img src="img/sc-logo.png" width="110"><div><b>Super Cours</b><i>Sidi Moumen</i></div></div>
+ <div class="subj" style="top:1080px;left:120px">
+  <div class="s" style="text-shadow:var(--edge)"><em>1ère Bac</em>Arabe</div><div class="s" style="text-shadow:var(--edge)"><em>2ème Bac</em>Philosophie</div><div class="s" style="text-shadow:var(--edge)"><em>3ème AC</em>Arabe</div></div>
+</div></div>
+<p class="note">الأقوى بصريًا · المكان الحقيقي هو البطل</p></div>
+
+<!-- 3: split map + drone -->
+<div class="opt"><div class="lab"><b>3</b><div>نصف خريطة ونصف فيديو<small>فوق: الدرون · تحت: الخريطة مع عمود الضوء والمواد</small></div></div>
+<div class="wrap"><div class="f">
+ <div class="bg" style="background-image:url(img/scm-drone.jpg);bottom:auto;height:960px;background-position:50% 35%"></div>
+ <div style="position:absolute;top:960px;left:0;right:0;bottom:0;overflow:hidden;perspective:1200px"><div class="bg" style="background-image:url(img/scm-15.jpg);transform:rotateX(38deg) scale(1.9);transform-origin:50% 30%;filter:brightness(.8)"></div></div>
+ <div style="position:absolute;top:940px;left:0;right:0;height:40px;background:#FFC400"></div>
+ <div class="ring" style="left:540px;top:1260px"></div><div class="beam" style="left:540px;top:1060px;height:200px;background:linear-gradient(#E6B84000,#E6B840)"></div>
+ <div class="logo" style="top:810px;left:50%;transform:translateX(-50%)"><img src="img/sc-logo.png" width="100"><div><b>Super Cours</b><i>Sidi Moumen</i></div></div>
+ <div class="subj" style="top:1320px;left:150px;gap:12px">
+  <div class="s" style="text-shadow:var(--edge)"><em>1ère Bac</em>Arabe</div><div class="s" style="text-shadow:var(--edge)"><em>2ème Bac</em>Philosophie</div><div class="s" style="text-shadow:var(--edge)"><em>3ème AC</em>Arabe</div></div>
+ <div class="credit">Imagery © Esri, Maxar</div>
+</div></div>
+<p class="note">المشاهد يعرف «أين» و«كيف يبدو» في نفس اللحظة</p></div>
+
+<!-- 4: fiche on map -->
+<div class="opt"><div class="lab"><b>4</b><div>بطاقة تعريف فوق الخريطة<small>الخريطة تبقى، وتصعد بطاقة بيضاء فيها الصورة والمواد</small></div></div>
+<div class="wrap"><div class="f">
+ <div class="bg" style="background-image:url(img/scm-15.jpg);filter:brightness(.75)"></div>
+ <div class="ring" style="left:540px;top:600px"></div><div class="beam" style="left:540px;top:330px;height:270px;background:linear-gradient(#E6B84000,#E6B840)"></div>
+ <div style="position:absolute;top:700px;left:100px;right:100px;background:#F5F3EE;border-radius:44px;padding:36px;box-shadow:0 24px 60px rgba(0,0,0,.5);direction:ltr">
+  <div style="display:flex;align-items:center;gap:20px"><img src="img/sc-logo.png" width="110"><div><b style="font:900 48px Alex;color:#0B0B0C;display:block">Super Cours</b><i style="font:700 28px Alex;color:#6b675f;font-style:normal">Sidi Moumen · Casablanca</i></div></div>
+  <div style="height:420px;border-radius:28px;margin:28px 0;background:url(img/scm-drone.jpg) 50% 38%/cover"></div>
+  <div class="subj" style="position:static;gap:14px"><div class="s dark"><em>1ère Bac</em>Arabe</div><div class="s dark"><em>2ème Bac</em>Philosophie</div><div class="s dark"><em>3ème AC</em>Arabe</div></div>
+ </div>
+ <div class="credit">Imagery © Esri, Maxar</div>
+</div></div>
+<p class="note">مثل بطاقة جوجل ماب · مألوفة وسهلة القراءة</p></div>
+</div></body></html>
