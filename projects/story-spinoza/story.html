@@ -1,0 +1,109 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(alexandria-arabic-900-normal.woff2);font-weight:900;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+061F}
+@font-face{font-family:A;src:url(alexandria-arabic-800-normal.woff2);font-weight:800;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+061F}
+@font-face{font-family:A;src:url(alexandria-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00FF}
+@font-face{font-family:A;src:url(alexandria-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF}
+@font-face{font-family:P;src:url(ibm-plex-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:A,sans-serif;color:#0B0B0C;background:#F3F0E8}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+#paper{position:absolute;inset:0}
+.zf{position:absolute;width:84px;height:84px;border-radius:20px;background:#0B0B0C;display:grid;place-items:center;font:900 38px A;color:#FFC400;letter-spacing:-2px;direction:ltr}
+.chip{position:absolute;top:96px;left:70px;font:800 30px A;padding:12px 28px;border:2.5px solid #0B0B0C;border-radius:999px;background:rgba(243,240,232,.85)}
+#l1{position:absolute;top:200px;left:0;right:0;text-align:center;font:900 150px/1.2 A}
+#l2{position:absolute;top:735px;left:0;right:0;text-align:center;font:900 300px/1.2 A;color:#0B0B0C}
+#l2 span{display:inline-block;transform:rotate(-5deg);transform-origin:50% 0;text-shadow:14px 26px 22px rgba(60,40,20,.22)}
+#l3{position:absolute;top:1170px;left:0;right:0;text-align:center;font:900 112px/1.45 A;color:#2A2622}
+.hl{position:relative;display:inline-block;padding:0 26px;color:#0B0B0C;isolation:isolate}
+.hl::before{content:"";position:absolute;left:0;right:0;top:.2em;bottom:.06em;background:#FFC400;border-radius:14px;z-index:-1;transform:rotate(-1.2deg)}
+#q{position:absolute;top:1505px;left:120px;right:120px;text-align:center;font:700 40px/1.65 P;color:#5E5850}
+#q b{display:block;margin-top:10px;font:800 34px A;color:#0B0B0C}
+#sig{position:absolute;bottom:92px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:22px}
+#sig .zf{position:static}
+#sig span{font:800 36px A;direction:ltr;color:#0B0B0C}
+svg.layer{position:absolute;inset:0;width:1080px;height:1920px;overflow:visible}
+</style></head><body>
+
+<!-- paper with grain -->
+<svg id="paper" class="layer" viewBox="0 0 1080 1920">
+ <defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/>
+   <feColorMatrix values="0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .24  0 0 0 .55 0"/>
+  </filter>
+  <filter id="fib" x="0" y="0" width="100%" height="100%">
+   <feTurbulence type="fractalNoise" baseFrequency=".012 .06" numOctaves="2" seed="9"/>
+   <feColorMatrix values="0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .28  0 0 0 .18 0"/>
+  </filter>
+  <radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="60%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#3a2a18" stop-opacity=".16"/></radialGradient>
+ </defs>
+ <rect width="1080" height="1920" fill="#F3F0E8"/>
+ <rect width="1080" height="1920" filter="url(#fib)"/>
+ <rect width="1080" height="1920" filter="url(#grain)" opacity=".5"/>
+ <rect width="1080" height="1920" fill="url(#vig)"/>
+</svg>
+
+<div class="chip"><span class="ltr">2 BAC</span> · الفلسفة</div>
+
+<div id="l1">تعرف ماذا</div>
+<div id="l2"><span>تفعل</span></div>
+<div id="l3">لكن هل تعرف<br><span class="hl">لماذا؟</span></div>
+
+<div id="q">«يظنّ الناس أنهم أحرار لأنهم واعون بأفعالهم،<br>وجاهلون بالأسباب التي تدفعهم إليها.»<b>— سبينوزا</b></div>
+
+<div id="sig"><div class="zf">ZF</div><span>@zakaria.faykhi</span></div>
+
+<!-- puppet control + strings (on top of text) -->
+<svg class="layer" viewBox="0 0 1080 1920">
+ <defs>
+  <linearGradient id="woodH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A56C"/><stop offset=".45" stop-color="#B57940"/><stop offset="1" stop-color="#7A4922"/></linearGradient>
+  <linearGradient id="woodV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A4922"/><stop offset=".4" stop-color="#C38A50"/><stop offset=".6" stop-color="#B57940"/><stop offset="1" stop-color="#6E401C"/></linearGradient>
+  <filter id="sh" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="shs" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.4"/></filter>
+  <filter id="grainW"><feTurbulence type="fractalNoise" baseFrequency=".02 .5" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .14  0 0 0 0 .05  0 0 0 .5 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ </defs>
+
+ <!-- loose threads in corners, like the rope in the reference -->
+ <g fill="none" stroke-linecap="round">
+  <path d="M-20 300 C120 260 160 140 90 90 C30 50 -10 120 60 160 C140 210 220 120 200 -20" stroke="#000" stroke-opacity=".12" stroke-width="5" filter="url(#shs)" transform="translate(8 14)"/>
+  <path d="M-20 300 C120 260 160 140 90 90 C30 50 -10 120 60 160 C140 210 220 120 200 -20" stroke="#E9DFCC" stroke-width="3.2"/>
+  <path d="M1100 1640 C960 1650 900 1760 970 1810 C1030 1850 1070 1780 1010 1745 C930 1700 860 1800 900 1940" stroke="#000" stroke-opacity=".12" stroke-width="5" filter="url(#shs)" transform="translate(8 14)"/>
+  <path d="M1100 1640 C960 1650 900 1760 970 1810 C1030 1850 1070 1780 1010 1745 C930 1700 860 1800 900 1940" stroke="#E9DFCC" stroke-width="3.2"/>
+ </g>
+
+ <g id="strings" fill="none" stroke-linecap="round"></g>
+
+ <g transform="translate(0 215)">
+ <!-- control cross shadow -->
+ <g filter="url(#sh)" opacity=".35" transform="translate(16 26)">
+  <rect x="232" y="232" width="616" height="40" rx="20" fill="#3a2410"/>
+  <rect x="520" y="170" width="40" height="270" rx="20" fill="#3a2410"/>
+ </g>
+ <!-- control cross -->
+ <g transform="rotate(-5 540 252)">
+  <rect x="520" y="170" width="40" height="270" rx="20" fill="url(#woodV)"/>
+  <rect x="520" y="170" width="40" height="270" rx="20" filter="url(#grainW)" opacity=".7"/>
+  <rect x="232" y="232" width="616" height="40" rx="20" fill="url(#woodH)"/>
+  <rect x="232" y="232" width="616" height="40" rx="20" filter="url(#grainW)" opacity=".7"/>
+  <rect x="244" y="238" width="592" height="7" rx="3.5" fill="#fff" opacity=".22"/>
+  <circle cx="540" cy="252" r="10" fill="#5A3416"/><circle cx="537" cy="249" r="3.5" fill="#E8C08E" opacity=".7"/>
+ </g>
+ </g>
+</svg>
+
+<script>
+// string anchors: [x0,y0] on the cross  ->  [x1,y1] on the letters of «تفعل»
+const rot=(x,y)=>{const a=-5*Math.PI/180,cx=540,cy=252,dx=x-cx,dy=y-cy;return[cx+dx*Math.cos(a)-dy*Math.sin(a),215+cy+dx*Math.sin(a)+dy*Math.cos(a)]};
+const S=[[rot(250,252),[322,778]],[rot(400,252),[505,885]],[rot(540,430),[612,890]],[rot(690,252),[742,850]],[rot(830,252),[935,905]]];
+let h='';
+for(const[[a,b],[c,d]]of S){
+ const mx=(a+c)/2+4,my=(b+d)/2;
+ h+=`<path d="M${a} ${b} Q${mx} ${my} ${c} ${d}" stroke="#000" stroke-opacity=".16" stroke-width="4" filter="url(#shs)" transform="translate(10 18)"/>`;
+ h+=`<path d="M${a} ${b} Q${mx} ${my} ${c} ${d}" stroke="#2A2622" stroke-width="2.6"/>`;
+ h+=`<circle cx="${a}" cy="${b+1}" r="5" fill="#C9C2B3" stroke="#5A3416" stroke-width="2"/>`;
+ h+=`<circle cx="${c}" cy="${d}" r="6.5" fill="#2A2622"/>`;
+}
+document.getElementById('strings').innerHTML=h;
+</script>
+</body></html>
