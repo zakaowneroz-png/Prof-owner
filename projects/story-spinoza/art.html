@@ -1,0 +1,55 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(alexandria-arabic-900-normal.woff2);font-weight:900;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+061F,U+2026}
+@font-face{font-family:A;src:url(alexandria-arabic-800-normal.woff2);font-weight:800;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+061F,U+2026}
+@font-face{font-family:A;src:url(alexandria-arabic-600-normal.woff2);font-weight:600;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+061F,U+2026}
+@font-face{font-family:A;src:url(alexandria-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00FF}
+@font-face{font-family:A;src:url(alexandria-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00FF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:A,sans-serif;color:#F5F3EE;background:#000}
+.s{position:absolute;inset:0;display:none}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.sh{position:absolute;inset:0}
+.t{position:absolute;left:70px;right:70px;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.y{color:#FFC400}
+.l1{font:600 66px/1.5 A;color:#E9E4DA}
+.l2{font:900 104px/1.35 A}
+.chip{position:absolute;top:110px;right:70px;font:800 26px A;padding:9px 24px;border-radius:999px;border:2px solid rgba(245,243,238,.6);color:rgba(245,243,238,.85)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.sig{position:absolute;bottom:80px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;font:800 30px A;direction:ltr;color:rgba(245,243,238,.9)}
+.sig i{font-style:normal;width:64px;height:64px;border-radius:16px;background:#FFC400;color:#0B0B0C;display:grid;place-items:center;font:900 29px A;letter-spacing:-2px}
+.rule{display:block;width:120px;height:4px;background:#FFC400;margin:30px auto;border-radius:2px}
+</style></head><body>
+
+<!-- 1 desert / threads -->
+<section id="a1" class="s"><div class="bg" style="background-image:url(art/art1.jpg)"></div>
+ <div class="sh" style="background:linear-gradient(rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 72%,rgba(0,0,0,.6) 100%)"></div>
+ <div class="chip"><span class="ltr">2 BAC</span> · الفلسفة</div>
+ <div class="t" style="top:1370px"><div class="l1">تمشي إلى حيثُ تشاء…</div><div class="l2" style="font-size:84px">ولا تدري مَن <span class="y">شاءَ</span> لكَ<br>أن تشاء</div></div>
+ <div class="sig"><span>@zakaria.faykhi</span><i>ZF</i></div></section>
+
+<!-- 2 quill / guided hand -->
+<section id="a2" class="s"><div class="bg" style="background-image:url(art/art2.jpg)"></div>
+ <div class="sh" style="background:linear-gradient(rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 45%,rgba(0,0,0,0) 80%,rgba(0,0,0,.55) 100%)"></div>
+ <div class="chip"><span class="ltr">2 BAC</span> · الفلسفة</div>
+ <div class="t" style="top:300px"><div class="l2">تكتبُ بيدِك…</div><span class="rule"></span><div class="l2">فمَن <span class="y">يكتبُ</span><br>بيدِك؟</div></div>
+ <div class="sig"><span>@zakaria.faykhi</span><i>ZF</i></div></section>
+
+<!-- 3 boat / wind -->
+<section id="a3" class="s"><div class="bg" style="background-image:url(art/art3.jpg)"></div>
+ <div class="sh" style="background:linear-gradient(rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 25%,rgba(0,0,0,0) 65%,rgba(0,0,0,.65) 100%)"></div>
+ <div class="chip"><span class="ltr">2 BAC</span> · الفلسفة</div>
+ <div class="t" style="top:220px"><div class="l1">نعرفُ السفينةَ التي تحملُنا</div></div>
+ <div class="t" style="top:1400px"><div class="l2" style="font-size:92px">ونجهلُ <span class="y">الريحَ</span><br>التي تسوقُها</div></div>
+ <div class="sig"><span>@zakaria.faykhi</span><i>ZF</i></div></section>
+
+<!-- 4 doorway / shadow -->
+<section id="a4" class="s"><div class="bg" style="background-image:url(art/art4.jpg)"></div>
+ <div class="sh" style="background:linear-gradient(rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 70%,rgba(0,0,0,.55) 100%)"></div>
+ <div class="chip"><span class="ltr">2 BAC</span> · الفلسفة</div>
+ <div class="t" style="top:205px"><div class="l1" style="font-size:62px">في الضوءِ نرى الفعل…</div></div>
+ <div class="t" style="top:1440px"><div class="l2" style="font-size:96px">وفي <span class="y">الظلِّ</span><br>تسكنُ العِلّة</div></div>
+ <div class="sig"><span>@zakaria.faykhi</span><i>ZF</i></div></section>
+
+<script>const id=location.hash.slice(1)||'a1';document.getElementById(id).style.display='block';</script>
+</body></html>
