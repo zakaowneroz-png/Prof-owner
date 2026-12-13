@@ -16,6 +16,17 @@ Use the `zf-reel-editor` + `video-editor-skill` skills for every reel edit.
 
 Apply the reviewer's real findings yourself, then tell the user briefly what changed.
 
+## Edit pipeline automation
+
+| Stage | Command / what runs by itself |
+|---|---|
+| Intake + transcription | `bash kit/tools/intake.sh <Drive link or file> <project>` — disk check, download, proxy, 48k/16k audio, full transcript **without VAD**, every speech island transcribed alone, retake groups → `takes/takes-review.mp4`. Run it as soon as the user sends footage. |
+| `captions.js` edited | hook runs `kit/tools/check_captions.py` (one yellow word, timings, overlaps, Hindi digits, emoji, line length). Errors must be fixed before continuing. |
+| comp `index.html` / `edit.js` / `kit.js` edited | hook runs `kit/tools/check_edit.py --lint` (S() ids that don't exist, containers without on/off, display:none on animated items, scale() without ltr, dark title on green, hyperframes lint). |
+| A render / mux writes an mp4 | hook runs `kit/tools/verify.sh` (size, 30 fps, audio length = video length, −14 LUFS, peak ≤ −1.5, 15-frame contact sheet). Never send a video that fails it. |
+| Final render passed | run the **`publish-pack`** skill (cover, description, WhatsApp, 3 stories). |
+| Every user message | a reminder hook: new preferences go into the decisions log in `brand/frame.md`. |
+
 ## Agent Reach install (if missing in this session)
 
 ```bash
