@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الحجر المفكّر: 4 أساليب</title>
+<style>
+@font-face{font-family:Alexandria;font-weight:900;src:url(../../../brand/fonts/alexandria-arabic-900-normal.woff2)}
+@font-face{font-family:Alexandria;font-weight:800;src:url(../../../brand/fonts/alexandria-arabic-800-normal.woff2)}
+@font-face{font-family:AlexLat;font-weight:900;src:url(../../../brand/fonts/alexandria-latin-900-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(../../../brand/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0B0B0C;width:2280px;height:1160px;font-family:Plex;color:#F5F3EE;display:flex;flex-direction:column;align-items:center}
+h1{font-family:Alexandria;font-weight:900;font-size:46px;margin:28px 0 22px}
+h1 b{color:#FFC400}
+.row{display:flex;gap:24px;direction:ltr}
+.panel{position:relative;width:540px;height:960px;border-radius:18px;overflow:hidden;direction:rtl}
+.panel canvas{position:absolute;inset:0;width:540px;height:960px;display:block}
+.bg{position:absolute;inset:0}
+.num{position:absolute;top:18px;right:18px;width:64px;height:64px;border-radius:50%;background:#FFC400;color:#0B0B0C;font-family:AlexLat;font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center;z-index:5;direction:ltr}
+.name{position:absolute;bottom:0;left:0;right:0;padding:16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:Alexandria;font-weight:800;font-size:30px;z-index:5;text-align:center}
+.name small{display:block;font-family:Plex;font-weight:600;font-size:19px;color:#cfccc6;margin-top:4px}
+.bubble{position:absolute;z-index:4;font-family:Alexandria;font-weight:900;text-align:center;line-height:1.25}
+.bubble .y{color:#FFC400}
+.cap{position:absolute;left:0;right:0;top:575px;text-align:center;z-index:4;font-family:Plex;font-weight:600;font-size:34px;text-shadow:0 0 1.5px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.75)}
+.cap b{font-family:Alexandria;font-weight:900;font-size:52px;display:inline-block;padding:0 10px;background:linear-gradient(transparent 18%,#FFC400 18%,#FFC400 88%,transparent 88%);color:#0B0B0C;text-shadow:none}
+svg.over{position:absolute;inset:0;z-index:3}
+</style>
+</head>
+<body>
+<h1>اختر أسلوب <b>الحجر المفكّر</b></h1>
+<div class="row">
+  <!-- 1 clay -->
+  <div class="panel" id="p1">
+    <div class="bg" style="background:linear-gradient(#ffd9b8 0%,#ffeede 45%,#bfe3f0 100%)"></div>
+    <canvas id="c1"></canvas>
+    <div class="bubble" style="top:120px;left:60px;right:60px">
+      <div style="display:inline-block;background:#fff;color:#3a2a20;border-radius:60px;padding:22px 34px;font-size:40px;box-shadow:0 10px 0 rgba(0,0,0,.08)">أنا اللي <span style="color:#e08a00">بغيت</span><br>نطير</div>
+    </div>
+    <div class="num">1</div>
+    <div class="name">طين ناعم<small>دافئ ولطيف، مثل الرسوم المتحركة</small></div>
+  </div>
+  <!-- 2 ZF -->
+  <div class="panel" id="p2">
+    <div class="bg" style="background:radial-gradient(circle at 50% 40%,#144a35 0%,#0b0b0c 75%)"></div>
+    <canvas id="c2"></canvas>
+    <div class="bubble" style="top:110px;left:40px;right:40px;font-size:58px">أنا اللي <span class="y">بغيت</span><br>نطير</div>
+    <div class="cap" style="top:770px">واعي <b>بالحركة</b></div>
+    <div class="num">2</div>
+    <div class="name">هوية ZF<small>أخضر وأسود، ضوء أصفر على الحجر</small></div>
+  </div>
+  <!-- 3 cinematic -->
+  <div class="panel" id="p3">
+    <div class="bg" style="background:linear-gradient(#1c2a4a 0%,#6b3f5c 38%,#e0814a 66%,#f4c77a 78%,#2a1a14 78.2%,#140d0a 100%)"></div>
+    <svg class="over" viewBox="0 0 540 960" style="z-index:1">
+      <!-- rooftops + minaret silhouette -->
+      <path fill="#140d0a" d="M0 760 L0 720 L60 720 L60 700 L120 700 L120 735 L170 735 L170 690 L230 690 L230 728 L300 728 L300 640 L312 625 L324 640 L324 728 L360 728 L360 705 L430 705 L430 740 L480 740 L480 712 L540 712 L540 760 Z"/>
+      <rect x="296" y="610" width="32" height="20" fill="#140d0a"/>
+      <circle cx="312" cy="604" r="7" fill="#140d0a"/>
+    </svg>
+    <canvas id="c3" style="z-index:2"></canvas>
+    <div class="bubble" style="top:150px;left:30px;right:30px;font-size:44px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)">«أنا اللي <span class="y">بغيت</span> نطير»</div>
+    <div class="num">3</div>
+    <div class="name">سينمائي<small>غروب فوق سطوح المدينة، ضوء درامي</small></div>
+  </div>
+  <!-- 4 paper -->
+  <div class="panel" id="p4">
+    <div class="bg" style="background:#F5F3EE"></div>
+    <svg class="over" viewBox="0 0 540 960" style="z-index:1">
+      <path d="M40 900 Q 110 560 250 440" fill="none" stroke="#0B0B0C" stroke-width="4" stroke-dasharray="14 12" stroke-linecap="round"/>
+      <!-- simple ink hand -->
+      <g stroke="#0B0B0C" stroke-width="5" fill="#F5F3EE" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M-10 960 L40 880 Q55 860 75 868 L90 878"/>
+        <path d="M40 880 Q30 850 52 845 Q70 842 78 860"/>
+      </g>
+    </svg>
+    <canvas id="c4" style="z-index:2"></canvas>
+    <div class="bubble" style="top:120px;left:50px;right:50px">
+      <div style="display:inline-block;border:5px solid #0B0B0C;border-radius:50px;padding:20px 30px;color:#0B0B0C;font-size:42px;background:#fff">أنا اللي <span style="background:linear-gradient(transparent 20%,#FFC400 20%,#FFC400 90%,transparent 90%)">بغيت</span> نطير</div>
+    </div>
+    <div class="num">4</div>
+    <div class="name">ورق وحبر<small>بسيط، أبيض وأسود والأصفر فقط</small></div>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+function hash(x,y,z,seed){let h=Math.sin(x*127.1+y*311.7+z*74.7+seed*13.3)*43758.5453;return h-Math.floor(h);}
+function vnoise(x,y,z,seed){
+  const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi;
+  const u=t=>t*t*(3-2*t), a=u(xf),b=u(yf),c=u(zf);
+  let r=0;for(let dx=0;dx<2;dx++)for(let dy=0;dy<2;dy++)for(let dz=0;dz<2;dz++){
+    r+=hash(xi+dx,yi+dy,zi+dz,seed)*(dx?a:1-a)*(dy?b:1-b)*(dz?c:1-c);}
+  return r*2-1;
+}
+function rockGeo(detail, seed, amp){
+  const g = new THREE.IcosahedronGeometry(1, detail);
+  const p = g.attributes.position, v = new THREE.Vector3();
+  for(let i=0;i<p.count;i++){
+    v.fromBufferAttribute(p,i);
+    let n=0, f=1.3, a=1;
+    for(let o=0;o<5;o++){ n+=vnoise(v.x*f,v.y*f,v.z*f,seed+o)*a; f*=2.1; a*=.5; }
+    // flatten some facets: crisp chipped look
+    n = Math.max(n, -.35);
+    v.multiplyScalar(1+n*amp);
+    v.x*=1.3; v.y*=.82;
+    p.setXYZ(i,v.x,v.y,v.z);
+  }
+  g.computeVertexNormals();
+  return g;
+}
+
+function setup(id){
+  const c = document.getElementById(id);
+  const r = new THREE.WebGLRenderer({canvas:c, alpha:true, antialias:true, preserveDrawingBuffer:true});
+  r.setPixelRatio(2); r.setSize(540,960,false);
+  r.outputColorSpace = THREE.SRGBColorSpace;
+  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  const s = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(35, 540/960, .1, 100);
+  cam.position.set(0,0,12); cam.lookAt(0,0,0);
+  return {r,s,cam};
+}
+
+// 1 — clay
+{
+  const {r,s,cam} = setup('c1');
+  s.add(new THREE.HemisphereLight(0xfff1e0, 0x9fc6d6, 1.6));
+  const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(4,6,6); d.castShadow=true; s.add(d);
+  const rock = new THREE.Mesh(rockGeo(5,1.3,.16), new THREE.MeshStandardMaterial({color:0x9a8f86, roughness:1}));
+  rock.scale.setScalar(1.15); rock.position.set(.2,-.6,0); rock.rotation.set(.3,.6,.2); s.add(rock);
+  // eyes (cute)
+  const eyeM = new THREE.MeshStandardMaterial({color:0xffffff, roughness:.4});
+  const pupM = new THREE.MeshStandardMaterial({color:0x2a1d16, roughness:.3});
+  for(const x of [-.38,.38]){
+    const e = new THREE.Mesh(new THREE.SphereGeometry(.24,32,16), eyeM); e.position.set(.2+x,-.45,1.05); s.add(e);
+    const p = new THREE.Mesh(new THREE.SphereGeometry(.12,24,12), pupM); p.position.set(.2+x+.04,-.42,1.26); s.add(p);
+  }
+  // clouds
+  const cm = new THREE.MeshStandardMaterial({color:0xffffff, roughness:1});
+  const cloud=(x,y,k)=>{for(const [dx,dy,rr] of [[0,0,.6],[.6,.1,.45],[-.6,.05,.45],[.25,.35,.45]]){const m=new THREE.Mesh(new THREE.SphereGeometry(rr*k,32,16),cm);m.position.set(x+dx*k,y+dy*k,-3);s.add(m);}};
+  cloud(-2.6,-4.2,1.3); cloud(2.8,-3.2,1); cloud(2.6,2.2,.8);
+  // speed lines
+  const lm = new THREE.MeshStandardMaterial({color:0xffffff, roughness:1, transparent:true, opacity:.85});
+  for(const [y,len] of [[-1.1,1.4],[-.5,1.9],[.05,1.2]]){const l=new THREE.Mesh(new THREE.CapsuleGeometry(.05,len,4,8),lm);l.rotation.z=Math.PI/2+.5;l.position.set(-1.9,y-1,0);s.add(l);}
+  r.render(s,cam);
+}
+
+// 2 — ZF
+{
+  const {r,s,cam} = setup('c2');
+  s.add(new THREE.AmbientLight(0x2a4a3c, 1.2));
+  const key = new THREE.DirectionalLight(0xffc400, 5); key.position.set(-5,3,2); s.add(key);
+  const fill = new THREE.DirectionalLight(0x7fd1a8, 1.2); fill.position.set(5,-2,5); s.add(fill);
+  const rock = new THREE.Mesh(rockGeo(6,2.7,.22), new THREE.MeshStandardMaterial({color:0x55555a, roughness:.8, metalness:.05, flatShading:true}));
+  rock.scale.setScalar(1.0); rock.position.set(.2,-.3,0); rock.rotation.set(.5,1.1,.3); s.add(rock);
+  // yellow trajectory arc (tube)
+  const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(-3.2,-7,0), new THREE.Vector3(-2.4,-1.5,0), new THREE.Vector3(-1.1,-.6,0));
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve,64,.035,8), new THREE.MeshBasicMaterial({color:0xffc400, transparent:true, opacity:.8}));
+  s.add(tube);
+  r.render(s,cam);
+}
+
+// 3 — cinematic
+{
+  const {r,s,cam} = setup('c3');
+  s.add(new THREE.HemisphereLight(0x4a5a8a, 0x2a140c, .9));
+  const sun = new THREE.DirectionalLight(0xffa860, 6); sun.position.set(2,-1.5,-2); s.add(sun);
+  const rim = new THREE.DirectionalLight(0xffd9a0, 3); rim.position.set(-3,1,-4); s.add(rim);
+  const front = new THREE.DirectionalLight(0xc0a8a0, 2.4); front.position.set(0,2,8); s.add(front);
+  const rock = new THREE.Mesh(rockGeo(6,4.1,.26), new THREE.MeshStandardMaterial({color:0x8a7a6c, roughness:.95, flatShading:true}));
+  rock.scale.setScalar(.95); rock.position.set(.5,.4,0); rock.rotation.set(.2,2.1,.6); s.add(rock);
+  // motion streaks
+  for(let i=0;i<9;i++){
+    const len = 1.5+Math.random()*2.5;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(len,.025), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.25+Math.random()*.3}));
+    m.rotation.z = .55; m.position.set(-1.3-Math.random()*1.5+.5, -.8-i*.25+ .9, -.5); s.add(m);
+  }
+  r.render(s,cam);
+}
+
+// 4 — paper / ink (toon + outline)
+{
+  const {r,s,cam} = setup('c4');
+  s.add(new THREE.AmbientLight(0xffffff, 1.6));
+  const d = new THREE.DirectionalLight(0xffffff, 2.5); d.position.set(3,5,6); s.add(d);
+  const g = rockGeo(2,5.5,.3);
+  const ramp = new THREE.DataTexture(new Uint8Array([90,90,90,255, 170,170,170,255, 225,225,225,255]),3,1);
+  ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
+  const rock = new THREE.Mesh(g, new THREE.MeshToonMaterial({color:0xffffff, gradientMap:ramp}));
+  rock.scale.setScalar(.85); rock.position.set(.35,.6,0); rock.rotation.set(.4,.8,.2); s.add(rock);
+  const outline = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color:0x0b0b0c, side:THREE.BackSide}));
+  outline.scale.setScalar(.85*1.05); outline.position.copy(rock.position); outline.rotation.copy(rock.rotation); s.add(outline);
+  const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 20), new THREE.LineBasicMaterial({color:0x0b0b0c}));
+  edges.scale.copy(rock.scale); edges.position.copy(rock.position); edges.rotation.copy(rock.rotation); s.add(edges);
+  r.render(s,cam);
+}
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
