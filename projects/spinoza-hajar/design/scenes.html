@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الحجر المفكّر: المشاهد</title>
+<style>
+@font-face{font-family:Alexandria;font-weight:900;src:url(../../../brand/fonts/alexandria-arabic-900-normal.woff2)}
+@font-face{font-family:Alexandria;font-weight:800;src:url(../../../brand/fonts/alexandria-arabic-800-normal.woff2)}
+@font-face{font-family:AlexLat;font-weight:900;src:url(../../../brand/fonts/alexandria-latin-900-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(../../../brand/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Plex;color:#F5F3EE}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.layer{position:absolute;inset:0}
+canvas{position:absolute;inset:0;width:1080px;height:1920px}
+.sky{background:linear-gradient(#141d36 0%,#3b2a4e 26%,#7a3f55 44%,#d9764a 62%,#f3b46a 72%,#f7d38e 76%)}
+.sky.night{background:linear-gradient(#070a14 0%,#141b33 40%,#3a2a48 66%,#7a4650 76%)}
+.sun{position:absolute;width:420px;height:420px;border-radius:50%;left:330px;top:1210px;background:radial-gradient(circle,#fff3c4 0%,#ffcc70 30%,rgba(255,170,80,.35) 55%,transparent 70%)}
+.grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+.vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.65) 100%)}
+.bars{position:absolute;left:0;right:0;height:0}
+.t{position:absolute;left:60px;right:60px;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.9)}
+.big{font-family:Alexandria;font-weight:900;font-size:110px;line-height:1.2}
+.mid{font-family:Alexandria;font-weight:900;font-size:76px;line-height:1.3}
+.small{font-family:Plex;font-weight:600;font-size:46px;line-height:1.4;color:#efe6da}
+.y{color:#FFC400}
+.mark{display:inline-block;padding:0 16px;color:#0B0B0C;text-shadow:none;background:linear-gradient(transparent 16%,#FFC400 16%,#FFC400 90%,transparent 90%)}
+.cap{position:absolute;left:0;right:0;top:1500px;text-align:center;font-family:Plex;font-weight:600;font-size:64px;text-shadow:0 0 1.5px rgba(0,0,0,.95),0 1px 3px rgba(0,0,0,.75)}
+.cap b{font-family:Alexandria;font-weight:900;font-size:92px}
+.tag{position:absolute;bottom:40px;left:40px;font-family:AlexLat;font-weight:900;font-size:30px;color:rgba(255,255,255,.55);direction:ltr}
+.word{position:absolute;font-family:Alexandria;font-weight:900;font-size:62px;color:#FFE7A8;text-shadow:0 0 24px rgba(255,196,0,.55),0 2px 8px rgba(0,0,0,.7)}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const scene = +(new URLSearchParams(location.search).get('s') || 1);
+const st = document.getElementById('stage');
+const add = (html) => { st.insertAdjacentHTML('beforeend', html); };
+
+// ---------- shared pieces ----------
+const ROOFS = (fill='#120b09', y=1400) => `
+<svg class="layer" viewBox="0 0 1080 1920" preserveAspectRatio="none">
+  <path fill="${fill}" d="M0 1920 L0 ${y} L110 ${y} L110 ${y-40} L240 ${y-40} L240 ${y+20} L330 ${y+20} L330 ${y-70} L450 ${y-70} L450 ${y+5}
+   L560 ${y+5} L560 ${y-190} L578 ${y-215} L596 ${y-190} L596 ${y+5} L680 ${y+5} L680 ${y-30} L800 ${y-30} L800 ${y+30} L900 ${y+30} L900 ${y-10} L1080 ${y-10} L1080 1920 Z"/>
+  <rect x="550" y="${y-250}" width="56" height="36" fill="${fill}"/>
+  <circle cx="578" cy="${y-262}" r="12" fill="${fill}"/>
+  <!-- a few lit windows -->
+  <g fill="#ffb35a" opacity=".55">
+    <rect x="150" y="${y+60}" width="16" height="22"/><rect x="380" y="${y+40}" width="16" height="22"/>
+    <rect x="720" y="${y+80}" width="16" height="22"/><rect x="960" y="${y+50}" width="16" height="22"/>
+  </g>
+</svg>`;
+const FINISH = () => add(`<div class="vignette"></div><div class="grain"></div><div class="tag">@zakaria.faykhi</div>`);
+
+function hash(x,y,z,s){let h=Math.sin(x*127.1+y*311.7+z*74.7+s*13.3)*43758.5453;return h-Math.floor(h);}
+function vnoise(x,y,z,s){const xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=x-xi,yf=y-yi,zf=z-zi,u=t=>t*t*(3-2*t),a=u(xf),b=u(yf),c=u(zf);let r=0;for(let dx=0;dx<2;dx++)for(let dy=0;dy<2;dy++)for(let dz=0;dz<2;dz++)r+=hash(xi+dx,yi+dy,zi+dz,s)*(dx?a:1-a)*(dy?b:1-b)*(dz?c:1-c);return r*2-1;}
+function rockGeo(detail,seed,amp){const g=new THREE.IcosahedronGeometry(1,detail),p=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);let n=0,f=1.3,a=1;for(let o=0;o<5;o++){n+=vnoise(v.x*f,v.y*f,v.z*f,seed+o)*a;f*=2.1;a*=.5;}n=Math.max(n,-.35);v.multiplyScalar(1+n*amp);v.x*=1.3;v.y*=.82;p.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();return g;}
+
+function rock3D({x=0,y=0,scale=1,rot=[.2,2.1,.6],streaks=true,glow=false}={}){
+  add('<canvas id="c3d"></canvas>');
+  const c=document.getElementById('c3d');
+  const r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true,preserveDrawingBuffer:true});
+  r.setPixelRatio(1); r.setSize(1080,1920,false); r.outputColorSpace=THREE.SRGBColorSpace;
+  const s=new THREE.Scene(), cam=new THREE.PerspectiveCamera(35,1080/1920,.1,100); cam.position.set(0,0,12);
+  s.add(new THREE.HemisphereLight(0x4a5a8a,0x2a140c,.9));
+  const sun=new THREE.DirectionalLight(0xffa860,6); sun.position.set(1.5,-2.5,-2); s.add(sun);
+  const rim=new THREE.DirectionalLight(0xffd9a0,3); rim.position.set(-3,1,-4); s.add(rim);
+  const front=new THREE.DirectionalLight(0xc0a8a0,2.4); front.position.set(0,2,8); s.add(front);
+  if(glow){const k=new THREE.DirectionalLight(0xffc400,2.5);k.position.set(-4,3,3);s.add(k);}
+  const m=new THREE.Mesh(rockGeo(6,4.1,.26),new THREE.MeshStandardMaterial({color:0x8a7a6c,roughness:.95,flatShading:true}));
+  m.scale.setScalar(scale); m.position.set(x,y,0); m.rotation.set(...rot); s.add(m);
+  if(streaks){for(let i=0;i<10;i++){const len=1.6+((i*37)%10)/4;const q=new THREE.Mesh(new THREE.PlaneGeometry(len,.022),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.18+((i*13)%7)/20}));q.rotation.z=.55;q.position.set(x-1.6-((i*7)%5)/4,y-.9+i*.2-.4,-.5);s.add(q);}}
+  r.render(s,cam);
+}
+
+// ---------- scenes ----------
+const S = {
+  // 0 — hook
+  0(){
+    add(`<div class="layer sky night"></div>${ROOFS('#07060a',1450)}`);
+    // phone glow on a hand (silhouette)
+    add(`<svg class="layer" viewBox="0 0 1080 1920">
+      <defs><radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#bcd6ff" stop-opacity=".55"/><stop offset="1" stop-color="#bcd6ff" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="540" cy="1080" rx="430" ry="380" fill="url(#g)"/>
+      <rect x="380" y="800" width="320" height="600" rx="44" fill="#0c0e14" stroke="#2a2f3d" stroke-width="6"/>
+      <rect x="400" y="830" width="280" height="540" rx="28" fill="#dfe9ff"/>
+      <polygon points="515,1050 515,1150 600,1100" fill="#0c0e14"/>
+      <path d="M300 1920 L330 1500 Q345 1380 420 1360 L470 1350 Q520 1345 520 1300 L520 1120 Q522 1085 552 1085 Q582 1087 582 1120 L582 1330 L640 1330 Q700 1340 720 1420 L760 1920 Z" fill="#0a0708"/>
+    </svg>`);
+    add(`<div class="t big" style="top:230px">واش <span class="y">نتا</span> اللي<br>اختاريتي تفتح<br>هاد الفيديو؟</div>`);
+    add(`<div class="t mid" style="top:1560px"><span class="mark">متأكد؟</span></div>`);
+    FINISH();
+  },
+  // 1 — the thinking stone
+  1(){
+    add(`<div class="layer sky"></div><div class="sun"></div>${ROOFS()}`);
+    rock3D({x:.4,y:.9,scale:.95});
+    add(`<div class="t mid" style="top:250px;color:#fff">«أنا اللي <span class="y">بغيت</span> نطير»</div>`);
+    add(`<div class="cap">لو كان <b class="y">كيفكّر</b></div>`);
+    FINISH();
+  },
+  // 2 — the hand that threw it
+  2(){
+    add(`<div class="layer sky"></div><div class="sun"></div>${ROOFS()}`);
+    add(`<svg class="layer" viewBox="0 0 1080 1920">
+      <path d="M230 1420 Q 330 1050 700 900" fill="none" stroke="#FFC400" stroke-width="7" stroke-dasharray="22 18" stroke-linecap="round" opacity=".9"/>
+      <!-- open hand silhouette after the throw -->
+      <g fill="#0d0807" stroke="#ff9a4a" stroke-width="4" stroke-opacity=".8" transform="translate(40 1380) rotate(-18)">
+        <path d="M60 480 L40 230 Q36 190 70 180 L120 172 L118 60 Q118 30 145 30 Q170 30 172 60 L176 160 L182 30 Q184 0 212 0 Q240 2 238 32 L234 165 L250 50 Q254 22 280 26 Q305 30 302 58 L288 180 L310 100 Q318 76 342 84 Q364 92 356 118 L320 260 Q300 330 260 360 L240 480 Z"/>
+      </g>
+    </svg>`);
+    rock3D({x:.95,y:.75,scale:.6,streaks:false});
+    add(`<div class="t mid" style="top:200px">واعي <span class="y">بالحركة</span></div>`);
+    add(`<div class="t mid" style="top:330px">جاهل <span class="mark">باليد</span></div>`);
+    FINISH();
+  },
+  // 3 — Spinoza: we are this stone
+  3(){
+    add(`<div class="layer sky"></div><div class="sun"></div>${ROOFS()}`);
+    // a person on the rooftop, small stone echo above
+    add(`<svg class="layer" viewBox="0 0 1080 1920">
+      <g fill="#0d0807">
+        <circle cx="300" cy="1190" r="38"/>
+        <path d="M262 1240 Q300 1222 338 1240 L352 1340 L332 1340 L326 1400 L274 1400 L268 1340 L248 1340 Z"/>
+      </g>
+    </svg>`);
+    rock3D({x:-1.3,y:.15,scale:.32,streaks:false});
+    add(`<div class="t" style="top:200px"><div class="small" style="letter-spacing:2px">سبينوزا · 1632–1677</div>
+      <div class="mid" style="margin-top:24px">«كنعرفو <span class="y">أشنو</span> كنديرو<br>وما كنعرفوش <span class="mark">علاش</span>»</div></div>`);
+    add(`<div class="cap" style="top:1560px">حنا بحال <b class="y">الحجر</b></div>`);
+    FINISH();
+  },
+  // 4 — invisible strings
+  4(){
+    add(`<div class="layer sky"></div><div class="sun"></div>${ROOFS()}`);
+    const P = {x:540, y:1250};
+    const words = [['العطش',140,430],['العادة',700,360],['التربية',120,760],['الإعلان',720,700]];
+    let lines = '';
+    for(const [w,x,y] of words){
+      const cx = x+130, cy = y+60;
+      lines += `<path d="M${cx} ${cy+40} Q ${(cx+P.x)/2+ (cx<540?-60:60)} ${(cy+P.y)/2} ${P.x+(cx<540?-30:30)} ${P.y-60}" stroke="#FFE7A8" stroke-width="3" fill="none" opacity=".85" filter="url(#glow)"/>`;
+    }
+    add(`<svg class="layer" viewBox="0 0 1080 1920">
+      <defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+      ${lines}
+      <g fill="#0d0807">
+        <circle cx="540" cy="1150" r="44"/>
+        <path d="M496 1206 Q540 1186 584 1206 L600 1320 L578 1320 L572 1395 L508 1395 L502 1320 L480 1320 Z"/>
+        <path d="M584 1215 L660 1150 L672 1162 L600 1240 Z"/>
+        <rect x="662" y="1105" width="34" height="52" rx="4" fill="#0d0807" stroke="#9fd0ff" stroke-width="3" opacity=".95"/>
+      </g>
+    </svg>`);
+    for(const [w,x,y] of words) add(`<div class="word" style="left:${x}px;top:${y}px">${w}</div>`);
+    add(`<div class="t mid" style="top:170px">خيوط <span class="y">ما كنشوفوهاش</span></div>`);
+    FINISH();
+  },
+  // 5 — the illusion of freedom
+  5(){
+    add(`<div class="layer sky night"></div>${ROOFS('#07060a',1450)}`);
+    add(`<svg class="layer" viewBox="0 0 1080 1920">
+      <g stroke="#FFE7A8" stroke-width="3" opacity=".6" fill="none">
+        <path d="M540 1180 L520 600"/><path d="M540 1180 L300 650"/><path d="M540 1180 L780 640"/>
+      </g>
+      <g fill="#07060a"><circle cx="540" cy="1200" r="44"/>
+        <path d="M496 1256 Q540 1236 584 1256 L600 1370 L578 1370 L572 1445 L508 1445 L502 1370 L480 1370 Z"/>
+        <path d="M496 1262 L410 1170 L424 1158 L505 1240Z"/><path d="M584 1262 L670 1170 L656 1158 L575 1240Z"/></g>
+    </svg>`);
+    add(`<div class="t" style="top:300px"><div class="big"><span class="mark">وهم</span></div><div class="big" style="margin-top:10px">الحرية</div></div>`);
+    FINISH();
+  },
+  // 6 — closing question
+  6(){
+    add(`<div class="layer sky"></div><div class="sun"></div>${ROOFS()}`);
+    rock3D({x:0,y:-.3,scale:.75,streaks:false,glow:true,rot:[.9,1.4,.2]});
+    add(`<div class="t mid" style="top:260px">واش كاين شي فعل ديالك<br>كتعرف <span class="mark">السبب</span> ديالو مزيان؟</div>`);
+    add(`<div class="t small" style="top:1600px">كتبو فالتعليقات · <span class="y">احفظ وتابع</span></div>`);
+    FINISH();
+  },
+};
+(S[scene]||S[1])();
+await document.fonts.ready;
+document.body.dataset.ready='1';
+</script>
+</body>
+</html>
