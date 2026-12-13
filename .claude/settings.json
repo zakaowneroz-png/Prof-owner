@@ -1,17 +1,10 @@
 {
   "enabledPlugins": {
     "claude-code-setup@anthropic-plugin-directory": true,
-    "ponytail@ponytail": true,
     "unslop@heydamir": true,
     "egm@egm": true
   },
   "extraKnownMarketplaces": {
-    "ponytail": {
-      "source": {
-        "source": "github",
-        "repo": "DietrichGebert/ponytail"
-      }
-    },
     "heydamir": {
       "source": {
         "source": "github",
