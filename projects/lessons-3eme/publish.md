@@ -44,6 +44,7 @@
 
 ## الملفات
 - الفيديو للنشر: `renders/lessons-3eme-v2-fast7-1080p.mp4` (1080p، 16 Mbps، مسرّع بـ 7%، 47.9 ثانية)
+- النسخة 4K (مسرّعة بـ 7%): `renders/lessons-3eme-v2-fast7-4k.mp4` (45 Mbps) — ونسخة 4K خفيفة للإرسال: `renders/lessons-3eme-v2-fast7-4k-share.mp4` (13.5 Mbps، 80 ميغا)
 - النسخة العادية (بلا تسريع): `renders/lessons-3eme-v1-1080p.mp4`
 - الغلاف: `renders/lessons-3eme-cover-1080.jpg`
 - الستوريات: `renders/story-1.png`، `renders/story-2.png`، `renders/story-3.png`
