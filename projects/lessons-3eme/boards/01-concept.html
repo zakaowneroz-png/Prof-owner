@@ -1,0 +1,94 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.y{color:var(--y)}
+.chips{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;gap:16px}
+.chip.lv{background:var(--y);color:var(--ink)}
+.chip.sb{border:3px solid var(--paper);color:var(--paper);background:rgba(11,11,12,.45)}
+/* 1: exam sheet */
+.sheet{position:absolute;left:80px;right:80px;top:1230px;height:760px;background:var(--paper);border-radius:26px 26px 0 0;color:var(--ink);padding:34px 44px;box-shadow:0 -14px 40px rgba(0,0,0,.45)}
+.sheet .hd{display:flex;justify-content:space-between;align-items:center;font:900 40px Alex;border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:18px}
+.sheet .hd small{font:700 26px Plex;color:#555}
+.sec{display:flex;justify-content:space-between;align-items:center;font:800 36px Alex;padding:16px 0;border-bottom:2px dashed #cfcac0}
+.sec .pt{font:900 30px Alex;border:3px solid var(--ink);border-radius:12px;padding:2px 14px}
+.sec.on .nm{background:linear-gradient(transparent 18%,var(--y) 18%,var(--y) 88%,transparent 88%);padding:0 10px}
+.sub{font:600 27px Plex;color:#444;padding:10px 0 4px;line-height:1.6}
+.tick{display:inline-block;width:30px;height:30px;border-radius:8px;background:var(--y);margin-left:10px;vertical-align:middle;position:relative}
+.tick::after{content:"";position:absolute;left:8px;top:3px;width:9px;height:17px;border:solid var(--ink);border-width:0 5px 5px 0;transform:rotate(45deg)}
+/* 2: glass checklist */
+.glass{position:absolute;background:rgba(11,11,12,.74);backdrop-filter:blur(14px);border-radius:32px;border:2px solid rgba(245,243,238,.14)}
+.ck{display:flex;align-items:center;gap:18px;font:800 38px Alex;margin:16px 0}
+.ck i{width:46px;height:46px;border-radius:12px;border:4px solid var(--paper);flex:none;position:relative}
+.ck.d i{background:var(--y);border-color:var(--y)}
+.ck.d i::after{content:"";position:absolute;left:12px;top:3px;width:12px;height:24px;border:solid var(--ink);border-width:0 6px 6px 0;transform:rotate(45deg)}
+.ck.d span{color:var(--t2)}
+.ck.now span{color:var(--paper)}
+.cnt{font:900 70px Alex}
+/* 3: notebook */
+.nb{position:absolute;left:60px;right:60px;top:1210px;height:780px;border-radius:24px;background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 69px,#d9d5cc 69px 70px);color:var(--ink);padding:24px 50px 0 40px;box-shadow:0 -14px 40px rgba(0,0,0,.45)}
+.nb::after{content:"";position:absolute;top:0;bottom:0;right:70px;width:3px;background:#e3a6a0}
+.nb h3{font:900 46px Alex;height:70px;line-height:70px;padding-right:40px}
+.nb p{font:700 36px Plex;height:70px;line-height:70px;padding-right:40px}
+.nb .hl{font:800 36px Alex}
+/* 4: behind word + pills */
+.behind{position:absolute;left:0;right:0;top:200px;text-align:center;font:900 150px Alex;line-height:1;color:var(--y);opacity:.95}
+.behind small{display:block;font:900 70px Alex;color:var(--paper);margin-top:10px}
+.cut{position:absolute;inset:0;background-size:cover;background-position:center;-webkit-mask:linear-gradient(transparent 0 330px,#000 330px)}
+.pills{position:absolute;left:60px;right:60px;top:1330px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+.pills span{padding:16px 30px;border-radius:999px;font:800 36px Alex;background:rgba(11,11,12,.72);border:3px solid var(--paper);color:var(--paper)}
+.pills span.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+</style></head><body>
+<h1>المرحلة 1: <span>الفكرة الكبرى</span> لريل «دروس المحلي — الثالثة إعدادي»</h1>
+<div class="row">
+
+<div class="opt"><div class="lab"><b>1</b><div>«ورقة الامتحان المحلي»<small>الورقة كتطلع قدامك، وكل جزء كيتعلّم ملي كتقولو</small></div></div>
+<div class="wrap"><div class="f">
+ <div class="foot" style="background-image:url(img/fr16.jpg)"></div>
+ <div class="chips"><span class="chip lv">الثالثة إعدادي</span><span class="chip sb">اللغة العربية</span></div>
+ <div class="sheet">
+  <div class="hd"><span>الامتحان المحلي</span><small>مادة اللغة العربية</small></div>
+  <div class="sec"><span class="nm">النصوص القرائية</span></div>
+  <div class="sec on"><span class="nm">الدرس اللغوي</span><span class="pt">6 نقط</span></div>
+  <div class="sub"><span class="tick"></span>اسم الفاعل وصيغ المبالغة<br><span class="tick"></span>اسم المفعول وعمله<br>اسم الزمان والمكان …</div>
+  <div class="sec"><span class="nm">التعبير والإنشاء</span></div>
+ </div>
+</div></div>
+<div class="note">ورقة تشبه ورقة الامتحان (بحال فيديو الفلسفة) كتطلع فوق الطبلة، ما كتغطيش الوجه. فكل جزء، الدروس كيتزادو واحد بواحد مع علامة صفرا.</div></div>
+
+<div class="opt"><div class="lab"><b>2</b><div>«لائحة المراجعة»<small>بطاقة زجاجية فيها مربعات كيتعمرو</small></div></div>
+<div class="wrap"><div class="f">
+ <div class="foot" style="background-image:url(img/fr16.jpg)"></div>
+ <div class="chips"><span class="chip lv">الثالثة إعدادي</span><span class="chip sb">الامتحان المحلي</span></div>
+ <div class="glass" style="left:90px;right:90px;top:1240px;height:600px;padding:36px 44px">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><span style="font:900 44px Alex">الدرس اللغوي</span><span class="cnt ltr"><span class="y">2</span>/6</span></div>
+  <div class="ck d"><i></i><span>اسم الفاعل وصيغ المبالغة</span></div>
+  <div class="ck d"><i></i><span>اسم المفعول وعمله</span></div>
+  <div class="ck now"><i></i><span>اسم الزمان والمكان</span></div>
+  <div class="ck now"><i></i><span>اسم الآلة</span></div>
+ </div>
+</div></div>
+<div class="note">بحال لائحة المهام ديال المراجعة: التلميذ كيحس بلي غادي يكمل اللائحة. العدّاد «2/6» كيطلع مع كل درس.</div></div>
+
+<div class="opt"><div class="lab"><b>3</b><div>«الدفتر وقلم الفلوري»<small>صفحة دفتر، والأصفر كيدوز على كل درس</small></div></div>
+<div class="wrap"><div class="f">
+ <div class="foot" style="background-image:url(img/fr30.jpg)"></div>
+ <div class="chips"><span class="chip lv">الثالثة إعدادي</span><span class="chip sb">اللغة العربية</span></div>
+ <div class="nb">
+  <h3>التعبير والإنشاء</h3>
+  <p><span class="hl">مهارة السرد</span></p>
+  <p><span class="hl">مهارة الوصف</span></p>
+  <p>وصف الشخص والأمكنة</p>
+  <p>مهارة التعقيب والتعليل</p>
+ </div>
+</div></div>
+<div class="note">قريبة من دفتر التلميذ: سطور الدفتر، وقلم الفلوري الأصفر (العنصر ديال الهوية) كيرسم على كل درس ملي كتقولو.</div></div>
+
+<div class="opt"><div class="lab"><b>4</b><div>«العنوان من وراك + الشارات»<small>اسم الجزء ضخم من وراك، والدروس شارات تحت</small></div></div>
+<div class="wrap"><div class="f">
+ <div class="foot" style="background-image:url(img/fr39.jpg)"></div>
+ <div class="chips"><span class="chip lv">الثالثة إعدادي</span><span class="chip sb">الامتحان المحلي</span></div>
+ <div class="behind">النصوص<small>القرائية</small></div>
+ <div class="pills"><span class="on">مجال القيم الإسلامية</span><span class="on">القيم الإنسانية والوطنية</span><span>المجال الحضاري</span></div>
+</div></div>
+<div class="note">اسم الجزء (الدرس اللغوي، التعبير والإنشاء، النصوص القرائية) كيطلع ضخم من ورا راسك، والدروس كيطلعو شارات قدام الطبلة. فالفيديو، الكلمة كتبان من ورا الراس والكتاف بالقصّ.</div></div>
+
+</div></body></html>
