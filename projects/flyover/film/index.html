@@ -134,14 +134,14 @@ function pieceState(l, i, t) {
     z = (60 + 20 * hsh) * e; phi = 30 * e;
     if (n === 0 || n === 6) { const f = ss(1.35, 2.7, t); z = mix(z, 200, f); phi = mix(phi, 54, f); xo = (n === 0 ? -1 : 1) * 320 * f; }
   } else if (l.kind === 'post') {
-    const r = +l.id[4], c = +l.id[5];
+    const r = l.r, c = l.c;
     if (r === 0) { const e = ss(1.0 + 0.08 * c, 1.95, t); z = (100 + 30 * hsh) * e; phi = 46 * e; }
     else {
       const e = ss(1150, 650, rel); z = (20 + 20 * hsh) * e; phi = 10 * e;
-      if (l.id === 'post22') { z = 22 * e + 90 * ss(5.45, 6.3, t); phi = mix(10 * e, 30, ss(5.45, 6.3, t)); }
+      if (l.testimonial) { z = 22 * e + 90 * ss(5.45, 6.3, t); phi = mix(10 * e, 30, ss(5.45, 6.3, t)); }
     }
   }
-  return { cx: cx + xo * k, cy, w: l.w + 56, h: l.h + 56, z: z * k, phi: phi * k * DEG, rot: 0, edge: l.id === 'post22' ? 34 : 0 };
+  return { cx: cx + xo * k, cy, w: l.w + 56, h: l.h + 56, z: z * k, phi: phi * k * DEG, rot: 0, edge: l.testimonial ? 34 : 0 };
 }
 // tiles
 const TILE_START = [[575, 110], [611, 110], [647, 110], [683, 110]];

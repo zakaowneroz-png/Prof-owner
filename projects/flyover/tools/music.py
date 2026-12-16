@@ -7,14 +7,15 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../../kit/tools')
 import numpy as np
 from score2 import SR, rng, lp, hp, reverb, place, midi, pluck, kick, hat, pad, bass, write
 
-DUR = 15.0
+TS = float(os.environ.get('TS', '0.85'))     # timeline scale of the film
+DUR = round(14.5 * TS, 3)
 N = int(DUR * SR); out = np.zeros(N + SR); x_all = np.arange(N + SR) / SR
-BPM = 96; beat = 60 / BPM; bar = beat * 4
+BPM = 96 / TS; beat = 60 / BPM; bar = beat * 4
 CH = [[57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65], [52, 55, 59, 64]]   # Am7 Fmaj7 G7sus Em7 (bright, light)
 
 # glide bed 0 .. 8.6
 bed = np.zeros_like(out); t, i = 0.0, 0
-while t < 8.6:
+while t < 8.6 * TS:
     ch = CH[i % 4]
     place(bed, t, pad(ch, bar + 0.8), 0.20)
     place(bed, t, bass(ch[0] - 24, bar * 0.9), 0.38 if t > 1.2 else 0.0)
@@ -28,9 +29,9 @@ while t < 8.6:
     t += bar; i += 1
 # filter opening over the flight: 3 bands crossfaded
 lo, mid = lp(bed, 1400), lp(bed, 4200)
-k = np.clip(x_all / 8.0, 0, 1)
+k = np.clip(x_all / (8.0 * TS), 0, 1)
 bed = lo * (1 - k) + mid * k
-bed *= np.clip((8.75 - x_all) / 0.3, 0, 1) * np.minimum(1, x_all / 0.5)   # duck out into the rise
+bed *= np.clip((8.75 * TS - x_all) / 0.3, 0, 1) * np.minimum(1, x_all / 0.5)   # duck out into the rise
 out += bed
 
 def noise(n): return rng.standard_normal(n)
@@ -52,16 +53,16 @@ def hit(t0):
     air = lp(hp(noise(n), 3000), 11000) * np.exp(-x * 2.2) * 0.12
     place(out, t0, boom * 0.9 + click + air, 1.0)
 
-riser(7.6, 8.66, 0.20)
-whoosh(8.66, 0.9, 0.42)
-whoosh(9.80, 0.55, 0.38, 3500)
-place(out, 9.72, kick(1.0)[: int(0.05 * SR)] * 0, 0)        # (silence gap before the hit kept clean)
-hit(9.97)
+riser(7.6 * TS, 8.66 * TS, 0.20)
+whoosh(8.66 * TS, 0.8, 0.42)
+whoosh(9.80 * TS, 0.5, 0.38, 3500)
+HIT = 9.97 * TS
+hit(HIT)
 # title card: resolved chord + three sparse plucks, all fading by 15 s
-place(out, 9.97, pad([48, 55, 60, 64, 67], 5.2), 0.30)
-place(out, 9.97, bass(36, 3.5), 0.45)
+place(out, HIT, pad([48, 55, 60, 64, 67], DUR - HIT), 0.30)
+place(out, HIT, bass(36, 3.0), 0.45)
 for j, (dt, m) in enumerate([(0.15, 76), (0.39, 79), (0.63, 84), (1.6, 72), (2.6, 74)]):
-    place(out, 9.97 + dt, pluck(m, 1.6, 4000), 0.18)
+    place(out, HIT + dt, pluck(m, 1.6, 4000), 0.18)
 
 out = reverb(out, 1.6, 0.2)[:N]
 out *= np.clip((DUR - np.arange(N) / SR) / 1.2, 0, 1)
