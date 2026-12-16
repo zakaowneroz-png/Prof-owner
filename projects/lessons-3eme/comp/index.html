@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-resolution="portrait">
+<html lang="ar" dir="rtl" data-resolution="portrait" data-composition-variables='[{"id":"motion","type":"string","label":"Motion preset","default":"chain"}]'>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
@@ -27,7 +27,7 @@
       .hdr { position: absolute; top: 40px; right: 46px; left: 46px; height: 146px; border-bottom: 3px solid var(--ink); }
       .hdr .t { position: absolute; top: 0; right: 0; font: 900 54px/1.25 var(--font-title); }
       .hdr .s { position: absolute; top: 90px; right: 14px; font: 600 34px/1 var(--font-caption); color: #57544E; }
-      .sec { position: absolute; top: 206px; right: 46px; left: 46px; }
+      .sec { position: absolute; top: 206px; right: 46px; left: 46px; clip-path: inset(-14px -46px -2000px -46px); }
       .sec h3 { display: flex; align-items: center; gap: 20px; font: 900 50px/1.3 var(--font-title); margin-bottom: 16px; white-space: nowrap; }
       .ltr { direction: ltr; unicode-bidi: isolate; }
       .pts { font: 800 34px/1 var(--font-title); padding: 12px 22px; border-radius: 999px; background: var(--ink); color: var(--accent); white-space: nowrap; }
@@ -76,27 +76,27 @@
         </div>
 
         <div id="s1" class="el sec">
-          <h3><span class="mkw"><i id="s1Mk" class="mk"></i><span>الدرس اللغوي</span></span><span id="s1pts" class="pts"><span class="ltr">6</span> نقط</span></h3>
-          <div class="rw"><span class="box"><span id="s1r1ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r1tx" class="tx">اسم الفاعل وصيغ المبالغة</span></div>
-          <div class="rw"><span class="box"><span id="s1r2ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r2tx" class="tx">اسم المفعول وعمله</span></div>
-          <div class="rw"><span class="box"><span id="s1r3ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r3tx" class="tx">اسم الزمان والمكان</span></div>
-          <div class="rw"><span class="box"><span id="s1r4ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r4tx" class="tx">اسم الآلة</span></div>
-          <div class="rw"><span class="box"><span id="s1r5ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r5tx" class="tx">الإعلال والإبدال</span></div>
-          <div class="rw"><span class="box"><span id="s1r6ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r6tx" class="tx">التصغير والنسبة</span></div>
+          <h3 id="s1h"><span class="mkw"><i id="s1Mk" class="mk"></i><span>الدرس اللغوي</span></span><span id="s1pts" class="pts"><span class="ltr">6</span> نقط</span></h3>
+          <div id="s1r1" class="rw"><span class="box"><span id="s1r1ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r1tx" class="tx">اسم الفاعل وصيغ المبالغة</span></div>
+          <div id="s1r2" class="rw"><span class="box"><span id="s1r2ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r2tx" class="tx">اسم المفعول وعمله</span></div>
+          <div id="s1r3" class="rw"><span class="box"><span id="s1r3ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r3tx" class="tx">اسم الزمان والمكان</span></div>
+          <div id="s1r4" class="rw"><span class="box"><span id="s1r4ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r4tx" class="tx">اسم الآلة</span></div>
+          <div id="s1r5" class="rw"><span class="box"><span id="s1r5ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r5tx" class="tx">الإعلال والإبدال</span></div>
+          <div id="s1r6" class="rw"><span class="box"><span id="s1r6ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s1r6tx" class="tx">التصغير والنسبة</span></div>
         </div>
 
         <div id="s2" class="el sec">
-          <h3><span class="mkw"><i id="s2Mk" class="mk"></i><span>التعبير والإنشاء</span></span></h3>
-          <div class="rw"><span class="box"><span id="s2r1ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s2r1tx" class="tx">مهارة السرد والوصف</span></div>
-          <div class="rw"><span class="box"><span id="s2r2ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s2r2tx" class="tx">وصف الشخص والأمكنة</span></div>
-          <div class="rw"><span class="box"><span id="s2r3ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s2r3tx" class="tx">مهارة التعقيب والتعليل</span></div>
+          <h3 id="s2h"><span class="mkw"><i id="s2Mk" class="mk"></i><span>التعبير والإنشاء</span></span></h3>
+          <div id="s2r1" class="rw"><span class="box"><span id="s2r1ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s2r1tx" class="tx">مهارة السرد والوصف</span></div>
+          <div id="s2r2" class="rw"><span class="box"><span id="s2r2ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s2r2tx" class="tx">وصف الشخص والأمكنة</span></div>
+          <div id="s2r3" class="rw"><span class="box"><span id="s2r3ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s2r3tx" class="tx">مهارة التعقيب والتعليل</span></div>
         </div>
 
         <div id="s3" class="el sec">
-          <h3><span class="mkw"><i id="s3Mk" class="mk"></i><span>النصوص القرائية</span></span></h3>
-          <div class="rw"><span class="box"><span id="s3r1ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s3r1tx" class="tx">مجال القيم الإسلامية</span></div>
-          <div class="rw"><span class="box"><span id="s3r2ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s3r2tx" class="tx">القيم الإنسانية والوطنية</span></div>
-          <div class="rw"><span class="box"><span id="s3r3ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s3r3tx" class="tx">المجال الحضاري</span></div>
+          <h3 id="s3h"><span class="mkw"><i id="s3Mk" class="mk"></i><span>النصوص القرائية</span></span></h3>
+          <div id="s3r1" class="rw"><span class="box"><span id="s3r1ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s3r1tx" class="tx">مجال القيم الإسلامية</span></div>
+          <div id="s3r2" class="rw"><span class="box"><span id="s3r2ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s3r2tx" class="tx">القيم الإنسانية والوطنية</span></div>
+          <div id="s3r3" class="rw"><span class="box"><span id="s3r3ck" class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span></span><span id="s3r3tx" class="tx">المجال الحضاري</span></div>
         </div>
       </div>
 
@@ -114,6 +114,8 @@
       const FACES = ['900 128px "Alexandria"', '800 44px "Alexandria"', '600 40px "Alexandria"', '700 66px "Plex Arabic"', '600 30px "Plex Arabic"'];
       Promise.all(FACES.map((f) => document.fonts.load(f, "الامتحان المحلي AB"))).then(() => document.fonts.ready).then(() => {
         const E = window.EDIT;
+        { let v = {}; try { v = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {}; } catch (e) {}
+          E.setMotion(location.hash.slice(1) || v.motion || "chain"); }
         const word = (w) => { const k = w.startsWith("**"), s = w.startsWith("*"); w = w.replace(/^\*+/, "");
           return s ? `<span class="w s${k ? " k" : ""}"><i class="mk"></i><span class="t">${w}</span></span>` : `<span class="w">${w}</span>`; };
         const caps = E.CAPS.map((c) => {
@@ -128,7 +130,7 @@
           if (st.p !== undefined && st.on === undefined) { el.style.transform = `scaleX(${st.p})`; return; }
           el.style.display = st.on ? "" : "none";
           if (!st.on) return;
-          Object.assign(el.style, { translate: `0px ${(st.y || 0).toFixed(2)}px`, opacity: st.o ?? 1, filter: blurF(st.blur || 0), scale: `${st.s ?? 1}` });
+          Object.assign(el.style, { translate: `${(st.x || 0).toFixed(2)}px ${(st.y || 0).toFixed(2)}px`, opacity: st.o ?? 1, filter: blurF(st.blur || 0), scale: `${st.s ?? 1}`, rotate: `${(st.r || 0).toFixed(3)}deg` });
         };
         function render(f) {
           const S = E.sceneAt(f);
