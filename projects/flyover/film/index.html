@@ -133,9 +133,9 @@ function pieceState(l, i, t) {
     if (n === 0 || n === 6) { const f = ss(1.35, 2.7, t); z = mix(z, 200, f); phi = mix(phi, 54, f); xo = (n === 0 ? -1 : 1) * 320 * f; }
   } else if (l.kind === 'post') {
     const r = +l.id[4], c = +l.id[5];
-    if (r === 0) { const e = ss(1.35 + 0.1 * c, 2.7, t); z = (100 + 30 * hsh) * e; phi = 46 * e; }
+    if (r === 0) { const e = ss(1.0 + 0.08 * c, 1.95, t); z = (100 + 30 * hsh) * e; phi = 46 * e; }
     else {
-      const e = ss(900, 300, rel); z = (20 + 20 * hsh) * e; phi = 10 * e;
+      const e = ss(1150, 650, rel); z = (20 + 20 * hsh) * e; phi = 10 * e;
       if (l.id === 'post22') { z = 22 * e + 90 * ss(5.45, 6.3, t); phi = mix(10 * e, 30, ss(5.45, 6.3, t)); }
     }
   }

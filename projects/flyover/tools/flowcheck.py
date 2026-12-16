@@ -23,7 +23,13 @@ dips = [(round(t[i], 2), round(vs[i], 2)) for i in range(2, len(t) - 2) if cruis
 print(f'cruise median {np.median(vs[cruise]):.2f} px/frame, min {vs[cruise].min():.2f}, max {vs[cruise].max():.2f}')
 neg = [(round(t[i],2), round(v[i],2)) for i in range(len(t)) if t[i] > 0.5 and v[i] < 0]
 print('speed reversals:', neg[:10] or 'none')
-print('cruise dips >5%:', dips[:10] or 'none')
-print('zoom-in frames (expansion):', [round(t[i],2) for i in range(len(t)) if s[i] > 0.002][:20] or 'none')
+def spans(ts):
+    out=[]
+    for x in ts:
+        if out and x-out[-1][1]<0.07: out[-1][1]=x
+        else: out.append([x,x])
+    return [f'{a:.2f}-{b:.2f}' for a,b in out]
+print('cruise dips >5%:', spans([d[0] for d in dips]) or 'none')
+print('zoom-in frames (expansion):', spans([t[i] for i in range(len(t)) if s[i] > 0.002]) or 'none')
 for tt in [0.3, 0.9, 1.4, 1.6, 2.5, 4, 6, 7.3, 7.8, 8.1]:
     i = np.argmin(abs(t - tt)); print(f'  t={t[i]:.2f} speed={v[i]:.2f} px/f slope={s[i]:+.4f}')
