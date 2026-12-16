@@ -19,7 +19,7 @@ function build(tl) {
 
   // الأستاذ: تكبير بديل فكل قطع باش ما يبانش (1.0 / 1.06) + زحف خفيف
   tl.set("#footWrap", { scale: 1 }, 0);
-  JUMPS.forEach((j, i) => tl.set("#footWrap", { scale: i % 2 ? 1 : 1.06 }, j));
+  JUMPS.forEach((j, i) => tl.set("#footWrap", { scale: i % 2 ? 1 : 1.04 }, j));
 
   // حاوية: on/off بالشفافية (كل حاوية عندها حالة)
   const on = (id, a, b, { from = { y: 18, filter: "blur(8px)" }, d = 0.5, out = 0.3 } = {}) => {

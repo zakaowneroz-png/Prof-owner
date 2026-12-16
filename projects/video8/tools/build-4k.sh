@@ -8,7 +8,7 @@ cuts=json.load(open('cuts.json')); L=open('work/segs4k/list.txt','w')
 for i,(a,b,_) in enumerate(cuts):
     n=round((b-a)*30); o=f'work/segs4k/s{i:02d}.mp4'
     subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(a),'-i','raw/source.MOV','-t',f'{n/30+0.1:.3f}','-map','0:v:0','-an',
-      '-vf',"crop=1543:2743:308:154,scale=2160:3840:flags=lanczos,fps=30,$G,tpad=stop_mode=clone:stop=2,format=yuv420p",'-frames:v',str(n),
+      '-vf',"scale=2160:3840:flags=lanczos,fps=30,$G,tpad=stop_mode=clone:stop=2,format=yuv420p",'-frames:v',str(n),
       '-c:v','libx264','-preset','medium','-crf','14','-g','30',o],check=True)
     L.write(f"file 's{i:02d}.mp4'\n")
 PY
