@@ -47,5 +47,6 @@
 - النسخة 4K (مسرّعة بـ 7%): `renders/lessons-3eme-v2-fast7-4k.mp4` (45 Mbps) — ونسخة 4K خفيفة للإرسال: `renders/lessons-3eme-v2-fast7-4k-share.mp4` (13.5 Mbps، 80 ميغا)
 - النسخة العادية (بلا تسريع): `renders/lessons-3eme-v1-1080p.mp4`
 - الغلاف: `renders/lessons-3eme-cover-1080.jpg`
+- `renders/lessons-3eme-cover-yellow-1080.jpg`: الغلاف الأصفر (ورقة دفتر)، هو اللي كيتحط فإنستغرام
 - الستوريات: `renders/story-1.png`، `renders/story-2.png`، `renders/story-3.png`
 - الموسيقى: lofi مصنوعة خصيصاً (`kit/tools/score2.py`)، بدون حقوق. المؤثرات: «pop» خفيف مصنوع.
