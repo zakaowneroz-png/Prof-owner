@@ -38,3 +38,7 @@ projects/*/intake.log
 projects/*/ref/
 projects/*/boards/*.jpg
 projects/*/boards/*.png
+projects/*/cover/*.woff2
+projects/*/cover/*.jpg
+projects/*/cover/*.png
+projects/*/cover/cand/
