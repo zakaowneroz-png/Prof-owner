@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>flyover</title>
+<style>
+@font-face{font-family:Geist;font-weight:500;src:url(fonts/geist-latin-500-normal.woff2)}
+@font-face{font-family:ISerif;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2)}
+@font-face{font-family:ZF;font-weight:900;src:url(fonts/alexandria-latin-900-normal.woff2)}
+html,body{margin:0;background:#f5f6f8;overflow:hidden}
+#stage{position:relative;width:1440px;height:1152px;overflow:hidden}
+canvas{position:absolute;left:0;top:0;width:1440px;height:1152px}
+#ov{position:absolute;left:0;top:0;width:1440px;height:1152px;pointer-events:none}
+#badge{position:absolute;left:50%;top:44px;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 7px;background:#fff;border-radius:999px;
+ box-shadow:0 1px 2px rgba(26,33,51,.08),0 6px 18px rgba(26,33,51,.07);font:500 21px/1 Geist;color:#0b0b0c;white-space:nowrap;opacity:0}
+#badge i{width:30px;height:30px;border-radius:9px;background:#FFC400;display:grid;place-items:center;font:900 14px/1 ZF;font-style:normal;color:#0B0B0C;letter-spacing:-.5px}
+.line{position:absolute;left:0;width:1440px;text-align:center;white-space:nowrap}
+#l1{top:100px;font:500 74px/1 Geist;letter-spacing:-2.2px;color:#0b0b0c}
+#l2{top:178px;font:italic 400 82px/1 ISerif;letter-spacing:-.5px;color:#8b8b92}
+.w{display:inline-block;opacity:0;will-change:transform}
+</style></head>
+<body><div id="stage"><canvas id="c" width="1440" height="1152"></canvas>
+<div id="ov"><div id="badge"><i>ZF</i><span id="bname"></span></div><div class="line" id="l1"></div><div class="line" id="l2"></div></div></div>
+<script>
+// ---------- config ----------
+const CFG = window.CFG = Object.assign({
+  line1: 'Every Bac lesson, made simple.',
+  line2: 'one reel at a time.',
+  brand: 'Prof Zakaria Faykhi',
+  subframes: 1,
+}, JSON.parse(new URLSearchParams(location.search).get('cfg') || '{}'));
+const FW = 1440, FH = 1152, CX = 720, CY = 576, FOC = 1880;
+const DEG = Math.PI / 180;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const ss = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
+const mix = (a, b, k) => a + (b - a) * k;
+const eio = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;      // quadratic in-out
+const eoq = u => 1 - (1 - u) * (1 - u);
+
+let LAY, W, H;
+// ---------- camera curves ----------
+const L0 = 150, T_FOOT = 8.0;
+function share(t) {
+  if (t < 0.6) return 0.5 * ss(0, 0.6, t);
+  if (t < 1.25) return 0.5;
+  if (t < 1.6) return 0.5 + 0.5 * ss(1.25, 1.6, t);
+  if (t < 7.3) return 1;
+  if (t < 8.3) return 1 - 0.88 * ss(7.3, 8.3, t);
+  return 0.12;
+}
+const DT = 1 / 2400, NT = Math.ceil(10 / DT);
+const SH = new Float64Array(NT + 1);               // integral of share
+for (let i = 1; i <= NT; i++) SH[i] = SH[i - 1] + 0.5 * (share((i - 1) * DT) + share(i * DT)) * DT;
+const shInt = t => { const x = clamp(t / DT, 0, NT); const i = Math.floor(x), f = x - i; return i >= NT ? SH[NT] : mix(SH[i], SH[i + 1], f); };
+let CRUISE = 0;
+const Lg = t => L0 + CRUISE * shInt(t);
+const Dg = t => 1360 + 340 * eoq(clamp(t / 8.2, 0, 1));
+// rise trapezoid
+function riseV(t) { return ss(7.75, 8.35, t) * (1 - ss(8.95, 9.25, t)); }
+const RV = new Float64Array(NT + 1);
+for (let i = 1; i <= NT; i++) RV[i] = RV[i - 1] + 0.5 * (riseV((i - 1) * DT) + riseV(i * DT)) * DT;
+const riseP = t => { const x = clamp(t / DT, 0, NT); const i = Math.floor(x); return (i >= NT ? RV[NT] : mix(RV[i], RV[i + 1], x - i)) / RV[Math.round(9.25 / DT)]; };
+
+function basis(th) {   // R right, V screen-down, F forward
+  const s = Math.sin(th), c = Math.cos(th);
+  return { R: [1, 0, 0], V: [0, c, -s], F: [0, -s, -c], s, c };
+}
+function camPos(cam) { const s = Math.sin(cam.th), c = Math.cos(cam.th); return [cam.Lx, cam.Ly + cam.D * s, cam.D * c]; }
+function project(cam, p) {
+  const b = basis(cam.th), C = camPos(cam);
+  const d = [p[0] - C[0], p[1] - C[1], p[2] - C[2]];
+  const z = d[0] * b.F[0] + d[1] * b.F[1] + d[2] * b.F[2];
+  return [CX + FOC * (d[0]) / z, CY + FOC * (d[1] * b.V[1] + d[2] * b.V[2]) / z, z];
+}
+function solveLy(th, D, wy, sy) {    // Ly so that page point (.,wy,0) projects to screen y = sy
+  let lo = wy - 8000, hi = wy + 8000;
+  for (let i = 0; i < 60; i++) {
+    const m = (lo + hi) / 2, y = project({ Lx: W / 2, Ly: m, D, th }, [W / 2, wy, 0])[1];
+    if (y > sy) lo = m; else hi = m;      // larger Ly -> point moves up screen
+  }
+  return (lo + hi) / 2;
+}
+let D_OVER, D1, D_CARD, YB0, HERO;
+function camera(t) {
+  const th0 = 56 * DEG;
+  if (t <= 9.25) {
+    const th = th0 * (1 - ss(8.15, 8.95, t));
+    const D = Math.exp(Math.log(Dg(t)) + riseP(t) * (Math.log(D_OVER) - Math.log(1700)));
+    let Ly = Lg(t);
+    if (t > 8.3) {
+      const yb = mix(YB0, FH - 42, ss(8.3, 9.25, t));
+      const Lh = solveLy(th, D, H, yb);
+      Ly = mix(Ly, Lh, ss(8.3, 8.65, t));
+    }
+    return { Lx: W / 2, Ly, D, th, F: D };
+  }
+  if (t <= 9.47) {
+    const D = D_OVER / (1 + 0.035 * ss(9.25, 9.47, t));
+    return { Lx: W / 2, Ly: H / 2, D, th: 0, F: D };
+  }
+  const u = clamp((t - 9.47) / 0.5, 0, 1);
+  const top0 = CY - (H / 2) * FOC / D1;
+  if (t <= 9.97) {
+    const D = Math.exp(mix(Math.log(D1), Math.log(D_CARD), eio(u)));
+    const yT = mix(0, HERO.y0, ss(0.3, 1, u));
+    const sTop = mix(top0, 283, ss(0.5, 1, u));
+    return { Lx: W / 2, Ly: yT - (sTop - CY) * D / FOC, D, th: 0, F: D };
+  }
+  const LyEnd = HERO.y0 - (283 - CY) * D_CARD / FOC;
+  const k = Math.sin(clamp((t - 9.97) / 4.53, 0, 1) * Math.PI / 2);
+  const D = D_CARD / (1 + 0.02 * k);
+  return { Lx: W / 2, Ly: LyEnd, D, th: 0, F: D };
+}
+
+// ---------- scene description ----------
+function maskState(t) {
+  const u = clamp((t - 9.47) / 0.5, 0, 1);
+  const m = t < 9.47 ? 0 : ss(0.3, 1, u);
+  const fadeW = t < 9.47 ? 0 : ss(0.0, 0.45, u), fadeA = t < 9.47 ? 0 : ss(0.4, 0.85, u);
+  const rect = [0, mix(0, HERO.y0, m), W, mix(H, HERO.y1, m)];
+  const cam = camera(t);
+  const rad = mix(24, 38 * cam.D / FOC, m);
+  return { rect, rad, fadeW, fadeA, hero: [0, HERO.y0, W, HERO.y1] };
+}
+const settle = t => 1 - ss(7.75, 9.0, t);
+function pieceState(l, i, t) {
+  const cx = l.x + l.w / 2, cy = l.y + l.h / 2;
+  let z = 0, phi = 0, xo = 0;
+  const k = settle(t);
+  const rel = cy - Lg(Math.min(t, 8.3));
+  const hsh = (i * 0.618) % 1;
+  if (l.kind === 'avatar') { const e = ss(0.1, 1.0, t); z = 26 * e; phi = 18 * e; }
+  else if (l.kind === 'chip') {
+    const n = +l.id.slice(4); const e = ss(0.1 + 0.05 * n, 1.35, t);
+    z = (60 + 20 * hsh) * e; phi = 30 * e;
+    if (n === 0 || n === 6) { const f = ss(1.35, 2.7, t); z = mix(z, 200, f); phi = mix(phi, 54, f); xo = (n === 0 ? -1 : 1) * 320 * f; }
+  } else if (l.kind === 'post') {
+    const r = +l.id[4], c = +l.id[5];
+    if (r === 0) { const e = ss(1.35 + 0.1 * c, 2.7, t); z = (100 + 30 * hsh) * e; phi = 46 * e; }
+    else {
+      const e = ss(900, 300, rel); z = (20 + 20 * hsh) * e; phi = 10 * e;
+      if (l.id === 'post22') { z = 22 * e + 90 * ss(5.45, 6.3, t); phi = mix(10 * e, 30, ss(5.45, 6.3, t)); }
+    }
+  }
+  return { cx: cx + xo * k, cy, w: l.w + 56, h: l.h + 56, z: z * k, phi: phi * k * DEG, rot: 0, edge: l.id === 'post22' ? 34 : 0 };
+}
+// tiles
+const TILE_START = [[575, 110], [611, 110], [647, 110], [683, 110]];
+const TILE_HANG = [[-120, -30, 70, 150], [-60, -170, 140, 200], [null, -50, 100, 170], [null, -180, 60, 140]];
+function screenToWorld(cam, sx, sy, h) { const s = (cam.D - h) / FOC; return [cam.Lx + (sx - CX) * s, cam.Ly + (sy - CY) * s, h]; }
+const TILE_END = [ // sx, sy, height as share of D, screen size, rot deg, entry dx, dy
+  [222, 284, 0.03, 70, -8, -40, -420],
+  [1218, 282, 0.05, 84, 7, 60, -440],
+  [1384, 640, 0.0, 112, -5, 260, 0],
+  [150, 1100, 0.62, 330, 12, -260, 420],
+  [1300, 1130, 0.58, 400, -10, 300, 460],
+];
+function tileStates(t, cam) {
+  const out = [];
+  for (let i = 0; i < 4; i++) {
+    if (t > 3.9) break;
+    const [sx, sy] = TILE_START[i];
+    const hang = TILE_HANG[i].slice(); if (hang[0] === null) hang[0] = W + (i === 2 ? 110 : 40);
+    const e = eio(ss(0.1 + 0.06 * i, 1.35, t));
+    let x = mix(sx, hang[0], e), y = mix(sy, hang[1], e), z = mix(1, hang[2], e) + 60 * Math.sin(Math.PI * e);
+    const size = mix(32, hang[3], e);
+    y += 300 * ss(1.2, 2.4, t);
+    const ex = ss(2.4, 3.8, t); z += 1100 * ex; y -= 500 * ex;
+    out.push({ tex: 'tile', cx: x, cy: y, z, w: size, h: size, phi: 56 * DEG * e * (1 - ss(7.75, 8.95, t)), rot: 0, shadow: true });
+  }
+  if (t > 4.8 && t < 6.1) {       // close pass on the left
+    const u = ss(4.8, 6.1, t);
+    const a = mix(-380, -1050, u), b = mix(820, 700, u), h = mix(560, 600, u);
+    out.push({ tex: 'tile', cx: cam.Lx + a, cy: cam.Ly + b, z: h, w: 150, h: 150, phi: 56 * DEG, rot: -10 * DEG, shadow: false });
+  }
+  if (t > 9.47) {
+    for (let i = 0; i < TILE_END.length; i++) {
+      const [sx, sy, hk, sz, rd, dx, dy] = TILE_END[i];
+      const st = 9.47 + 0.07 * i, e = eoq(ss(st, st + 0.5, t));
+      const dr = t - 9.97;
+      const wob = [Math.sin(dr * 0.9 + i) * 4, Math.cos(dr * 0.7 + i * 2) * 3];
+      const h = hk * cam.D;
+      const p = screenToWorld(cam, sx + dx * (1 - e) + wob[0], sy + dy * (1 - e) + wob[1], h);
+      const s = sz * (cam.D - h) / FOC;
+      out.push({ tex: 'tile', cx: p[0], cy: p[1], z: h, w: s, h: s, phi: 0, rot: (rd + dr * 0.6 * (i % 2 ? 1 : -1)) * DEG, shadow: hk < 0.1 });
+    }
+  }
+  return out;
+}
+function quadCorners(p) {   // TL, TR, BR, BL
+  const hw = p.w / 2, hh = p.h / 2, c = Math.cos(p.phi), s = Math.sin(p.phi);
+  const cr = Math.cos(p.rot), sr = Math.sin(p.rot);
+  const z = Math.max(p.z, hh * s + 1);
+  const loc = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]];
+  return loc.map(([a, b]) => { const x = a * cr - b * sr, y = a * sr + b * cr; return [p.cx + x, p.cy + y * c, z - y * s]; });
+}
+
+// ---------- GL ----------
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true, premultipliedAlpha: false, alpha: false });
+gl.getExtension('EXT_color_buffer_float'); gl.getExtension('EXT_float_blend');
+const ANI = gl.getExtension('EXT_texture_filter_anisotropic');
+const VS_Q = `#version 300 es
+uniform vec3 uP[4]; uniform vec3 uC; uniform vec3 uV; uniform vec3 uF; uniform float uFoc; uniform vec2 uHalf;
+out vec2 vUV; out float vDepth; out vec3 vW;
+void main(){ int id=gl_VertexID; int k = id==0?0: id==1?1: id==2?3:2;
+ vec2 uv = k==0?vec2(0,0):k==1?vec2(1,0):k==2?vec2(1,1):vec2(0,1);
+ vec3 p=uP[k]-uC; float d=dot(p,uF); float x=p.x, y=dot(p,uV);
+ gl_Position=vec4(uFoc*x/uHalf.x, -uFoc*y/uHalf.y, 0.0, d); vUV=uv; vDepth=d; vW=uP[k]; }`;
+const FS_Q = `#version 300 es
+precision highp float;
+uniform int uMode; uniform sampler2D uTex; uniform vec4 uRect; uniform float uRad, uBlur, uAlpha; uniform vec4 uHero;
+uniform float uFadeW, uFadeA, uUseHero; uniform vec2 uPage; uniform vec3 uColor; uniform vec4 uUVR; uniform float uTexLod;
+in vec2 vUV; in float vDepth; in vec3 vW;
+layout(location=0) out vec4 oC; layout(location=1) out vec4 oD;
+float sdRR(vec2 p, vec4 r, float rad){ vec2 c=(r.xy+r.zw)*.5, h=(r.zw-r.xy)*.5; vec2 q=abs(p-c)-h+rad; return length(max(q,0.))+min(max(q.x,q.y),0.)-rad; }
+void main(){
+ vec4 col; vec3 sh=vec3(26.,33.,51.)/255.;
+ if(uMode==0){ vec2 q=(gl_FragCoord.xy-vec2(720.,576.))/vec2(720.,576.); float r=clamp(length(q)/1.41421,0.,1.);
+   col=vec4(mix(vec3(249.,251.,251.)/255., vec3(242.,243.,246.)/255., r*r*(3.-2.*r)),1.); }
+ else if(uMode==1){ float d=sdRR(vW.xy,uRect,uRad); float a = d<0. ? 1. : exp(-d*d/(2.*uBlur*uBlur)); col=vec4(sh, uAlpha*a); }
+ else if(uMode==2){ vec2 uv=vW.xy/uPage; vec3 c=texture(uTex,uv).rgb; float d=sdRR(vW.xy,uRect,uRad);
+   float aw=fwidth(d); float a=1.-smoothstep(-aw,aw,d);
+   float out_=step(0.,sdRR(vW.xy,uHero,0.)); c=mix(c,vec3(1.),uFadeW*out_); a*=1.-uFadeA*out_; col=vec4(c,a); }
+ else if(uMode==3){ vec4 t=texture(uTex,vUV); float out_=step(0.,sdRR(vW.xy,uHero,0.))*uUseHero;
+   vec3 c=mix(t.rgb,vec3(1.),uFadeW*out_); col=vec4(c,t.a*(1.-uFadeA*out_)*uAlpha); }
+ else if(uMode==4){ vec2 uv=uUVR.xy+vUV*uUVR.zw; float a=0.;
+   if(uv.x>-.2&&uv.x<1.2&&uv.y>-.2&&uv.y<1.2){ for(int i=0;i<12;i++){ float an=float(i)*2.39996; float r=sqrt((float(i)+.5)/12.);
+     vec2 o=vec2(cos(an),sin(an))*r*uBlur; vec2 u2=uv+o; float in_=step(0.,u2.x)*step(u2.x,1.)*step(0.,u2.y)*step(u2.y,1.);
+     a+=textureLod(uTex,u2,uTexLod).a*in_; } a/=12.; }
+   col=vec4(sh,a*uAlpha); }
+ else { col=vec4(uColor,uAlpha); }
+ oC=col; oD=vec4(vDepth,0.,0.,col.a);
+}`;
+const VS_FS = `#version 300 es
+out vec2 vUV; void main(){ vec2 p=vec2((gl_VertexID&1)*2-1,(gl_VertexID>>1)*2-1); vUV=p*.5+.5; gl_Position=vec4(p,0,1);} `;
+const FS_ACC = `#version 300 es
+precision highp float; uniform sampler2D uTex; uniform float uW; in vec2 vUV; out vec4 o; void main(){ o=vec4(texture(uTex,vUV).rgb*uW,uW);} `;
+const FS_NEAR = `#version 300 es
+precision highp float; uniform sampler2D uDep; uniform float uFoc; in vec2 vUV; out vec4 o;
+void main(){ float d=texture(uDep,vUV).r; float c= d<uFoc ? min(120.,75.*(uFoc-d)/d) : 0.; o=vec4(c,0,0,1);} `;
+const FS_DOF = `#version 300 es
+precision highp float; uniform sampler2D uCol,uDep,uNear; uniform float uFoc; uniform vec2 uRes; in vec2 vUV; out vec4 o;
+float coc(float d){ return d<uFoc ? min(120.,75.*(uFoc-d)/max(d,1.)) : min(120.,6.*(d-uFoc)/max(d,1.)); }
+void main(){ vec2 uv=vUV; float dc=texture(uDep,uv).r; float cc=coc(dc);
+ float nb=textureLod(uNear,uv,6.).r*1.6; float R=max(cc,nb);
+ if(R<0.75){ o=vec4(texture(uCol,uv).rgb,1.); return; }
+ float lod=log2(max(1.,R*0.28)); vec3 acc=textureLod(uCol,uv,log2(max(1.,cc*0.28))).rgb; float ws=1.;
+ for(int i=0;i<40;i++){ float r=R*sqrt((float(i)+.5)/40.); float an=float(i)*2.39996323;
+   vec2 u2=uv+vec2(cos(an),sin(an))*r/uRes; float dt=texture(uDep,u2).r; float ct=coc(dt);
+   float ce= dt<dc ? ct : min(ct,cc)+ (cc>ct? (cc-ct):0.);
+   float w=clamp(ce-r+1.,0.,1.); acc+=textureLod(uCol,u2,lod).rgb*w; ws+=w; }
+ o=vec4(acc/ws,1.); }`;
+function prog(vs, fs) {
+  const p = gl.createProgram();
+  for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(p, sh);
+  }
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name.replace('[0]', '')] = gl.getUniformLocation(p, a.name); }
+  return { p, u };
+}
+const PQ = prog(VS_Q, FS_Q), PACC = prog(VS_FS, FS_ACC), PNEAR = prog(VS_FS, FS_NEAR), PDOF = prog(VS_FS, FS_DOF);
+gl.bindVertexArray(gl.createVertexArray());
+function tex(w, h, ifmt, fmt, type, mips) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  const lv = mips ? Math.floor(Math.log2(Math.max(w, h))) + 1 : 1;
+  gl.texStorage2D(gl.TEXTURE_2D, lv, ifmt, w, h);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  return t;
+}
+function fbo(texs) {
+  const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+  texs.forEach((t, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, t, 0));
+  gl.drawBuffers(texs.map((_, i) => gl.COLOR_ATTACHMENT0 + i)); return f;
+}
+const T_SC = tex(FW, FH, gl.RGBA16F, 0, 0, false), T_SD = tex(FW, FH, gl.RGBA16F, 0, 0, false);
+const F_SC = fbo([T_SC, T_SD]);
+const T_ACC = tex(FW, FH, gl.RGBA16F, 0, 0, true); const F_ACC = fbo([T_ACC]);
+const T_DK = tex(FW, FH, gl.RGBA16F, 0, 0, false); const F_DK = fbo([T_DK]);
+const T_NEAR = tex(FW, FH, gl.RGBA16F, 0, 0, true); const F_NEAR = fbo([T_NEAR]);
+function imgTex(src) {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  if (ANI) gl.texParameterf(gl.TEXTURE_2D, ANI.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(ANI.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  return t;
+}
+const load = src => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = src; });
+const TEX = {};
+
+// ---------- draw helpers ----------
+let CUR;
+function setCam(pr, cam) {
+  const b = basis(cam.th), C = camPos(cam);
+  gl.uniform3fv(pr.u.uC, C); gl.uniform3fv(pr.u.uV, b.V); gl.uniform3fv(pr.u.uF, b.F);
+  gl.uniform1f(pr.u.uFoc, FOC); gl.uniform2f(pr.u.uHalf, CX, CY);
+}
+function quad(corners, mode, opts = {}) {
+  const u = PQ.u; gl.uniform3fv(u.uP, corners.flat()); gl.uniform1i(u.uMode, mode);
+  if (opts.tex) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, opts.tex); gl.uniform1i(u.uTex, 0); }
+  gl.uniform1f(u.uAlpha, opts.alpha ?? 1);
+  if (opts.rect) gl.uniform4fv(u.uRect, opts.rect);
+  gl.uniform1f(u.uRad, opts.rad ?? 0); gl.uniform1f(u.uBlur, opts.blur ?? 1);
+  gl.uniform4fv(u.uHero, opts.hero ?? [0, 0, 0, 0]);
+  gl.uniform1f(u.uFadeW, opts.fadeW ?? 0); gl.uniform1f(u.uUseHero, opts.useHero ?? 0); gl.uniform1f(u.uFadeA, opts.fadeA ?? 0);
+  gl.uniform3fv(u.uColor, opts.color ?? [1, 1, 1]);
+  gl.uniform4fv(u.uUVR, opts.uvr ?? [0, 0, 1, 1]); gl.uniform1f(u.uTexLod, opts.lod ?? 0);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+const flat = (x0, y0, x1, y1, z = 0) => [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
+
+function drawScene(t) {
+  const cam = camera(t), ms = maskState(t);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, F_SC); gl.viewport(0, 0, FW, FH);
+  gl.useProgram(PQ.p); setCam(PQ, cam); gl.uniform2f(PQ.u.uPage, W, H);
+  gl.disable(gl.BLEND);
+  const C = camPos(cam);
+  const big = 60000; quad(flat(C[0] - big, C[1] - big, C[0] + big, C[1] + big), 0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  // page shadow (wide soft + tight contact)
+  const r = ms.rect, pageA = 1 - ms.fadeA * 0;
+  const shadowRect = [r[0], r[1], r[2], r[3]];
+  quad(flat(r[0] - 400, r[1] - 360, r[2] + 400, r[3] + 440, 0), 1, { rect: [r[0] + 10, r[1] + 40, r[2] - 10, r[3] + 40], rad: ms.rad, blur: 110, alpha: 0.10 });
+  quad(flat(r[0] - 60, r[1] - 60, r[2] + 60, r[3] + 80, 0), 1, { rect: [r[0] + 2, r[1] + 6, r[2] - 2, r[3] + 6], rad: ms.rad, blur: 10, alpha: 0.07 });
+  // page
+  quad(flat(0, 0, W, H, 0), 2, { tex: TEX.page, rect: ms.rect, rad: ms.rad, hero: ms.hero, fadeW: ms.fadeW, fadeA: ms.fadeA });
+  // pieces
+  const items = LAY.layers.map((l, i) => ({ ...pieceState(l, i, t), tex: TEX[l.id], layer: true, shadow: true }))
+    .concat(tileStates(t, cam).map(p => ({ ...p, tex: TEX.tile })));
+  // shadows first
+  for (const p of items) {
+    if (!p.shadow || p.z < 0.5) continue;
+    const z = p.z, ox = 0.10 * z, oy = 4 + 0.36 * z, bl = 7 + 0.5 * z;
+    const cs = quadCorners({ ...p, z: 0, phi: 0, h: p.h * Math.cos(p.phi) });
+    const m = bl * 1.2;
+    const minx = Math.min(...cs.map(c => c[0])) - m + ox, maxx = Math.max(...cs.map(c => c[0])) + m + ox;
+    const miny = Math.min(...cs.map(c => c[1])) - m + oy, maxy = Math.max(...cs.map(c => c[1])) + m + oy;
+    const w0 = p.w, h0 = p.h * Math.cos(p.phi);
+    const uvr = [-m / w0 * (p.rot ? 1 : 1), -m / h0, (maxx - minx) / w0, (maxy - miny) / h0];
+    const lod = Math.max(0, Math.log2(Math.max(1, bl / 3 * ((p.texW || 256) / w0))));
+    const inHero = 1;
+    quad(flat(minx, miny, maxx, maxy, 0.05), 4, { tex: p.tex, uvr, blur: bl / Math.max(w0, h0), lod, alpha: 0.26 * (1 - ms.fadeA) });
+  }
+  items.sort((a, b) => a.z - b.z);
+  for (const p of items) {
+    if (p.edge && p.phi > 0.01) {     // slab edge under the card's bottom edge
+      const cs = quadCorners(p), n = [0, Math.sin(p.phi), Math.cos(p.phi)];
+      const th = p.edge * (cam.D / FOC) * 0.9;
+      const bl = cs[3], br = cs[2];
+      quad([bl, br, [br[0] - n[0] * th, br[1] - n[1] * th, br[2] - n[2] * th], [bl[0] - n[0] * th, bl[1] - n[1] * th, bl[2] - n[2] * th]], 5, { color: [0.985, 0.985, 0.99] });
+    }
+    quad(quadCorners(p), 3, { tex: p.tex, hero: ms.hero, useHero: p.layer ? 1 : 0, fadeW: p.layer ? ms.fadeW : 0, fadeA: p.layer ? ms.fadeA : 0 });
+  }
+  return cam;
+}
+function render(t) {
+  const N = CFG.subframes, span = 0.7 / 60; let cam;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, F_ACC); gl.viewport(0, 0, FW, FH); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  for (let k = 0; k < N; k++) {
+    const tk = N === 1 ? t : t + (k / (N - 1) - 0.5) * span;
+    const c = drawScene(Math.max(0, tk));
+    if (k === Math.floor(N / 2) || N === 1) {
+      cam = c;
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, F_SC); gl.readBuffer(gl.COLOR_ATTACHMENT1);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, F_DK); gl.drawBuffers([gl.COLOR_ATTACHMENT0]);
+      gl.blitFramebuffer(0, 0, FW, FH, 0, 0, FW, FH, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, F_ACC); gl.useProgram(PACC.p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T_SC); gl.uniform1i(PACC.u.uTex, 0); gl.uniform1f(PACC.u.uW, 1 / N);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  gl.disable(gl.BLEND);
+  gl.bindTexture(gl.TEXTURE_2D, T_ACC); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, F_NEAR); gl.useProgram(PNEAR.p);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T_DK); gl.uniform1i(PNEAR.u.uDep, 0); gl.uniform1f(PNEAR.u.uFoc, cam.F);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  gl.bindTexture(gl.TEXTURE_2D, T_NEAR); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.useProgram(PDOF.p);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T_ACC); gl.uniform1i(PDOF.u.uCol, 0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T_DK); gl.uniform1i(PDOF.u.uDep, 1);
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, T_NEAR); gl.uniform1i(PDOF.u.uNear, 2);
+  gl.uniform1f(PDOF.u.uFoc, cam.F); gl.uniform2f(PDOF.u.uRes, FW, FH);
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+// ---------- title overlay ----------
+const words = (el, txt) => { el.innerHTML = ''; return txt.split(' ').map((w, i, a) => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; el.appendChild(s); if (i < a.length - 1) el.appendChild(document.createTextNode(' ')); return s; }); };
+let W1, W2;
+function overlay(t) {
+  const b = document.getElementById('badge');
+  const eb = ss(10.02, 10.36, t);
+  b.style.opacity = eb; b.style.transform = `translateX(-50%) translateY(${(1 - eb) * 10}px)`;
+  const anim = (s, t0) => { const e = clamp((t - t0) / 0.34, 0, 1); const k = 1 - Math.pow(1 - e, 3);
+    s.style.opacity = k; s.style.transform = `translateY(${(1 - k) * 16}px)`; s.style.filter = k >= 1 ? 'none' : `blur(${(1 - k) * 12}px)`; };
+  W1.forEach((s, i) => anim(s, 10.12 + 0.06 * i));
+  W2.forEach((s, i) => anim(s, 10.36 + 0.05 * i));
+}
+window.seek = async function (t) { render(t); overlay(t); gl.finish(); return true; };
+window.ready = (async () => {
+  await document.fonts.load('500 74px Geist'); await document.fonts.load('italic 82px ISerif'); await document.fonts.load('900 40px ZF');
+  LAY = await (await fetch('../assets/layout.json')).json(); W = LAY.W; H = LAY.H;
+  HERO = { y0: LAY.hero.y0, y1: LAY.hero.y1 };
+  CRUISE = (LAY.footer_y - L0) / shInt(T_FOOT);
+  D_OVER = FOC * H / (FH - 84);
+  D1 = D_OVER / 1.035;
+  D_CARD = FOC * W / 1018;
+  YB0 = project({ Lx: W / 2, Ly: Lg(8.3), D: Math.exp(Math.log(Dg(8.3)) + riseP(8.3) * (Math.log(D_OVER) - Math.log(1700))), th: 56 * DEG * (1 - ss(8.15, 8.95, 8.3)) }, [W / 2, H, 0])[1];
+  TEX.page = imgTex(await load('../assets/page-base.png'));
+  for (const l of LAY.layers) { const im = await load(`../assets/layers/${l.id}.png`); TEX[l.id] = imgTex(im); }
+  const tc = document.createElement('canvas'); tc.width = tc.height = 512; const x = tc.getContext('2d');
+  x.clearRect(0, 0, 512, 512); x.fillStyle = '#FFC400'; x.beginPath(); x.roundRect(24, 24, 464, 464, 104); x.fill();
+  x.fillStyle = '#0B0B0C'; x.font = '900 214px ZF'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.letterSpacing = '-6px'; x.fillText('ZF', 256, 270);
+  TEX.tile = imgTex(tc);
+  document.getElementById('bname').textContent = CFG.brand;
+  W1 = words(document.getElementById('l1'), CFG.line1); W2 = words(document.getElementById('l2'), CFG.line2);
+  window.INFO = { CRUISE, D_OVER, D_CARD, YB0, W, H };
+  return window.INFO;
+})();
+</script></body></html>
