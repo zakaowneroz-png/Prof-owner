@@ -36,3 +36,5 @@ projects/*/comp/assets/vendor/
 projects/*/comp/assets/media/
 projects/*/intake.log
 projects/*/ref/
+projects/*/boards/*.jpg
+projects/*/boards/*.png
