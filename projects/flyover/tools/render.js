@@ -1,10 +1,10 @@
 // node tools/render.js out.mp4 fps subframes [audio.wav] [t0] [t1]
 const {chromium}=require('playwright');const path=require('path');const {spawn}=require('child_process');
-(async()=>{const [out,fps,sub,audio,t0='0',t1='14.5']=process.argv.slice(2);const FPS=+fps;
+(async()=>{const [out,fps,sub,audio,t0='0',t1=String(14.5*0.85)]=process.argv.slice(2);const FPS=+fps;
  const b=await chromium.launch({args:['--allow-file-access-from-files','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'].concat(process.platform==='win32'?['--enable-gpu','--use-angle=d3d11']:[])});
- const p=await b.newPage({viewport:{width:1440,height:1152},deviceScaleFactor:1});
+ const p=await b.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
  p.on('pageerror',e=>console.log('ERR',e.message));
- await p.goto('file://'+path.resolve(__dirname,'../film/index.html')+'?cfg='+encodeURIComponent(JSON.stringify({subframes:+sub})));
+ await p.goto('file://'+path.resolve(__dirname,'../film/index.html')+'?cfg='+encodeURIComponent(JSON.stringify({subframes:+sub,fps:FPS})));
  await p.evaluate(()=>window.ready);
  const n0=Math.round(+t0*FPS), n1=Math.round(+t1*FPS);
  const args=['-y','-v','error','-f','image2pipe','-framerate',String(FPS),'-i','-'];
