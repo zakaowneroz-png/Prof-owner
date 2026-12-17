@@ -26,3 +26,12 @@ print('voice',len(V)/sr)
 PY
 ffmpeg -nostdin -v error -y -i work/roughcut-video.mp4 -i work/voice-true.wav -map 0:v -map 1:a -vf "$G,format=yuv420p" -c:v libx264 -preset medium -crf 17 -g 30 -c:a aac -b:a 192k -shortest -movflags +faststart work/source-fixed.mp4
 ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 work/source-fixed.mp4
+# speed-up (user decision 2026-12-17): video + voice ×1.07, pitch kept (atempo); lengths matched to the frame
+SP=1.07
+mv work/voice-true.wav work/voice-true-1x.wav
+N=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 work/roughcut-video.mp4)
+M=$(python3 -c "print(round($N/$SP))")
+ffmpeg -nostdin -v error -y -i work/roughcut-video.mp4 -vf "setpts=PTS/$SP,fps=30" -frames:v $M -an -c:v libx264 -preset veryfast -crf 16 -g 30 work/roughcut-video-fast.mp4
+ffmpeg -nostdin -v error -y -i work/voice-true-1x.wav -af "atempo=$SP,apad=whole_len=$((M*1600)),atrim=end_sample=$((M*1600))" -c:a pcm_s16le work/voice-true.wav
+ffmpeg -nostdin -v error -y -i work/roughcut-video-fast.mp4 -i work/voice-true.wav -map 0:v -map 1:a -vf "$G,format=yuv420p" -c:v libx264 -preset medium -crf 17 -g 30 -c:a aac -b:a 192k -shortest -movflags +faststart work/source-fixed.mp4
+echo "fast frames: $M"

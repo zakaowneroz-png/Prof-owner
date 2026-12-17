@@ -12,15 +12,18 @@ for i,(a,b,_) in enumerate(cuts):
       '-c:v','libx264','-preset','medium','-crf','14','-g','30',o],check=True)
     L.write(f"file 's{i:02d}.mp4'\n")
 PY
-ffmpeg -nostdin -v error -y -f concat -i work/segs4k/list.txt -c copy -movflags +faststart work/source-4k.mp4
+ffmpeg -nostdin -v error -y -f concat -i work/segs4k/list.txt -c copy work/source-4k-1x.mp4
+# speed-up ×1.07 (same frame count as the 1080 source)
+M=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 work/source-fixed.mp4)
+ffmpeg -nostdin -v error -y -i work/source-4k-1x.mp4 -vf "setpts=PTS/1.07,fps=30,format=yuv420p" -frames:v $M -an -c:v libx264 -preset medium -crf 14 -g 30 -movflags +faststart work/source-4k.mp4
 echo "4k frames: $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 work/source-4k.mp4)"
 mkdir -p work/media-1080 && cp -f comp/assets/media/source.mp4 work/media-1080/source.mp4
 ffmpeg -nostdin -v error -y -i work/source-4k.mp4 -i work/voice-true.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest work/source-4k-a.mp4
 ln -f work/source-4k-a.mp4 comp/assets/media/source.mp4  # the composition expects an audio track
 cd comp && npx hyperframes render . -o ../renders/final-4k-raw.mp4 --resolution portrait-4k --fps 30 --video-bitrate 45M --video-frame-format png > ../work/render4k.log 2>&1
-cd .. && ffmpeg -nostdin -v error -y -i renders/final-4k-raw.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart renders/video8-final-4k.mp4
-ffmpeg -nostdin -v error -y -i renders/video8-final-4k.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset slow -b:v 16M -maxrate 20M -bufsize 32M -pix_fmt yuv420p -c:a copy -movflags +faststart renders/video8-final-1080.mp4
-ffmpeg -nostdin -v error -y -i renders/video8-final-4k.mp4 -c:v libx264 -preset slow -b:v 13.5M -maxrate 16M -bufsize 27M -pix_fmt yuv420p -c:a copy -movflags +faststart renders/video8-final-4k-share.mp4
+cd .. && ffmpeg -nostdin -v error -y -i renders/final-4k-raw.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart renders/video9-final-4k.mp4
+ffmpeg -nostdin -v error -y -i renders/video9-final-4k.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset slow -b:v 16M -maxrate 20M -bufsize 32M -pix_fmt yuv420p -c:a copy -movflags +faststart renders/video9-final-1080.mp4
+ffmpeg -nostdin -v error -y -i renders/video9-final-4k.mp4 -c:v libx264 -preset slow -b:v 13.5M -maxrate 16M -bufsize 27M -pix_fmt yuv420p -c:a copy -movflags +faststart renders/video9-final-4k-share.mp4
 ln -f work/media-1080/source.mp4 comp/assets/media/source.mp4
-for f in renders/video8-final-4k.mp4 renders/video8-final-1080.mp4 renders/video8-final-4k-share.mp4; do ffprobe -v error -show_entries format=duration,size:stream=width,height -of compact $f; done
+for f in renders/video9-final-4k.mp4 renders/video9-final-1080.mp4 renders/video9-final-4k-share.mp4; do ffprobe -v error -show_entries format=duration,size:stream=width,height -of compact $f; done
 echo ALL_DONE
