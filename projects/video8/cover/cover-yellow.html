@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Alexandria;src:url(alexandria-arabic-900-normal.woff2);font-weight:900;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+00AB,U+00BB}
+@font-face{font-family:Alexandria;src:url(alexandria-arabic-800-normal.woff2);font-weight:800;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+00AB,U+00BB}
+@font-face{font-family:Alexandria;src:url(alexandria-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00AA,U+00AC-00BA,U+00BC-00FF}
+@font-face{font-family:Alexandria;src:url(alexandria-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00AA,U+00AC-00BA,U+00BC-00FF}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--y:#FFC400;--k:#0B0B0C;--w:#F5F3EE}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Alexandria,sans-serif;background:var(--y);color:var(--k)}
+.photo{position:absolute;inset:0;background:url(frame.jpg) 50% 0/cover no-repeat;display:none}
+.man{position:absolute;left:0;top:0;width:1080px;height:1920px;background:url(cut/teacher-clean.png) 0 0/1080px 1920px no-repeat}
+.ghost{position:absolute;left:0;right:0;top:560px;text-align:center;font:900 250px/1.3 Alexandria;color:transparent;-webkit-text-stroke:5px var(--k);opacity:.9;display:none;white-space:nowrap}
+.card{position:absolute;left:110px;right:110px;top:330px;height:880px;border-radius:56px;background:var(--k);display:none;overflow:hidden}
+.chip{position:absolute;top:310px;left:64px;font:800 30px Alexandria;padding:12px 28px;border:2.5px solid var(--k);border-radius:999px;background:var(--y);z-index:3}
+.zf{position:absolute;top:300px;right:64px;width:76px;height:76px;border-radius:18px;background:var(--k);display:grid;place-items:center;font:900 34px Alexandria;color:var(--y);letter-spacing:-2px;direction:ltr;z-index:3}
+.panel{position:absolute;left:0;right:0;top:1170px;bottom:0;background:var(--y)}
+.txt{position:absolute;left:0;right:0;top:1250px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;z-index:4}
+h1{font:900 118px/1.2 Alexandria;white-space:nowrap}
+h1 b{font-weight:900;background:var(--k);color:var(--y);padding:0 22px;border-radius:20px}
+h2{font:800 42px/1.3 Alexandria}
+.tags{display:flex;gap:22px;margin-top:6px}
+.tag{font:800 44px Alexandria;padding:10px 30px;border:3px solid var(--k);border-radius:22px}
+/* 1: plain yellow + cut-out */
+/* 2: yellow + outlined word behind */
+.v2 .ghost{display:block}
+/* 3: photo kept, yellow bottom panel */
+.v3 .photo{display:block}.v3 .man{display:none}
+.v3 .chip{background:rgba(11,11,12,.45);color:var(--w);border-color:var(--w)}
+.v3 .zf{background:var(--y);color:var(--k)}
+/* 4: cut-out inside a black card */
+.v4 .card{display:block}
+.v4 .man{clip-path:inset(17.2% 10.2% 37% 10.2% round 56px)}
+</style></head><body>
+<div class="photo"></div><div class="card"></div><div class="ghost">الفاعل</div><div class="man"></div>
+<div class="panel"></div>
+<div class="chip">الثالثة إعدادي · اللغة العربية</div>
+<div class="zf"><span>ZF</span></div>
+<div class="txt">
+  <h1>اسم <b>الفاعل</b> فدقيقة</h1>
+  <h2>قاعدة كتجي فالامتحان المحلي</h2>
+  <div class="tags"><span class="tag">كاتِب</span><span class="tag">قائِل</span><span class="tag">مُنتظِر</span></div>
+</div>
+<script>
+document.body.className='v'+(location.hash.slice(1)||'1');
+if(location.hash==='#1'||!location.hash)document.querySelector('.panel').style.display='none';
+if(location.hash==='#2')document.querySelector('.panel').style.display='none';
+document.fonts.ready.then(()=>{const h=document.querySelector('h1');let f=118;while(h.scrollWidth>960&&f>60){f-=2;h.style.fontSize=f+'px'}});
+</script></body></html>
