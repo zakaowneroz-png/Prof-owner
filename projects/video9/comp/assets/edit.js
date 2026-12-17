@@ -1,7 +1,7 @@
-// فيديو 9 «نقطة الباك و3 حوايج» — نفس ستايل المرجع ديال فيديو 8 بألوان الهوية. كل وقت = ثواني المونطاج المسرّع (work/cut16k.json).
+// فيديو 9 «نقطة الباك و3 حوايج» — نفس ستايل المرجع ديال فيديو 8 بألوان الهوية. كل وقت = ثواني المونطاج المسرّع 8% (work/cut16k.json).
 // الحركة هادئة: expo.out / power3.inOut، 0.4–0.6 ث، عنصر واحد كيتحرك فالمرة.
-const DUR = 35.5, CLIP = 33.2;
-const JUMPS = [5.794, 12.336, 14.673, 18.255, 21.121, 23.676, 27.819, 32.181];
+const DUR = 35.2, CLIP = 32.9;
+const JUMPS = [5.741, 12.222, 14.537, 18.086, 20.926, 23.457, 27.562, 31.883];
 
 window.START = () => {
   const FACES = ['900 66px "Alexandria"', '800 40px "Alexandria"', '700 58px "Plex Arabic"', '600 30px "Plex Arabic"'];
@@ -32,30 +32,30 @@ function build(tl) {
   const card = (id, a, b) => on(id, a, b, { from: { y: -30, scale: 0.96, filter: "blur(10px)" }, d: 0.55 });
 
   // ── الشارة: التانية باك (حتى 2 ث)
-  on("chips", 0.05, 2.0, { from: { y: -24, filter: "blur(6px)" } });
+  on("chips", 0.05, 1.981, { from: { y: -24, filter: "blur(6px)" } });
 
   // ── البداية أ: «25%» فإطار ← «مشات» كتشطب
-  scene("hA", 0.0, 2.08);
+  scene("hA", 0.0, 2.061);
   on("hAhero", 0.0, null, { from: { y: 40, scale: 1.08, filter: "blur(10px)" }, d: 0.6 });
-  boxIn("hAbox", 0.2);
-  on("hAover", 0.82, null);
+  boxIn("hAbox", 0.198);
+  on("hAover", 0.812, null);
   tl.set("#hAstrike", { scaleX: 0 }, 0);
-  tl.to("#hAstrike", { scaleX: 1, duration: 0.35, ease: IO }, 1.34);
+  tl.to("#hAstrike", { scaleX: 1, duration: 0.35, ease: IO }, 1.328);
 
   // ── البداية ب: «25% التانية» صفرا + الشريط كيدور
-  scene("hB", 2.08, 5.66);
-  on("hBover", 2.1, null);
-  on("hBhero", 2.2, null, { from: { y: 40, scale: 1.08, filter: "blur(10px)" }, d: 0.6 });
-  boxIn("hBbox", 2.4);
-  on("hBlab", 3.72, null);
+  scene("hB", 2.061, 5.608);
+  on("hBover", 2.081, null);
+  on("hBhero", 2.18, null, { from: { y: 40, scale: 1.08, filter: "blur(10px)" }, d: 0.6 });
+  boxIn("hBbox", 2.378);
+  on("hBlab", 3.686, null);
   const rib = $("rib"), L = rib.getTotalLength();
   tl.set(rib, { strokeDasharray: L, strokeDashoffset: L }, 0);
-  tl.to(rib, { strokeDashoffset: 0, duration: 0.9, ease: IO }, 2.3);
+  tl.to(rib, { strokeDashoffset: 0, duration: 0.9, ease: IO }, 2.279);
 
   // ── 2: مشهد أسود — 25 / 25 / 50 كيتعمرو مع الكلام
-  scene("s2", 5.66, 12.2);
-  tl.fromTo("#tilt2", { rotateY: -24, rotateX: 12, y: 60 }, { rotateY: -18, rotateX: 9, y: 0, duration: 1.0, ease: E }, 5.66);
-  [["f1", "n1", "lg1", 7.72], ["f2", "n2", "lg2", 9.18], ["f3", "n3", "lg3", 10.82]].forEach(([f, n, lg, t]) => {
+  scene("s2", 5.608, 12.087);
+  tl.fromTo("#tilt2", { rotateY: -24, rotateX: 12, y: 60 }, { rotateY: -18, rotateX: 9, y: 0, duration: 1.0, ease: E }, 5.608);
+  [["f1", "n1", "lg1", 7.649], ["f2", "n2", "lg2", 9.095], ["f3", "n3", "lg3", 10.72]].forEach(([f, n, lg, t]) => {
     tl.set($(f), { scaleX: 0 }, 0);
     tl.to($(f), { scaleX: 1, duration: 0.45, ease: IO }, t);
     on(n, t + 0.15, null, { from: { scale: 0.8, filter: "blur(6px)" }, d: 0.4 });
@@ -63,24 +63,24 @@ function build(tl) {
   });
 
   // ── 3: الفروض على الأبواب
-  card("gFurud", 12.24, 14.62);
+  card("gFurud", 12.127, 14.485);
 
   // ── 4: «3 حوايج» كلمة ضخمة + ختم
-  scene("s4", 14.62, 18.14);
+  scene("s4", 14.485, 17.972);
 
   // ── 5: الحاجة 1 و 2
-  card("gT1", 18.2, 20.86);
-  card("gT2", 20.9, 23.54);
+  card("gT1", 18.031, 20.667);
+  card("gT2", 20.706, 23.322);
 
   // ── 6: الحاجة 3 — الملخص + الخط واللغة
-  scene("s6", 23.58, 27.72);
-  tl.fromTo("#tilt6", { rotateY: 24, rotateX: 12, y: 60 }, { rotateY: 18, rotateX: 9, y: 0, duration: 1.0, ease: E }, 23.58);
-  on("st3", 24.3, null);
-  on("ck1", 26.9, null, { from: { scale: 0.85, filter: "blur(6px)" }, d: 0.4 });
-  on("ck2", 27.22, null, { from: { scale: 0.85, filter: "blur(6px)" }, d: 0.4 });
+  scene("s6", 23.362, 27.463);
+  tl.fromTo("#tilt6", { rotateY: 24, rotateX: 12, y: 60 }, { rotateY: 18, rotateX: 9, y: 0, duration: 1.0, ease: E }, 23.362);
+  on("st3", 24.075, null);
+  on("ck1", 26.651, null, { from: { scale: 0.85, filter: "blur(6px)" }, d: 0.4 });
+  on("ck2", 26.968, null, { from: { scale: 0.85, filter: "blur(6px)" }, d: 0.4 });
 
   // ── الدعوة
-  on("cmt", 29.4, 31.6, { from: { y: -24, filter: "blur(6px)" } });
+  on("cmt", 29.128, 31.307, { from: { y: -24, filter: "blur(6px)" } });
 
   // ── الترجمة: سطر واحد، كلمة صفرا (مخبية فالمشاهد الرسومية الكاملة؟ لا: كتبقى بحال فيديو 8)
   const holder = $("caps");

@@ -13,9 +13,9 @@ for i,(a,b,_) in enumerate(cuts):
     L.write(f"file 's{i:02d}.mp4'\n")
 PY
 ffmpeg -nostdin -v error -y -f concat -i work/segs4k/list.txt -c copy work/source-4k-1x.mp4
-# speed-up ×1.07 (same frame count as the 1080 source)
+# speed-up ×1.08 (same frame count as the 1080 source)
 M=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 work/source-fixed.mp4)
-ffmpeg -nostdin -v error -y -i work/source-4k-1x.mp4 -vf "setpts=PTS/1.07,fps=30,format=yuv420p" -frames:v $M -an -c:v libx264 -preset medium -crf 14 -g 30 -movflags +faststart work/source-4k.mp4
+ffmpeg -nostdin -v error -y -i work/source-4k-1x.mp4 -vf "setpts=PTS/1.08,fps=30,format=yuv420p" -frames:v $M -an -c:v libx264 -preset medium -crf 14 -g 30 -movflags +faststart work/source-4k.mp4
 echo "4k frames: $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 work/source-4k.mp4)"
 mkdir -p work/media-1080 && cp -f comp/assets/media/source.mp4 work/media-1080/source.mp4
 ffmpeg -nostdin -v error -y -i work/source-4k.mp4 -i work/voice-true.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest work/source-4k-a.mp4
