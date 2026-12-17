@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>فيديو 9 · نقطة الباك و3 حوايج</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/captions.js"></script>
+<script src="assets/edit.js"></script>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
+  .layer { position: absolute; inset: 0; overflow: hidden; }
+  .el { position: absolute; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  #footWrap { position: absolute; inset: 0; transform-origin: 540px 760px; }
+  #foot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #vig { background: radial-gradient(ellipse 80% 65% at 50% 42%, transparent 50%, rgba(0,0,0,.55) 100%); }
+  #spark { position: absolute; top: 70px; right: 70px; width: 60px; height: 60px; }
+
+  /* شارة المستوى */
+  .chips { left: 0; right: 0; top: 120px; display: flex; justify-content: center; gap: 16px; }
+  .chip { font: 800 40px var(--font-title); padding: 12px 30px; border-radius: 999px; }
+  .chip.y { background: var(--accent); color: var(--ink); }
+  .chip.o { border: 2.5px solid var(--paper); color: var(--paper); background: rgba(11,11,12,.35); }
+
+  /* 1: الرقم فإطار + شريط */
+  .box { position: absolute; border: 3px solid rgba(245,243,238,.9); }
+  .box i { position: absolute; width: 26px; height: 26px; background: var(--accent); }
+  .box i:nth-child(1) { top: -14px; left: -14px; } .box i:nth-child(2) { top: -14px; right: -14px; }
+  .box i:nth-child(3) { bottom: -14px; left: -14px; } .box i:nth-child(4) { bottom: -14px; right: -14px; }
+  .hero { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font: 900 170px/1.3 var(--font-title); color: var(--paper); text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .hero.y { color: var(--accent); }
+  .over { position: absolute; left: 0; right: 0; text-align: center; font: 800 52px var(--font-title); color: var(--paper); text-shadow: var(--cap-edge), 0 4px 18px rgba(0,0,0,.6); }
+  .over b { background: var(--accent); color: var(--ink); padding: 0 16px; border-radius: 10px; text-shadow: none; }
+  #ribbon path { fill: none; stroke: var(--accent); stroke-width: 120; stroke-linecap: round; }
+  .strike { position: absolute; height: 12px; background: var(--paper); border-radius: 6px; transform-origin: right center; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+
+  /* بطاقة زجاجية */
+  .glass { position: absolute; padding: 34px; border-radius: 34px; background: rgba(24,24,27,.55); border: 1.5px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 30px 60px rgba(0,0,0,.45); color: var(--paper); }
+  .gh { display: flex; align-items: center; gap: 22px; }
+  .av { width: 110px; height: 110px; border-radius: 50%; background: var(--accent); color: var(--ink); font: 900 64px var(--font-title); display: grid; place-items: center; flex: none; }
+  .gn { font: 900 58px/1.3 var(--font-title); display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+  .gs { font: 600 30px var(--font-caption); color: var(--text-2); }
+  .seal { width: 52px; height: 52px; flex: none; }
+  .grow { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; font: 700 36px var(--font-caption); border-top: 1px solid rgba(255,255,255,.15); padding-top: 20px; gap: 30px; white-space: nowrap; }
+  .grow b { color: var(--accent); font: 900 42px var(--font-title); }
+
+  /* مشهد أسود ببطاقة مائلة */
+  .dark { background: radial-gradient(circle at 50% 42%, #26262a, #0B0B0C 62%); }
+  .persp { position: absolute; left: 0; right: 0; top: 430px; height: 820px; perspective: 1600px; direction: ltr; }
+  .tilt { margin: 0 auto; width: 860px; min-height: 720px; border-radius: 44px; background: linear-gradient(160deg, #2a2a2e, #141416);
+    border: 2px solid #3a3a3e; border-top: 8px solid var(--accent); transform: rotateY(-18deg) rotateX(9deg); box-shadow: -40px 60px 90px rgba(0,0,0,.7);
+    direction: rtl; padding: 56px 50px; text-align: center; color: var(--paper); }
+  .tt { font: 900 62px var(--font-title); }
+  .tsub { font: 600 32px var(--font-caption); color: var(--text-2); margin-top: 6px; }
+  /* شريط النقطة 25 / 25 / 50 */
+  .bar { display: flex; direction: rtl; height: 150px; margin: 44px 0 18px; border-radius: 26px; overflow: hidden; border: 3px solid #3a3a3e; background: #101012; }
+  .seg { position: relative; display: grid; place-items: center; font: 900 58px var(--font-title); color: var(--ink); }
+  .seg + .seg { border-right: 3px solid #0B0B0C; }
+  .seg .fill { position: absolute; inset: 0; transform-origin: right center; }
+  .seg .num { position: relative; }
+  .s25a { width: 25%; } .s25b { width: 25%; } .s50 { width: 50%; }
+  .s25a .fill { background: #5a5850; } .s25b .fill { background: var(--accent); } .s50 .fill { background: var(--paper); }
+  .legend { display: flex; direction: rtl; }
+  .legend > div { font: 800 36px/1.3 var(--font-title); }
+  .legend small { display: block; font: 600 28px var(--font-caption); color: var(--text-2); }
+  .tag { display: inline-block; margin-top: 10px; font: 800 28px var(--font-title); padding: 4px 16px; border-radius: 10px; }
+  .tag.gone { background: #3a3a3e; color: var(--paper); }
+  .tag.now { background: var(--accent); color: var(--ink); }
+  .step { display: flex; align-items: center; gap: 24px; text-align: right; font: 800 48px/1.35 var(--font-title); margin: 26px 0; }
+  .step .n { width: 76px; height: 76px; border-radius: 22px; background: #3a3a3e; color: var(--paper); display: grid; place-items: center; font: 900 46px var(--font-title); flex: none; }
+  .step.cur .n { background: var(--accent); color: var(--ink); }
+  .step.done { color: var(--text-2); }
+  .step small { display: block; font: 600 30px var(--font-caption); color: var(--text-2); }
+  .checks { display: flex; gap: 20px; justify-content: center; margin-top: 8px; }
+  .checks span { font: 800 40px var(--font-title); padding: 12px 26px; border-radius: 18px; border: 3px solid var(--accent); display: flex; align-items: center; gap: 12px; }
+  .checks svg { width: 40px; height: 40px; }
+  .zig { position: absolute; width: 120px; }
+  .zig path { fill: none; stroke: var(--accent); stroke-width: 3; }
+
+  /* كلمة ضخمة + ختم */
+  .panel { position: absolute; left: 70px; right: 70px; top: 520px; height: 640px; border-radius: 48px; background: #141416; border: 1.5px solid #2f2f33;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--paper); }
+  .huge { font: 900 200px/1.3 var(--font-title); display: flex; align-items: center; gap: 30px; white-space: nowrap; }
+  .huge em { font-style: normal; color: var(--accent); }
+  .from { font: 700 50px var(--font-caption); color: var(--text-2); }
+  .from b { color: var(--paper); font: 900 56px var(--font-title); }
+  .seal2 { width: 150px; height: 150px; flex: none; }
+
+  /* الدعوة + الترجمة + النهاية */
+  .cmt { left: 120px; right: 120px; top: 170px; text-align: center; font: 800 46px var(--font-title); color: var(--ink); background: var(--paper); border-radius: 999px; padding: 18px 30px; box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+  .cmt b { background: var(--accent); padding: 0 16px; border-radius: 10px; }
+  #caps .cap { position: absolute; left: 50px; right: 50px; top: 1560px; text-align: center; white-space: nowrap; font: 700 60px/1.4 var(--font-caption); color: var(--paper); text-shadow: var(--cap-edge), 0 2px 18px rgba(0,0,0,.7); }
+  .cap .y { font: 900 68px var(--font-title); color: var(--accent); }
+  #end { background: #050505; }
+  #end .zf { position: absolute; left: 450px; top: 640px; width: 180px; height: 180px; border-radius: 44px; background: var(--accent); color: var(--ink); display: grid; place-items: center; font: 900 92px var(--font-title); direction: ltr; }
+  #end .nm { position: absolute; top: 870px; left: 0; right: 0; text-align: center; font: 800 44px var(--font-title); color: var(--paper); direction: ltr; letter-spacing: 3px; }
+  #end .h { position: absolute; top: 950px; left: 0; right: 0; text-align: center; font: 800 44px var(--font-title); color: var(--text-2); direction: ltr; }
+  #end .cta { position: absolute; top: 1090px; left: 0; right: 0; text-align: center; font: 900 76px var(--font-title); color: var(--paper); }
+  #end .cta span { background: var(--accent); color: var(--ink); padding: 0 22px; border-radius: 12px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35.5" data-width="1080" data-height="1920">
+  <div class="layer"><div id="footWrap"><video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="33.2" data-volume="0" muted playsinline></video></div></div>
+  <div id="vig" class="layer"></div>
+
+  <!-- شارة المستوى -->
+  <div id="chips" class="el chips"><span class="chip y">التانية باك</span><span class="chip o">نقطة البكالوريا</span></div>
+
+  <!-- البداية أ: 25% الجهوي مشات -->
+  <div id="hA" class="layer">
+    <div id="hAhero" class="hero" style="top:1060px"><span class="ltr">25%</span></div>
+    <div id="hAbox" class="box" style="left:300px;right:300px;top:1092px;height:200px"><i></i><i></i><i></i><i></i></div>
+    <div id="hAstrike" class="strike" style="left:280px;right:280px;top:1190px"></div>
+    <div id="hAover" class="over" style="top:1340px">نقطة الجهوي <b>مشات</b></div>
+  </div>
+
+  <!-- البداية ب: 25% التانية كتضيع + الشريط -->
+  <div id="hB" class="layer">
+    <svg id="ribbon" class="layer" viewBox="0 0 1080 1920"><path id="rib" d="M-80 1900 C 300 1720, 620 1920, 920 1680 S 1150 1300, 1220 1180"/></svg>
+    <div id="hBover" class="over" style="top:990px">و<span class="ltr">25%</span> التانية</div>
+    <div id="hBbox" class="box" style="left:300px;right:300px;top:1092px;height:200px"><i></i><i></i><i></i><i></i></div>
+    <div id="hBhero" class="hero y" style="top:1060px"><span class="ltr">25%</span></div>
+    <div id="hBlab" class="over" style="top:1340px">كتضيع عليك؟</div>
+  </div>
+
+  <!-- 2: مشهد أسود — نقطة الباك 25 / 25 / 50 -->
+  <div id="s2" class="layer dark">
+    <div class="persp"><div class="tilt" id="tilt2">
+      <div class="tt">نقطة البكالوريا</div>
+      <div class="tsub">كتقسم على تلاتة</div>
+      <div class="bar">
+        <div class="seg s25a"><div class="fill" id="f1"></div><span class="num ltr" id="n1">25%</span></div>
+        <div class="seg s25b"><div class="fill" id="f2"></div><span class="num ltr" id="n2">25%</span></div>
+        <div class="seg s50"><div class="fill" id="f3"></div><span class="num ltr" id="n3">50%</span></div>
+      </div>
+      <div class="legend">
+        <div id="lg1" style="width:25%">الجهوي<br><span class="tag gone">مشات</span></div>
+        <div id="lg2" style="width:25%">المراقبة<br><span class="tag now">باقية</span></div>
+        <div id="lg3" style="width:50%">الوطني<small>شهر 6</small></div>
+      </div>
+    </div></div>
+    <svg class="zig" style="left:150px;top:380px" viewBox="0 0 60 30"><path d="M0 28 L15 12 L25 20 L40 4 L48 10 L60 0"/></svg>
+    <svg class="zig" style="right:130px;top:1290px" viewBox="0 0 60 30"><path d="M0 28 L15 12 L25 20 L40 4 L48 10 L60 0"/></svg>
+  </div>
+
+  <!-- 3: بطاقة زجاجية — الفروض على الأبواب -->
+  <div id="gFurud" class="glass" style="left:50px;top:110px;width:600px">
+    <div class="gs">المراقبة المستمرة</div>
+    <div class="gn">الفروض الجاية</div>
+    <div class="grow"><span>الدورة</span><b>الأولى</b></div>
+    <div class="grow"><span>فوقاش؟</span><b>على الأبواب</b></div>
+  </div>
+
+  <!-- 4: كلمة ضخمة + ختم — 3 حوايج -->
+  <div id="s4" class="layer dark">
+    <div class="panel">
+      <div class="from">ضروري <b>خصك ديرهم</b></div>
+      <div class="huge"><span class="ltr">3</span> <em>حوايج</em> <svg class="seal2" viewBox="0 0 24 24"><use href="#sealP"/></svg></div>
+    </div>
+  </div>
+
+  <!-- 5: الحاجة 1 و 2 فبطاقات زجاجية -->
+  <div id="gT1" class="glass" style="left:50px;top:110px;width:620px">
+    <div class="gh"><div class="av ltr">1</div><div><div class="gn">وجّد لكل فرض</div><div class="gs">الحاجة الأولى</div></div></div>
+    <div class="grow"><span>بحال إلا كتوجّد</span><b>للوطني</b></div>
+  </div>
+  <div id="gT2" class="glass" style="left:50px;top:110px;width:700px">
+    <div class="gh"><div class="av ltr">2</div><div><div class="gn" style="font-size:52px">أخطاء الفرض الأول</div><div class="gs">الحاجة التانية</div></div></div>
+    <div class="grow"><span>عرفهم</span><b>وصححهم</b></div>
+  </div>
+
+  <!-- 6: الحاجة 3 — ملخص مائل -->
+  <div id="s6" class="layer dark">
+    <div class="persp" style="top:400px"><div class="tilt" id="tilt6" style="transform:rotateY(18deg) rotateX(9deg)">
+      <div class="tt" style="margin-bottom:10px">3 حوايج للفروض</div>
+      <div class="step done"><div class="n ltr">1</div><div>وجّد لكل فرض بحال الوطني</div></div>
+      <div class="step done"><div class="n ltr">2</div><div>عرف وصحّح أخطاء الفرض الأول</div></div>
+      <div id="st3" class="step cur"><div class="n ltr">3</div><div>ما تضيعش نقط ساهلة<small>خصوصا في</small></div></div>
+      <div class="checks"><span id="ck1"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5 11-11" fill="none" stroke="#FFC400" stroke-width="3.2"/></svg>سلامة الخط</span><span id="ck2"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5 11-11" fill="none" stroke="#FFC400" stroke-width="3.2"/></svg>سلامة اللغة</span></div>
+    </div></div>
+  </div>
+
+  <div id="cmt" class="el cmt">صيفطو لصاحبك <b>اللي مسالي</b></div>
+  <div id="caps" class="layer"></div>
+  <svg id="spark" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4Z" fill="#FFC400"/></svg>
+
+  <div id="end" class="layer"><div class="zf">ZF</div><div class="nm">PROF ZAKARIA FAYKHI</div><div class="h">@zakaria.faykhi</div><div class="cta"><span>احفظ</span> وتابع</div></div>
+
+  <svg width="0" height="0" style="position:absolute"><defs><g id="sealP"><path d="M12 1l2.6 2.2 3.4-.4.9 3.3 3 1.6-1.3 3.2 1.3 3.2-3 1.6-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.6 1.3-3.2L2.1 9.9l3-1.6.9-3.3 3.4.4z" fill="#FFC400"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#0B0B0C" stroke-width="2.4"/></g></defs></svg>
+</div>
+<script>window.START();</script>
+</body>
+</html>
