@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>فيديو 10 · أسئلة الغير فالفرض الثاني</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/captions.js"></script>
+<script src="assets/edit.js"></script>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
+  .layer { position: absolute; inset: 0; overflow: hidden; }
+  .el { position: absolute; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  #footWrap { position: absolute; inset: 0; transform-origin: 540px 760px; }
+  #foot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #vig { background: radial-gradient(ellipse 80% 65% at 50% 42%, transparent 50%, rgba(0,0,0,.55) 100%); }
+  #shade { background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.55) 52%, rgba(0,0,0,.7) 100%); }
+  #spark { position: absolute; top: 70px; right: 70px; width: 60px; height: 60px; }
+
+  .chips { left: 0; right: 0; top: 120px; display: flex; justify-content: center; gap: 16px; }
+  .chip { font: 800 40px var(--font-title); padding: 12px 30px; border-radius: 999px; }
+  .chip.y { background: var(--accent); color: var(--ink); }
+  .chip.o { border: 2.5px solid var(--paper); color: var(--paper); background: rgba(11,11,12,.35); }
+
+  /* بطاقة زجاجية */
+  .glass { position: absolute; padding: 34px; border-radius: 34px; background: rgba(24,24,27,.55); border: 1.5px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 30px 60px rgba(0,0,0,.45); color: var(--paper); }
+  .gh { display: flex; align-items: center; gap: 22px; }
+  .av { width: 110px; height: 110px; border-radius: 50%; background: var(--accent); color: var(--ink); font: 900 64px var(--font-title); display: grid; place-items: center; flex: none; }
+  .gn { font: 900 58px/1.3 var(--font-title); white-space: nowrap; }
+  .gs { font: 600 30px var(--font-caption); color: var(--text-2); }
+  .grow { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; font: 700 36px var(--font-caption); border-top: 1px solid rgba(255,255,255,.15); padding-top: 20px; gap: 30px; white-space: nowrap; }
+  .grow b { color: var(--accent); font: 900 42px var(--font-title); }
+
+  /* الكلمة فإطار + الشريط */
+  .box { position: absolute; border: 3px solid rgba(245,243,238,.9); }
+  .box i { position: absolute; width: 26px; height: 26px; background: var(--accent); }
+  .box i:nth-child(1) { top: -14px; left: -14px; } .box i:nth-child(2) { top: -14px; right: -14px; }
+  .box i:nth-child(3) { bottom: -14px; left: -14px; } .box i:nth-child(4) { bottom: -14px; right: -14px; }
+  .hero { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font: 900 190px/1.3 var(--font-title); color: var(--accent); text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .over { position: absolute; left: 0; right: 0; text-align: center; font: 800 52px var(--font-title); color: var(--paper); text-shadow: var(--cap-edge), 0 4px 18px rgba(0,0,0,.6); }
+  #ribbon path { fill: none; stroke: var(--accent); stroke-width: 120; stroke-linecap: round; }
+
+  /* ورقة الأسئلة */
+  .qtop { left: 0; right: 0; top: 120px; display: flex; justify-content: center; }
+  .qtop span { font: 800 40px var(--font-title); padding: 12px 30px; border-radius: 999px; background: rgba(11,11,12,.55); border: 2.5px solid var(--paper); color: var(--paper); }
+  .qtop b { color: var(--accent); }
+  .sheet { position: absolute; left: 50px; right: 50px; top: 930px; height: 930px; border-radius: 40px; background: var(--paper); color: var(--ink);
+    box-shadow: 0 40px 90px rgba(0,0,0,.6); overflow: hidden; border-top: 10px solid var(--accent); }
+  .sheet .rule { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, transparent 0 71px, rgba(11,11,12,.07) 71px 72px); }
+  .sheet .margin { position: absolute; top: 0; bottom: 0; right: 92px; width: 3px; background: rgba(255,196,0,.8); }
+  .shead { position: absolute; left: 44px; right: 120px; top: 34px; display: flex; justify-content: space-between; align-items: baseline; }
+  .shead .t { font: 900 50px var(--font-title); }
+  .shead .t em { font-style: normal; background: var(--accent); padding: 0 14px; border-radius: 10px; }
+  .shead .p { font: 800 30px var(--font-title); color: #6b6862; }
+  .page { position: absolute; left: 40px; right: 30px; top: 140px; }
+  .q { display: flex; align-items: flex-start; gap: 22px; margin-bottom: 30px; }
+  .q .n { width: 66px; height: 66px; border-radius: 18px; background: var(--ink); color: var(--paper); font: 900 34px var(--font-title); display: grid; place-items: center; flex: none; margin-top: 4px; }
+  .q.cur .n { background: var(--accent); color: var(--ink); }
+  .q .tx { font: 700 44px/1.4 var(--font-caption); text-wrap: balance; }
+  .q .src { display: inline-block; margin-top: 6px; font: 800 30px var(--font-title); padding: 4px 16px; border-radius: 10px; border: 2.5px solid var(--ink); }
+  .q.cur .src { background: var(--accent); border-color: var(--accent); }
+
+  .cmt { left: 110px; right: 110px; top: 170px; text-align: center; font: 800 46px var(--font-title); color: var(--ink); background: var(--paper); border-radius: 999px; padding: 18px 30px; box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+  .cmt b { background: var(--accent); padding: 0 16px; border-radius: 10px; }
+  #caps .cap { position: absolute; left: 50px; right: 50px; top: 1560px; text-align: center; white-space: nowrap; font: 700 60px/1.4 var(--font-caption); color: var(--paper); text-shadow: var(--cap-edge), 0 2px 18px rgba(0,0,0,.7); }
+  .cap .y { font: 900 68px var(--font-title); color: var(--accent); }
+  #end { background: #050505; }
+  #end .zf { position: absolute; left: 450px; top: 640px; width: 180px; height: 180px; border-radius: 44px; background: var(--accent); color: var(--ink); display: grid; place-items: center; font: 900 92px var(--font-title); direction: ltr; }
+  #end .nm { position: absolute; top: 870px; left: 0; right: 0; text-align: center; font: 800 44px var(--font-title); color: var(--paper); direction: ltr; letter-spacing: 3px; }
+  #end .h { position: absolute; top: 950px; left: 0; right: 0; text-align: center; font: 800 44px var(--font-title); color: var(--text-2); direction: ltr; }
+  #end .cta { position: absolute; top: 1090px; left: 0; right: 0; text-align: center; font: 900 76px var(--font-title); color: var(--paper); }
+  #end .cta span { background: var(--accent); color: var(--ink); padding: 0 22px; border-radius: 12px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="34.8" data-width="1080" data-height="1920">
+  <div class="layer"><div id="footWrap"><video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="32.433" data-volume="0" muted playsinline></video></div></div>
+  <div id="vig" class="layer"></div>
+  <div id="shade" class="layer"></div>
+
+  <div id="chips" class="el chips"><span class="chip y">التانية باك</span><span class="chip o">الفلسفة</span></div>
+
+  <!-- 1: الفرض الثاني — سؤال فلسفي -->
+  <div id="gFard" class="glass" style="left:50px;top:250px;width:620px">
+    <div class="gs">المراقبة المستمرة</div>
+    <div class="gn">الفرض الثاني</div>
+    <div id="gFardRow" class="grow"><span>النوع</span><b>سؤال فلسفي</b></div>
+  </div>
+
+  <!-- 2: «الغير» فإطار + الشريط -->
+  <div id="hG" class="layer">
+    <svg id="ribbon" class="layer" viewBox="0 0 1080 1920"><path id="rib" d="M-80 1900 C 300 1720, 620 1920, 920 1680 S 1150 1300, 1220 1180"/></svg>
+    <div id="hGover" class="over" style="top:1000px">مفهوم</div>
+    <div id="hGbox" class="box" style="left:290px;right:290px;top:1100px;height:210px"><i></i><i></i><i></i><i></i></div>
+    <div id="hGhero" class="hero" style="top:1050px">الغير</div>
+  </div>
+
+  <!-- 3: ورقة الأسئلة -->
+  <div id="qtop" class="el qtop"><span><b class="ltr">8</b> أسئلة طاحو فالوطني</span></div>
+  <div id="sheet" class="sheet">
+    <div class="rule"></div><div class="margin"></div>
+    <div class="shead"><div id="h1" class="t"><em>معرفة</em> الغير</div><div id="h2" class="t" style="position:absolute;right:0;top:0"><em>العلاقة</em> مع الغير</div><div class="p"><span class="ltr" id="pg">1/2</span></div></div>
+    <div id="p1" class="page">
+      <div class="q" id="q1"><div class="n ltr">1</div><div><div class="tx">هل يمكن أن أكون متيقنا من معرفة الغير؟</div><span class="src">الوطني <span class="ltr">2010</span> · استدراكي</span></div></div>
+      <div class="q" id="q2"><div class="n ltr">2</div><div><div class="tx">هل معرفتي بذاتي تمكنني فعلا من معرفة الغير؟</div><span class="src">الوطني <span class="ltr">2011</span></span></div></div>
+      <div class="q" id="q3"><div class="n ltr">3</div><div><div class="tx">هل يمكن معرفة الغير عن طريق المماثلة بيني وبينه؟</div><span class="src">الوطني <span class="ltr">2013</span></span></div></div>
+      <div class="q" id="q4"><div class="n ltr">4</div><div><div class="tx">هل يمكن أن نعرف الغير كما نعرف الأشياء؟</div><span class="src">الوطني <span class="ltr">2018</span></span></div></div>
+      <div class="q" id="q5"><div class="n ltr">5</div><div><div class="tx">هل تتعذر معرفة الغير معرفة موضوعية؟</div><span class="src">الوطني <span class="ltr">2022</span> · استدراكي</span></div></div>
+    </div>
+    <div id="p2" class="page">
+      <div class="q" id="q6"><div class="n ltr">6</div><div><div class="tx">هل تشكل حرية الغير عائقا أمام حريتي؟</div><span class="src">الوطني <span class="ltr">2008</span></span></div></div>
+      <div class="q" id="q7"><div class="n ltr">7</div><div><div class="tx">هل الصداقة هي الوجه الوحيد للعلاقة مع الغير؟</div><span class="src">الوطني <span class="ltr">2017</span> · استدراكي</span></div></div>
+      <div class="q" id="q8"><div class="n ltr">8</div><div><div class="tx">هل التواصل هو أساس العلاقة مع الغير؟</div><span class="src">الوطني <span class="ltr">2020</span> · استدراكي</span></div></div>
+    </div>
+  </div>
+
+  <div id="cmt" class="el cmt">كتب فالكومنتير <b>منهجية</b></div>
+  <div id="caps" class="layer"></div>
+  <svg id="spark" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4Z" fill="#FFC400"/></svg>
+
+  <div id="end" class="layer"><div class="zf">ZF</div><div class="nm">PROF ZAKARIA FAYKHI</div><div class="h">@zakaria.faykhi</div><div class="cta"><span>احفظ</span> وتابع</div></div>
+</div>
+<script>window.START();</script>
+</body>
+</html>
