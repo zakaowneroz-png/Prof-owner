@@ -1,9 +1,9 @@
-# فيديو 10: المونطاج = B (كلام، مسرّع 8%) + لقطات صامتة (اليدين مشبوكين، بالسرعة العادية) تحت الأسئلة + C (كلام، مسرّع 8%).
+# فيديو 10: المونطاج = B (كلام، مسرّع 6.5%) + لقطات صامتة (اليدين مشبوكين، بالسرعة العادية) تحت الأسئلة + C (كلام، مسرّع 6.5%).
 # فيديو مطابق للفريم + صوت PCM مطابق للعينة. usage: python3 tools/rough.py [proxy|4k]
 import json, subprocess, sys, wave, numpy as np
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'proxy'
-SP_V, SP_F = 1.08, 1.0
-FILLER = [(44.5, 52.0), (30.8, 36.3), (19.8, 21.57)]
+SP_V, SP_F = 1.065, 1.0
+FILLER = [(44.5, 52.0), (30.8, 33.7)]
 cuts = json.load(open('cuts.json'))
 SEGS = [(a, b, SP_V, 1) for a, b, l in cuts if l == 'B'] + [(a, b, SP_F, 0) for a, b in FILLER] + [(a, b, SP_V, 1) for a, b, l in cuts if l == 'C']
 G = open('work/grade.txt').read().strip()
