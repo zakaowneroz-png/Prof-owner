@@ -56,7 +56,7 @@
 - الفيديو للنشر: `renders/video10-final-1080.mp4` (1080p، 16 Mbps)
 - النسخة 4K الأصلية: `renders/video10-final-4k.mp4`، ونسخة 4K خفيفة للإرسال: `renders/video10-final-4k-share.mp4`
 - الغلاف: `renders/video10-cover-1080.jpg`
-- التريلر للستوري (7 ثواني): `renders/video10-trailer-story.mp4`
+- التريلر (14 ثانية، أبيض وكحل بحال الأفلام): `renders/video10-trailer.mp4`
 - الستوريات: `renders/story-1.png`، `renders/story-2.png`، `renders/story-3.png`
 - الموسيقى: lofi مصنوعة خصيصاً (kit/tools/score2.py)، بلا حقوق. بلا مؤثرات صوتية.
 - مصدر الأسئلة: `ghayr-questions.md` (الامتحانات الوطنية، موقع moutamadris.ma).
