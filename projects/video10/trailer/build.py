@@ -3,7 +3,7 @@ import json, subprocess, os
 FPS = 30
 SRC = 'work/cut-video-4k.mp4'
 os.makedirs('trailer/segs', exist_ok=True)
-BW = "hue=s=0,eq=contrast=1.28:brightness=-0.035,vignette=angle=PI/4.2,noise=alls=9:allf=t+u,format=yuv420p"
+BW = "eq=contrast=1.1:brightness=-0.02:saturation=0.95,vignette=angle=PI/4.2,noise=alls=9:allf=t+u,format=yuv420p"
 # (kind, arg, seconds)
 PLAN = [('black', None, 0.5), ('clip', 0.00, 0.90), ('card', 'k1', 0.90), ('clip', 1.70, 0.85), ('card', 'k2', 0.90)]
 PLAN += [('card', 'y' + y, 0.25) for y in ('2008', '2010', '2011', '2013', '2017', '2018', '2020', '2022')]

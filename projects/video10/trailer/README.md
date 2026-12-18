@@ -1,4 +1,4 @@
-# تريلر فيديو 10 (أبيض وكحل، بحال الأفلام)
+# تريلر فيديو 10 (بالألوان، بحال الأفلام)
 من `projects/video10`:
 1. `cd trailer && mkdir -p png && node cards.cjs && cd ..` (الشاشات الكحلة والكتابة)
 2. `python3 trailer/build.py` (اللقطات من work/cut-video-4k.mp4 + trailer/marks.json)
