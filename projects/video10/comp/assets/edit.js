@@ -1,8 +1,8 @@
 // فيديو 10 «أسئلة الغير فالفرض الثاني» — نفس ستايل فيديو 9 (بطاقة زجاجية، كلمة فإطار + شريط، ورقة) بألوان الهوية.
-// الأوقات = ثواني المونطاج (work/plan.json): B 0–5.03، الأسئلة 5.03–25.97 (الأستاذ ساكت، اليدين مشبوكين)، C 25.97–32.43.
-const DUR = 34.8, CLIP = 32.433;
-const JUMPS = [2.767, 3.433, 5.033, 13.867, 20.333, 25.967, 28.767];
-const Q0 = 5.033, Q1 = 25.967;
+// الأوقات = ثواني المونطاج (work/plan.json): B 0–5.03، الأسئلة 5.03–19.8 (1.5 ث لكل سؤال) (الأستاذ ساكت، اليدين مشبوكين)، C 19.8–26.27.
+const DUR = 28.65, CLIP = 26.267;
+const JUMPS = [2.767, 3.433, 5.033, 12.533, 18.033, 19.8, 22.6];
+const Q0 = 5.033, Q1 = 19.8;
 
 window.START = () => {
   const FACES = ['900 66px "Alexandria"', '800 40px "Alexandria"', '700 40px "Plex Arabic"', '600 30px "Plex Arabic"'];
@@ -56,7 +56,7 @@ function build(tl) {
   tl.to("#sheet", { opacity: 1, y: 0, duration: 0.6, ease: E }, Q0);
   tl.to("#sheet", { opacity: 0, y: 120, filter: "blur(6px)", duration: 0.4, ease: "power2.in" }, Q1 - 0.4);
 
-  const STEP = 2.3, P1 = Q0 + 0.45, FLIP = 17.0, P2 = FLIP + 0.5;
+  const STEP = 1.5, P1 = Q0 + 0.45, FLIP = 13.2, P2 = FLIP + 0.5;
   const rows = [[1, P1], [2, P1 + STEP], [3, P1 + 2 * STEP], [4, P1 + 3 * STEP], [5, P1 + 4 * STEP], [6, P2], [7, P2 + STEP], [8, P2 + 2 * STEP]];
   rows.forEach(([k, t], i) => {
     const el = $("q" + k), n = el.querySelector(".n"), src = el.querySelector(".src");
@@ -79,7 +79,7 @@ function build(tl) {
   tl.set("#pg", { textContent: "2/2" }, FLIP + 0.3);
 
   // ── الدعوة
-  on("cmt", 29.7, 32.4, { from: { y: -24, filter: "blur(6px)" } });
+  on("cmt", 23.53, 26.23, { from: { y: -24, filter: "blur(6px)" } });
 
   // ── الترجمة: سطر واحد، كلمة صفرا
   const holder = $("caps");
