@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>فيديو 11 · صيغ المبالغة</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/captions.js"></script>
+<script src="assets/edit.js"></script>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
+  .layer { position: absolute; inset: 0; overflow: hidden; }
+  .el { position: absolute; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  #footWrap { position: absolute; inset: 0; transform-origin: 540px 760px; }
+  #foot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #vig { background: radial-gradient(ellipse 80% 65% at 50% 42%, transparent 50%, rgba(0,0,0,.55) 100%); }
+  #spark { position: absolute; top: 70px; right: 70px; width: 60px; height: 60px; }
+
+  /* 1 — الكلمة فإطار + شريط */
+  .box { position: absolute; border: 3px solid rgba(245,243,238,.9); }
+  .box i { position: absolute; width: 26px; height: 26px; background: var(--accent); }
+  .box i:nth-child(1) { top: -14px; left: -14px; } .box i:nth-child(2) { top: -14px; right: -14px; }
+  .box i:nth-child(3) { bottom: -14px; left: -14px; } .box i:nth-child(4) { bottom: -14px; right: -14px; }
+  .hero { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; font: 900 140px/1.5 var(--font-title); color: var(--accent); text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .over { position: absolute; left: 0; right: 0; text-align: center; font: 800 52px var(--font-title); color: var(--paper); text-shadow: var(--cap-edge), 0 4px 18px rgba(0,0,0,.6); }
+  #ribbon path { fill: none; stroke: var(--accent); stroke-width: 120; stroke-linecap: round; }
+  #hook1 .w { font: 900 118px/1.4 var(--font-title); color: var(--paper); text-shadow: 0 8px 30px rgba(0,0,0,.6); }
+
+  /* 2 — بطاقة زجاجية */
+  .glass { position: absolute; padding: 34px; border-radius: 34px; background: rgba(24,24,27,.55); border: 1.5px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 30px 60px rgba(0,0,0,.45); color: var(--paper); }
+  .gh { display: flex; align-items: center; gap: 22px; }
+  .av { width: 110px; height: 110px; border-radius: 50%; background: var(--accent); color: var(--ink); font: 900 64px var(--font-title); display: grid; place-items: center; flex: none; }
+  .gn { font: 900 66px var(--font-title); display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+  .gs { font: 600 30px var(--font-caption); color: var(--text-2); }
+  .seal { width: 52px; height: 52px; flex: none; }
+  .grow { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; font: 700 34px var(--font-caption); border-top: 1px solid rgba(255,255,255,.15); padding-top: 20px; gap: 30px; }
+  .grow b { color: var(--accent); font: 900 40px var(--font-title); }
+  .irab { display: flex; gap: 26px; justify-content: center; direction: rtl; }
+  .irab > div { text-align: center; }
+  .irab .w { font: 900 74px/1.5 var(--font-title); }
+  .irab .w.y { color: var(--accent); }
+  .irab .r { font: 600 27px/1.35 var(--font-caption); color: var(--text-2); margin-top: 6px; }
+  .irab .r b { color: var(--paper); font-weight: 700; }
+
+  /* 3 — مشهد أسود ببطاقة مائلة */
+  .dark { background: radial-gradient(circle at 50% 42%, #26262a, #0B0B0C 62%); }
+  .persp { position: absolute; left: 0; right: 0; top: 430px; height: 820px; perspective: 1600px; direction: ltr; }
+  .tilt { margin: 0 auto; width: 840px; min-height: 720px; border-radius: 44px; background: linear-gradient(160deg, #2a2a2e, #141416);
+    border: 2px solid #3a3a3e; border-top: 8px solid var(--accent); transform: rotateY(-18deg) rotateX(9deg); box-shadow: -40px 60px 90px rgba(0,0,0,.7);
+    direction: rtl; padding: 56px 50px; text-align: center; color: var(--paper); }
+  .tt { font: 900 62px var(--font-title); }
+  .slots { display: flex; gap: 22px; justify-content: center; margin: 22px 0 36px; }
+  .slots span { width: 130px; height: 150px; border-radius: 24px; border: 3px solid var(--accent); display: grid; place-items: center; font: 900 92px var(--font-title); }
+  .slots span .fill { position: absolute; }
+  .pair { font: 800 70px/1.6 var(--font-title); }
+  .pair em { font-style: normal; color: var(--accent); }
+  .step { display: flex; align-items: center; gap: 24px; text-align: right; font: 800 50px/1.35 var(--font-title); margin: 26px 0; }
+  .step .n { width: 76px; height: 76px; border-radius: 22px; background: var(--accent); color: var(--ink); display: grid; place-items: center; font: 900 46px var(--font-title); flex: none; }
+  .step small { display: block; font: 600 30px var(--font-caption); color: var(--text-2); }
+  .zig { position: absolute; width: 120px; }
+  .zig path { fill: none; stroke: var(--accent); stroke-width: 3; }
+
+  /* 4 — كلمة ضخمة + ختم */
+  .panel { position: absolute; left: 70px; right: 70px; top: 520px; height: 640px; border-radius: 48px; background: #141416; border: 1.5px solid #2f2f33;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--paper); }
+  .huge { font: 900 210px/1.3 var(--font-title); display: flex; align-items: center; gap: 30px; white-space: nowrap; }
+  .from { font: 700 50px var(--font-caption); color: var(--text-2); }
+  .from b { color: var(--paper); font: 900 56px var(--font-title); }
+  .seal2 { width: 150px; height: 150px; flex: none; }
+
+  /* الدعوة + الترجمة + النهاية */
+  .cmt { left: 140px; right: 140px; top: 170px; text-align: center; font: 800 46px var(--font-title); color: var(--ink); background: var(--paper); border-radius: 999px; padding: 18px 30px; box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+  .cmt b { background: var(--accent); padding: 0 16px; border-radius: 10px; }
+  #caps .cap { position: absolute; left: 50px; right: 50px; top: 1560px; text-align: center; white-space: nowrap; font: 700 60px/1.4 var(--font-caption); color: var(--paper); text-shadow: var(--cap-edge), 0 2px 18px rgba(0,0,0,.7); }
+  .cap .y { font: 900 68px var(--font-title); color: var(--accent); }
+  #end { background: #050505; }
+  #end .zf { position: absolute; left: 450px; top: 640px; width: 180px; height: 180px; border-radius: 44px; background: var(--accent); color: var(--ink); display: grid; place-items: center; font: 900 92px var(--font-title); direction: ltr; }
+  #end .nm { position: absolute; top: 870px; left: 0; right: 0; text-align: center; font: 800 44px var(--font-title); color: var(--paper); direction: ltr; letter-spacing: 3px; }
+  #end .h { position: absolute; top: 950px; left: 0; right: 0; text-align: center; font: 800 44px var(--font-title); color: var(--text-2); direction: ltr; }
+  #end .cta { position: absolute; top: 1090px; left: 0; right: 0; text-align: center; font: 900 76px var(--font-title); color: var(--paper); }
+  #end .cta span { background: var(--accent); color: var(--ink); padding: 0 22px; border-radius: 12px; }
+
+  /* 3 — لوحة الأوزان تحت الأستاذ */
+  #board { position: absolute; left: 44px; right: 44px; top: 1060px; height: 800px; border-radius: 44px; background: linear-gradient(160deg, #222226, #121214);
+    border: 2px solid #34343a; border-top: 8px solid var(--accent); box-shadow: 0 -20px 70px rgba(0,0,0,.6); padding: 34px 44px; color: var(--paper); }
+  #board .bt { text-align: center; font: 900 58px/1.4 var(--font-title); margin-bottom: 14px; }
+  #board .bt small { display: block; font: 600 30px var(--font-caption); color: var(--text-2); }
+  .row { display: flex; align-items: center; gap: 30px; height: 112px; border-top: 1px solid rgba(255,255,255,.1); }
+  .row .wz { width: 250px; flex: none; text-align: center; font: 900 66px/1.45 var(--font-title); color: var(--accent); border-radius: 18px; }
+  .row .ex { font: 800 54px/1.4 var(--font-title); }
+  .row .ex span { color: var(--text-2); font-weight: 600; font-size: 40px; padding: 0 10px; }
+  .tag { display: inline-block; font: 800 32px var(--font-caption); background: var(--accent); color: var(--ink); padding: 2px 16px; border-radius: 10px; }
+  .tag.o { background: transparent; color: var(--paper); border: 2px solid rgba(245,243,238,.7); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="43.633" data-width="1080" data-height="1920">
+  <div class="layer"><div id="footWrap"><video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="41.233" data-volume="0" muted playsinline></video></div></div>
+  <div id="vig" class="layer"></div>
+
+  <!-- البداية: ناعس ← نعّاس فإطار -->
+  <div id="hook1" class="layer">
+    <div id="h1a" class="over" style="top:960px;font-size:60px">ناعس ديما؟</div>
+    <div class="el" style="left:0;right:0;top:1060px;text-align:center"><span class="w" id="h1w" style="position:relative;display:inline-block;color:var(--accent)">نعّاس<div id="h1box" class="box" style="left:-26px;right:-26px;top:18px;bottom:6px"><i></i><i></i><i></i><i></i></div></span></div>
+  </div>
+
+  <!-- 1: «صيغ المبالغة» فإطار + الشريط -->
+  <div id="s1" class="layer">
+    <svg id="ribbon" class="layer" viewBox="0 0 1080 1920"><path id="rib" d="M-80 1900 C 300 1720, 620 1920, 920 1680 S 1150 1300, 1220 1180"/></svg>
+    <div id="s1over" class="over" style="top:1000px">درس التالتة إعدادي</div>
+    <div id="s1box" class="box" style="left:60px;right:60px;top:1095px;height:215px"><i></i><i></i><i></i><i></i></div>
+    <div id="s1hero" class="hero" style="top:1072px;font-size:128px">صيغ المبالغة</div>
+    <div id="s1def" class="over" style="top:1345px;font:700 42px var(--font-caption)">كنحوّلو اسم الفاعل</div>
+    <div id="s1def2" class="over" style="top:1410px;font:800 46px var(--font-title);color:var(--accent)">باش يدل على الكثرة</div>
+  </div>
+
+  <!-- 2: بطاقة زجاجية: نائم ← نوّام -->
+  <div id="gNawwam" class="glass" style="left:50px;top:110px;width:600px">
+    <div class="gs" style="margin-bottom:8px">اسم الفاعل ← صيغة المبالغة</div>
+    <div class="grow" style="border:0;padding:0;margin:0"><span style="font:900 60px var(--font-title)">نائِم</span><span style="color:var(--text-2);font:900 54px var(--font-title)">←</span><b style="font-size:70px">نَوّام</b></div>
+    <div id="gN2" class="grow"><span>كينعس</span><b>بزاف</b></div>
+  </div>
+
+  <!-- 3: الأوزان الخمسة -->
+  <div id="s3" class="layer">
+    <div id="board">
+      <div class="bt">5 أوزان مشهورة<small>من الفعل الثلاثي</small></div>
+      <div id="r1" class="row"><div class="wz">فَعّال</div><div class="ex">أكّال <span>،</span> نَوّام</div></div>
+      <div id="r2" class="row"><div class="wz">مِفْعال</div><div class="ex">مِقدام <span>،</span> مِعطاء</div></div>
+      <div id="r3" class="row"><div class="wz">فَعُول</div><div class="ex">صَبور <span>،</span> غَفور</div></div>
+      <div id="r4" class="row"><div class="wz">فَعِيل</div><div class="ex">سَميع <span>،</span> عَليم</div></div>
+      <div id="r5" class="row"><div class="wz">فَعِل</div><div class="ex">حَذِر <span>،</span> فَطِن</div></div>
+    </div>
+  </div>
+
+  <!-- 4: رد بالك: فعيل -->
+  <div id="gFaeel" class="glass" style="left:50px;right:50px;top:1090px">
+    <div class="gh"><div class="av">!</div><div><div class="gn">رد بالك: <span style="color:var(--accent)">فَعِيل</span></div><div class="gs">كتجي فجوج ديال البلايص</div></div></div>
+    <div id="fa1" class="grow"><span style="font:900 60px var(--font-title)">سَميع</span><span class="tag">صيغة مبالغة</span></div>
+    <div id="fa2" class="grow"><span style="font:900 60px var(--font-title)">كَريم</span><span class="tag o">صفة مشبهة</span></div>
+  </div>
+
+  <!-- 5: نوبتك -->
+  <div id="gTurn" class="glass" style="left:90px;right:90px;top:1130px;text-align:center">
+    <div class="gs">نوبتك · كتب الجواب فالكومنتيرات</div>
+    <div style="font:800 50px/1.6 var(--font-title)">اللي كيكذب بزاف؟</div>
+    <div style="font:900 96px/1.5 var(--font-title)">كَذَبَ <span style="color:var(--text-2);font-size:70px">←</span> <span id="tq" style="display:inline-block;color:var(--accent)">؟</span></div>
+  </div>
+
+  <div id="caps" class="layer"></div>
+  <svg id="spark" viewBox="0 0 10 10"><path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4Z" fill="#FFC400"/></svg>
+
+  <div id="end" class="layer"><div class="zf">ZF</div><div class="nm">PROF ZAKARIA FAYKHI</div><div class="h">@zakaria.faykhi</div><div class="cta"><span>احفظ</span> وتابع</div></div>
+</div>
+<script>window.START();</script>
+</body>
+</html>
