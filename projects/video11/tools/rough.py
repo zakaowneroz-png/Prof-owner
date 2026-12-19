@@ -1,8 +1,8 @@
-# فيديو 11: المونطاج = المحاولات المختارة (G1-B، G2-C، G3-B، G4-B، G5-B) + الأوزان، كلشي مسرّع 6.5%.
+# فيديو 11: المونطاج = المحاولات المختارة (G1-B، G2-C، G3-B، G4-B، G5-B) + الأوزان، كلشي مسرّع 7%.
 # فيديو مطابق للفريم + صوت PCM مطابق للعينة. usage: python3 tools/rough.py [proxy|4k]
 import json, subprocess, sys, wave, numpy as np
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'proxy'
-SP_V, SP_F = 1.065, 1.0
+SP_V, SP_F = 1.07, 1.0
 cuts = json.load(open('cuts.json'))
 SEGS = [(a, b, SP_V, 1) for a, b, l in cuts]
 G = open('work/grade.txt').read().strip()

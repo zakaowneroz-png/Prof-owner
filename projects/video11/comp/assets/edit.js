@@ -1,7 +1,7 @@
 // فيديو 11 «صيغ المبالغة» — نفس ستايل فيديو 8 (اسم الفاعل). كل وقت = ثواني المونطاج (cut16k.json).
 // الحركة هادئة: expo.out / power3.inOut، 0.4–0.6 ث، عنصر واحد كيتحرك فالمرة.
-const DUR = 43.633, CLIP = 41.233;
-const JUMPS = [3.4, 3.933, 4.767, 12.067, 14.833, 18.167, 20.267, 22.767, 24.467, 25.267, 26.933, 27.667, 29.167, 29.867, 32.067, 34.233, 37.267, 38.033];
+const DUR = 43.4, CLIP = 41.0;
+const JUMPS = [3.367, 3.9, 4.7, 11.967, 14.733, 18.067, 20.167, 22.667, 24.333, 25.133, 26.8, 27.533, 29.033, 29.7, 31.867, 34.033, 37.033, 37.8];
 
 window.START = () => {
   const FACES = ['900 66px "Alexandria"', '800 40px "Alexandria"', '700 58px "Plex Arabic"', '600 30px "Plex Arabic"'];
@@ -32,32 +32,32 @@ function build(tl) {
   const card = (id, a, b) => on(id, a, b, { from: { y: -30, scale: 0.96, filter: "blur(10px)" }, d: 0.55 });
 
   // ── البداية: «ناعس» ← «نعّاس» فإطار
-  scene("hook1", 2.48, 4.62);
-  on("h1a", 2.48, null);
-  on("h1w", 4.04, null, { from: { scale: 1.1, filter: "blur(10px)" }, d: 0.5 });
-  boxIn("h1box", 4.16);
+  scene("hook1", 2.468, 4.584);
+  on("h1a", 2.468, null);
+  on("h1w", 4.006, null, { from: { scale: 1.1, filter: "blur(10px)" }, d: 0.5 });
+  boxIn("h1box", 4.126);
 
   // ── 1: «صيغ المبالغة» فإطار + الشريط
-  scene("s1", 4.64, 11.82);
-  on("s1hero", 4.68, null, { from: { y: 40, scale: 1.08, filter: "blur(10px)" }, d: 0.6 });
-  boxIn("s1box", 4.9);
-  on("s1over", 5.3, null);
-  on("s1def", 6.36, null);
-  on("s1def2", 10.18, null);
+  scene("s1", 4.604, 11.72);
+  on("s1hero", 4.644, null, { from: { y: 40, scale: 1.08, filter: "blur(10px)" }, d: 0.6 });
+  boxIn("s1box", 4.832);
+  on("s1over", 5.231, null);
+  on("s1def", 6.286, null);
+  on("s1def2", 10.088, null);
   const rib = $("rib"), L = rib.getTotalLength();
   tl.set(rib, { strokeDasharray: L, strokeDashoffset: L }, 0);
-  tl.to(rib, { strokeDashoffset: 0, duration: 0.9, ease: IO }, 4.76);
+  tl.to(rib, { strokeDashoffset: 0, duration: 0.9, ease: IO }, 4.723);
 
   // ── 2: بطاقة زجاجية: نائم ← نوّام
-  card("gNawwam", 12.4, 14.56);
-  on("gN2", 13.8, null);
+  card("gNawwam", 12.298, 14.448);
+  on("gN2", 13.692, null);
 
   // ── 3: الأوزان الخمسة: الأستاذ فوق، اللوحة تحت
-  tl.to("#footWrap", { y: -170, duration: 0.6, ease: IO }, 14.58);
-  tl.to("#footWrap", { y: 0, duration: 0.6, ease: IO }, 29.74);
-  scene("s3", 14.58, 29.9);
-  tl.fromTo("#board", { y: 120 }, { y: 0, duration: 0.8, ease: E }, 14.58);
-  [["r1", 18.06], ["r2", 20.3], ["r3", 22.8], ["r4", 25.3], ["r5", 27.52]].forEach(([id, t]) => {
+  tl.to("#footWrap", { y: -170, duration: 0.6, ease: IO }, 14.468);
+  tl.to("#footWrap", { y: 0, duration: 0.6, ease: IO }, 29.603);
+  scene("s3", 14.468, 29.733);
+  tl.fromTo("#board", { y: 120 }, { y: 0, duration: 0.8, ease: E }, 14.468);
+  [["r1", 17.945], ["r2", 20.2], ["r3", 22.7], ["r4", 25.166], ["r5", 27.384]].forEach(([id, t]) => {
     on(id, t, null, { from: { x: 40, filter: "blur(8px)" }, d: 0.45 });
     tl.set(`#${id} .wz`, { backgroundColor: "rgba(255,196,0,0)", color: "#FFC400" }, 0);
     tl.to(`#${id} .wz`, { backgroundColor: "#FFC400", color: "#0B0B0C", duration: 0.25, ease: "power2.out" }, t + 0.1);
@@ -65,13 +65,13 @@ function build(tl) {
   });
 
   // ── 4: رد بالك: فعيل = مبالغة أو صفة مشبهة
-  card("gFaeel", 30.0, 37.9);
-  on("fa1", 34.44, null);
-  on("fa2", 37.06, null);
+  card("gFaeel", 29.832, 37.663);
+  on("fa1", 34.239, null);
+  on("fa2", 36.847, null);
 
   // ── 5: نوبتك: كَذَبَ ← ؟
-  card("gTurn", 38.0, CLIP);
-  on("tq", 39.6, null, { from: { scale: 1.25, filter: "blur(10px)" }, d: 0.5 });
+  card("gTurn", 37.763, CLIP);
+  on("tq", 39.36, null, { from: { scale: 1.25, filter: "blur(10px)" }, d: 0.5 });
 
   // ── الترجمة: سطر واحد، كلمة صفرا
   const holder = $("caps");
