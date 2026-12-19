@@ -49,4 +49,5 @@
 - النسخة 4K الأصلية: `renders/video11-final-4k.mp4`، ونسخة 4K خفيفة للإرسال: `renders/video11-final-4k-share.mp4`
 - الغلاف: `renders/video11-cover-1080.jpg`
 - الستوريات: `renders/story-1.png`، `renders/story-2.png`، `renders/story-3.png`
+- التريلر (16 ثانية، بالألوان بحال الأفلام، ضربات + صوتك): `renders/video11-trailer.mp4`
 - الموسيقى: lofi مصنوعة خصيصاً (kit/tools/score2.py)، بلا حقوق. بلا مؤثرات صوتية.
