@@ -1,0 +1,69 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Alexandria;src:url(alexandria-arabic-900-normal.woff2);font-weight:900;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+00AB,U+00BB}
+@font-face{font-family:Alexandria;src:url(alexandria-arabic-800-normal.woff2);font-weight:800;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF,U+00AB,U+00BB}
+@font-face{font-family:Alexandria;src:url(alexandria-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00AA,U+00AC-00BA,U+00BC-00FF}
+@font-face{font-family:Alexandria;src:url(alexandria-latin-800-normal.woff2);font-weight:800;unicode-range:U+0000-00AA,U+00AC-00BA,U+00BC-00FF}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--y:#FFC400;--k:#0B0B0C;--p:#F5F3EE;--line:#DDD8CD}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Alexandria,sans-serif;background:var(--y);color:var(--k)}
+.chip{position:absolute;top:300px;left:64px;font:800 30px Alexandria;padding:12px 28px;border:2.5px solid var(--k);border-radius:999px;z-index:5}
+.zf{position:absolute;top:290px;right:64px;width:76px;height:76px;border-radius:18px;background:var(--k);display:grid;place-items:center;font:900 34px Alexandria;color:var(--y);letter-spacing:-2px;direction:ltr;z-index:5}
+/* the sheet */
+.sheet{position:absolute;left:130px;top:410px;width:820px;height:800px;background:var(--p);filter:drop-shadow(0 18px 28px rgba(11,11,12,.28))}
+.pic{position:absolute;left:34px;top:34px;right:34px;bottom:34px;background:url(frame.jpg) 50% 28%/112% auto no-repeat}
+.tape{position:absolute;width:190px;height:58px;background:rgba(245,243,238,.72);box-shadow:0 2px 6px rgba(11,11,12,.15);display:none;z-index:3}
+.clip{display:none;position:absolute;z-index:3}
+.fold{display:none}
+.txt{position:absolute;left:0;right:0;top:1270px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+h1{font:900 118px/1.2 Alexandria;white-space:nowrap}
+h1 b{font-weight:900;background:var(--k);color:var(--y);padding:0 22px;border-radius:20px}
+h2{font:800 42px/1.3 Alexandria}
+.tags{display:flex;gap:22px;margin-top:6px}
+.tag{font:800 44px Alexandria;padding:10px 30px;border:3px solid var(--k);border-radius:22px}
+
+/* 1: printed photo, tilted, two tapes */
+.v1 .sheet{transform:rotate(-3deg);height:820px}
+.v1 .pic{bottom:120px}
+.v1 .tape{display:block}
+.v1 .t1{top:-26px;left:-40px;transform:rotate(-32deg)}
+.v1 .t2{top:-22px;right:-40px;transform:rotate(28deg)}
+
+.cap{display:none;position:absolute;left:0;right:0;bottom:30px;text-align:center;font:900 52px Alexandria}
+.cap b{font-weight:900;border-bottom:7px solid var(--y)}
+
+/* 2: torn sheet (edges cut by JS) */
+.v2 .sheet{transform:rotate(1.5deg)}
+
+/* 3: notebook sheet with a yellow margin line and a paper clip */
+.v3 .sheet{background:var(--p) repeating-linear-gradient(to bottom,transparent 0 47px,var(--line) 47px 48px);transform:rotate(-1.5deg)}
+.v3 .sheet::after{content:"";position:absolute;top:0;bottom:0;right:58px;width:4px;background:var(--y)}
+.v3 .pic{left:40px;right:96px;top:70px;bottom:70px;border:10px solid #fff;box-shadow:0 6px 14px rgba(11,11,12,.25);transform:rotate(2deg)}
+.v3 .clip{display:block;top:-46px;left:150px;width:74px;height:200px;border:9px solid var(--k);border-radius:40px;transform:rotate(-8deg)}
+.v3 .clip::after{content:"";position:absolute;left:12px;right:12px;top:22px;bottom:40px;border:9px solid var(--k);border-radius:30px;border-top-color:var(--k)}
+
+/* 4: dog-eared sheet (folded corner) */
+.v4 .sheet{clip-path:polygon(0 0,calc(100% - 150px) 0,100% 150px,100% 100%,0 100%)}
+.v4 .fold{display:block;position:absolute;left:800px;top:410px;width:150px;height:150px;background:linear-gradient(225deg,var(--y) 50%,#D9D4C8 50%);filter:drop-shadow(-6px 8px 8px rgba(11,11,12,.25));z-index:2}
+</style></head><body>
+<div class="chip">الثالثة إعدادي · اللغة العربية</div>
+<div class="zf"><span>ZF</span></div>
+<div class="sheet"><div class="pic"></div><div class="cap">اسم <b>الفاعل</b></div><div class="tape t1"></div><div class="tape t2"></div><div class="clip"></div></div>
+<div class="fold"></div>
+<div class="txt">
+  <h1>صيغ <b>المبالغة</b> فدقيقة</h1>
+  <h2>5 أوزان كتجي فالامتحان المحلي</h2>
+  <div class="tags"><span class="tag">فَعّال</span><span class="tag">مِفْعال</span><span class="tag">فَعُول</span></div>
+</div>
+<script>
+const [v0,img]=location.hash.slice(1).split('-');const v=v0||'3';if(img)document.querySelector('.pic').style.backgroundImage=`url(${img})`;document.body.className='v'+v;
+if(v==='1')document.querySelector('.txt h1').parentElement.style.top='1290px';
+if(v==='2'){ // torn top and bottom edges, fixed seed so renders repeat
+  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  const W=820,H=800,step=18,pts=[];
+  for(let x=0;x<=W;x+=step)pts.push(`${x}px ${8+r()*22}px`);
+  for(let x=W;x>=0;x-=step)pts.push(`${x}px ${H-8-r()*22}px`);
+  document.querySelector('.sheet').style.clipPath=`polygon(${pts.join(',')})`;
+}
+document.fonts.ready.then(()=>{const h=document.querySelector('h1');let f=118;while(h.scrollWidth>960&&f>60){f-=2;h.style.fontSize=f+'px'}});
+</script></body></html>
