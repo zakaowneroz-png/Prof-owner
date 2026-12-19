@@ -1,0 +1,10 @@
+raw/
+ref/
+work/
+renders/
+comp/assets/audio/
+comp/.hyperframes/
+*.mp4
+*.wav
+*.mp3
+*.bin
