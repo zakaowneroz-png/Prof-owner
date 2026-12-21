@@ -15,7 +15,7 @@ read -r W H FR NF < <(ffprobe -v error -select_streams v:0 -count_packets -show_
   | python3 -c "import json,sys;s=json.load(sys.stdin)['streams'][0];print(s['width'],s['height'],s['r_frame_rate'],s['nb_read_packets'])")
 FPS=$(python3 -c "a,b='$FR'.split('/');print(round(int(a)/int(b),3))")
 VDUR=$(python3 -c "print(round($NF/$FPS,3))")
-case "${W}x${H}" in 1080x1920|2160x3840) ok "المقاس ${W}x${H}";; *) bad "المقاس ${W}x${H} (خاصو 1080x1920 أو 2160x3840)";; esac
+case "${W}x${H}" in 1080x1920|2160x3840|1920x1080|3840x2160) ok "المقاس ${W}x${H}";; *) bad "المقاس ${W}x${H} (خاصو 1080x1920 أو 2160x3840، وأفقي 1920x1080 أو 3840x2160)";; esac
 [ "$FPS" = "30.0" ] && ok "30 fps" || bad "الفريمات ${FPS} fps (خاصها 30)"
 
 if ffprobe -v error -select_streams a:0 -show_entries stream=codec_type -of csv=p=0 "$V" | grep -q audio; then
@@ -35,7 +35,7 @@ fi
 if [ $SHEET = 1 ]; then
   S="${V%.*}-sheet.jpg"
   SEL=$(python3 -c "n=$NF;print('+'.join(f'eq(n\\\\,{int(n*(k+.5)/15)})' for k in range(15)))")
-  ffmpeg -nostdin -v error -y -i "$V" -vf "select='$SEL',scale=216:384,tile=5x3:padding=6:color=black" -frames:v 1 -fps_mode vfr "$S" \
+  ffmpeg -nostdin -v error -y -i "$V" -vf "select='$SEL',scale=$([ "$W" -gt "$H" ] && echo 640:360 || echo 216:384),tile=5x3:padding=6:color=black" -frames:v 1 -fps_mode vfr "$S" \
     && ok "صورة 15 لحظة: $S" || warn "ما تصاوبتش صورة اللحظات"
 fi
 
