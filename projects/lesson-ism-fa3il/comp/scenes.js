@@ -1,16 +1,8 @@
-// كل عنصر: a=وقت الظهور، data-m=وقت خط القلم الأصفر، data-x=وقت الشطب، data-b=شريط الوقت. الأوقات من work/words.json
-const LEAD=.07, T=t=>{t=+t;let i=1;while(i<MAP.length-1&&MAP[i][0]<t)i++;const[a,b]=MAP[i-1],[c,d]=MAP[i];return b+(t-a)*(d-b)/(c-a)};
-const A=(t,c,h,tag='div')=>`<${tag} class="${c}" data-a="${t}">${h}</${tag}>`;
-const M=(t,h,c='')=>`<span class="m ${c}" data-m="${t}">${h}</span>`;
-const X=(t,h)=>`<span class="x">${h}<u data-x="${t}"></u></span>`;
-const ar='<svg class="ar" viewBox="0 0 110 44" fill="none" stroke="#0B0B0C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M104 22H8M26 6L8 22l18 16"/></svg>';
-const R=(a,l,b,r)=>`<div class="row"><div class="w" data-a="${a}" style="width:760px;font-size:70px">${l}</div><div class="row" data-a="${b}">${ar}<span class="w">${r}</span></div></div>`;
-const CH=['','1 · شنو هو؟','2 · كيفاش نصاوبوه؟','3 · شنو كيدير فالجملة؟','4 · فالامتحان'];
-const card=(t,q,ta,s,tn,n)=>`<div class="card" data-a="${t}">${q}<strong data-a="${ta}">${s}</strong><span data-a="${tn}" style="display:block">${n}</span></div>`;
+// الدرس الكامل (16:9). a=ظهور، data-m=خط القلم، data-x=شطب، data-w=كتابة، data-c=ضغطة الزر. الأوقات من work/words-v1.json وكيتحولو بـ map.js
 const S=[
 [0,0,`<div class="ph"><div></div></div><div class="in side"><div class="xl" style="text-align:right;font-size:122px">اسم ${M(.25,'الفاعل')}</div>${A(1.1,'h','الامتحان المحلي')}${A(4,'note','القواعد كتجيك صعيبة؟')}${A(7.9,'note','ماشي مشكل، ماشي غير نتا.')}</div>`],
 [9.8,0,`<div class="in">${A(10.1,'h','خطوة بخطوة، بلا تعقيد')}${A(11,'row','<div class="num">1</div><div class="h">شنو هو؟</div>')}${A(11.7,'row','<div class="num">2</div><div class="h">كيفاش نصاوبوه؟</div>')}${A(12.4,'row','<div class="num">3</div><div class="h">شنو كيدير فالجملة؟</div>')}${A(14.2,'h','وفالأخير: '+M(16.5,'جملة وحدة تحفظها')+' للمحلي')}</div>`],
-[19.2,0,`<div class="in">${A(19.8,'xl','دير '+M(20.2,'أبوني'))}${A(20.7,'h c','وخلي ليا فالكومنتير:')}${A(22.2,'h c','شنو الدرس اللي ما فهمتيش؟')}</div>`],
+[19.2,0,`<div class="in"><div class="xl">${WR(19.6,'دير '+M(20.3,'أبوني'))}</div>${YT(19.8,20.7)}${A(20.7,'h c','وخلي ليا فالكومنتير:')}${A(22.2,'h c','شنو الدرس اللي ما فهمتيش؟')}</div>`],
 [27.3,1,`<div class="in">${A(27.5,'h','نبداو بحوايج كتعرفهم')}${R(29.7,'اللي كيكتب',31,M(31.1,'كاتِب'))}${R(31.8,'اللي كيلعب',33.2,M(33.3,'لاعِب'))}${R(33.9,'<span style="font-size:58px">اللي كيسوق الطوموبيل</span>',35.8,M(35.9,'سائِق'))}</div>`],
 [36.5,1,`<div class="in">${A(36.9,'row j',`<span class="w">كاتِب</span><span class="w">لاعِب</span><span class="w">سائِق</span>`)}${A(39.4,'big','شكون اللي '+M(39.8,'دار الفعل'))}${A(41,'card c','<strong>اسم الفاعل</strong>اسم مشتق من الفعل، كيدل على اللي دار الفعل')}${A(42.4,'note c','رد البال: «اسم الفاعل» نوع ديال الكلمة، و«الفاعل» إعراب.')}</div>`],
 [43,1,`<div class="in">${A(43.1,'h','جرب معايا')}${R(43.9,'اللي كيسمع؟',44.7,M(44.8,'سامِع'))}${R(45.8,'اللي كينجح؟',46.7,M(46.8,'ناجِح'))}${A(48.2,'h','شفتي؟ راه ساهلة.')}</div>`],
@@ -36,34 +28,5 @@ const S=[
 [302.2,4,`<div class="in">${A(302.4,'h','وهاكا كتكتب الجواب:')}<div class="card ans" data-a="303.3" style="flex:none">${[[304.3,M(304.4,'قارئاً','t')+':'],[305.4,'اسم فاعل من الفعل «قرأ»،'],[308.9,'عمل عمل فعله'],[311.6,'لأنه وقع '+M(313.4,'حالاً','t')+'،'],[314.3,'فرفع فاعلاً ضميراً مستتراً تقديره «هو»،'],[317.9,'ونصب مفعولاً به: «الجريدةَ».']].map(r=>A(r[0],'',r[1],'span')).join(' ')}</div></div>`],
 [322,4,`<div class="in" style="gap:20px">${A(322.9,'h','الخلاصة')}${[[324.8,'اسم الفاعل','كيدل على اللي دار الفعل'],[327,'3 حروف','على وزن '+M(329,'فاعِل')],[329.6,'أكثر من 3',M(331,'مُـ')+' بلاصة الياء + كسرة قبل الآخر'],[336.2,'فيه «ال»','كيعمل ديما'],[338,'بلا «ال»','حاضر ولا مستقبل + كلمة كيتعلق بيها']].map(r=>`<div class="row" data-a="${r[0]}"><div class="tag" style="width:350px;text-align:center">${r[1]}</div><div class="h" style="font-size:54px">${r[2]}</div></div>`).join('')}</div>`],
 [346.2,4,`<div class="in">${A(346.3,'h c','كتب لي فالتعليقات')}${A(347.8,'big','اللي كيرسم، شنو كنسميوه؟').replace('class="big"','class="big" style="font-size:92px"')}${A(348.7,'h c','اسم الفاعل من رَسَمَ على وزن '+M(349.2,'فاعِل'))}</div>`],
-[350.1,0,`<div class="ph"><div></div></div><div class="in side">${A(350.7,'big','دير '+M(351.1,'أبوني')).replace('class="big"','class="big" style="text-align:right"')}${A(352.9,'h','بغيتي تقرا معايا فالقسم؟')}${A(355.3,'note','مراكز متعددة فالدار البيضاء')}${A(359,'note','الرقم كاين فالوصف')}${A(360.1,'h','بالتوفيق فالمحلي')}${A(361.2,'note','<span dir="ltr" style="font:900 44px Alexandria">@zakaria.faykhi</span>')}</div>`],
+[350.1,0,`<div class="ph"><div></div></div><div class="in side" style="gap:16px"><div class="big" style="text-align:right;font-size:92px">${WR(350.6,'دير '+M(351.2,'أبوني'))}</div>${YT(350.9,351.8)}${A(352.9,'h','بغيتي تقرا معايا فالقسم؟')}<div class="note">${A(355.3,'','مراكز متعددة فالدار البيضاء،','span')} ${A(359,'','الرقم فالوصف','span')}</div>${A(360.1,'h','بالتوفيق فالمحلي')}${A(361.2,'note','<span dir="ltr" style="font:900 44px Alexandria">@ostad.zakaria</span>')}</div>`],
 ];
-S.forEach(s=>s[0]=T(s[0]));
-const st=document.getElementById('st');
-st.innerHTML=S.map(s=>`<div class="sh">${s[2]}</div>`).join('');
-for(const k of['a','m','x'])st.querySelectorAll(`[data-${k}]`).forEach(n=>n.dataset[k]=T(n.dataset[k]));
-st.querySelectorAll('[data-b]').forEach(n=>n.dataset.b=n.dataset.b.split(',').map(T));
-const sh=[...st.children], it=sh.map(e=>({a:[...e.querySelectorAll('[data-a]')],m:[...e.querySelectorAll('[data-m]')],x:[...e.querySelectorAll('[data-x]')],b:[...e.querySelectorAll('[data-b]')]}));
-const P=(t,s,d)=>Math.min(1,Math.max(0,(t-s+LEAD)/d)), eo=p=>p>=1?1:1-2**(-10*p), io=p=>p<.5?4*p*p*p:1-(2-2*p)**3/2;
-const bars=[...document.querySelectorAll('.nav i')], ch=document.getElementById('ch'), TR=.6;
-window.DUR=DUR; window.S=S;
-window.seek=t=>{let k='',c=0;S.forEach((s,i)=>{if(t>=s[0])c=i});
- sh.forEach((e,i)=>{const cur=i===c, p=c?io(Math.min(1,(t-S[c][0])/TR)):1, out=i===c-1&&p<1;
-  e.style.display=cur||out?'block':'none'; if(!cur&&!out)return;
-  const r=i%2?.35:-.35;                                    // الورقة القديمة كتمشي لليسار، والجديدة تحتها
-  e.style.zIndex=out?2:1; e.style.transform=out?`translateX(${-2050*p}px) rotate(${r-3*p}deg)`:`rotate(${r}deg)`;
-  k+=i+':'+p.toFixed(4);
-  it[i].a.forEach(n=>{const q=eo(P(t,+n.dataset.a,.55));n.style.opacity=q;n.style.transform=`translateY(${(1-q)*28}px)`;if(n.tagName==='SPAN'&&!n.style.display)n.style.display='inline-block';k+=','+q.toFixed(3)});
-  it[i].m.forEach(n=>{const q=io(P(t,+n.dataset.m,.5));n.style.backgroundSize=q*100+'% 100%';k+=','+q.toFixed(3)});
-  it[i].x.forEach(n=>{const q=io(P(t,+n.dataset.x,.4));n.style.transform=`scaleX(${q})`;k+=','+q.toFixed(3)});
-  it[i].b.forEach(n=>{const [u,v]=n.dataset.b.split(',').map(Number),q=1-P(t,u,v-u);n.style.transform=`scaleX(${q})`;k+=','+q.toFixed(3)});
- });
- const n=S[c][1]; ch.textContent=CH[n]; bars.forEach((b,i)=>b.className=i<n?'on':''); document.querySelector('.bars').style.display=n?'flex':'none';
- return k};
-// كشف الكتابة اللي خارجة على الورقة
-window.over=()=>{const e=sh.find(x=>x.style.display==='block'&&x.style.zIndex==1),n=e.querySelector('.in'),R=n.getBoundingClientRect(),bad=[];
- let lo=1e9,hi=0;[...n.children].forEach(c=>{const r=c.getBoundingClientRect();lo=Math.min(lo,r.top);hi=Math.max(hi,r.bottom)});
- if(lo<R.top-12||hi>R.bottom+12)bad.push('عمودي '+Math.round(hi-lo)+'>'+Math.round(R.height));
- n.querySelectorAll('*').forEach(c=>{const r=c.getBoundingClientRect();if(r.width&&(r.left<R.left-14||r.right>R.right+14))bad.push('أفقي '+c.textContent.slice(0,30));
-  if(c.scrollWidth>c.clientWidth+6&&c.clientWidth)bad.push('فايض '+c.textContent.slice(0,30))});return [...new Set(bad)]};
-seek(0);

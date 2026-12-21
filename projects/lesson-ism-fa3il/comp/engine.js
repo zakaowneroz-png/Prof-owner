@@ -1,0 +1,34 @@
+S.forEach(s=>s[0]=T(s[0]));
+const st=document.getElementById('st');
+st.innerHTML=S.map(s=>`<div class="sh">${s[2]}</div>`).join('');
+for(const k of['a','m','x','w','c'])st.querySelectorAll(`[data-${k}]`).forEach(n=>n.dataset[k]=T(n.dataset[k]));
+st.querySelectorAll('[data-b]').forEach(n=>n.dataset.b=n.dataset.b.split(',').map(T));
+const sh=[...st.children], it=sh.map(e=>({a:[...e.querySelectorAll('[data-a]')],m:[...e.querySelectorAll('[data-m]')],x:[...e.querySelectorAll('[data-x]')],b:[...e.querySelectorAll('[data-b]')],w:[...e.querySelectorAll('[data-w]')],c:[...e.querySelectorAll('[data-c]')]}));
+const P=(t,s,d)=>Math.min(1,Math.max(0,(t-s+LEAD)/d)), eo=p=>p>=1?1:1-2**(-10*p), io=p=>p<.5?4*p*p*p:1-(2-2*p)**3/2;
+const bars=[...document.querySelectorAll('.nav i')], ch=document.getElementById('ch'), TR=.6;
+window.DUR=DUR; window.S=S;
+window.seek=t=>{let k='',c=0;S.forEach((s,i)=>{if(t>=s[0]-1e-6)c=i});
+ sh.forEach((e,i)=>{const cur=i===c, p=c?io(Math.min(1,(t-S[c][0])/TR)):1, out=i===c-1&&p<1;
+  e.style.display=cur||out?'block':'none'; if(!cur&&!out)return;
+  const r=i%2?.35:-.35;                                    // الورقة القديمة كتمشي لليسار، والجديدة تحتها
+  e.style.zIndex=out?2:1; e.style.transform=out?`translateX(${-2050*p}px) rotate(${r-3*p}deg)`:`rotate(${r}deg)`;
+  k+=i+':'+p.toFixed(4);
+  it[i].a.forEach(n=>{const q=eo(P(t,+n.dataset.a,.55));n.style.opacity=q;n.style.transform=`translateY(${(1-q)*28}px)`;if(n.tagName==='SPAN'&&!n.style.display)n.style.display='inline-block';k+=','+q.toFixed(3)});
+  it[i].m.forEach(n=>{const q=io(P(t,+n.dataset.m,.5));n.style.backgroundSize=q*100+'% 100%';k+=','+q.toFixed(3)});
+  it[i].x.forEach(n=>{const q=io(P(t,+n.dataset.x,.4));n.style.transform=`scaleX(${q})`;k+=','+q.toFixed(3)});
+  it[i].w.forEach(n=>{const q=P(t,+n.dataset.w,.7);n.style.clipPath=`inset(-20% -5% -20% ${105-110*q}%)`;k+=','+q.toFixed(3)});
+  it[i].c.forEach(n=>{const c=+n.dataset.c,g=io(P(t,c-.6,.6)),z=P(t,c,.12)-P(t,c+.12,.16),d=P(t,c+.1,.01),o=1-P(t,c+.7,.3),pl=n.querySelector('.pill'),cu=n.querySelector('.cur');
+   pl.style.transform=`scale(${1-.09*z})`;pl.className='pill'+(d?' done':'');cu.style.opacity=g*o;cu.style.transform=`translate(${(1-g)*-120}px,${(1-g)*110}px) scale(${1-.12*z})`;k+=','+[g,z,d,o].map(v=>v.toFixed(3))});
+  it[i].b.forEach(n=>{const [u,v]=n.dataset.b.split(',').map(Number),q=1-P(t,u,v-u);n.style.transform=`scaleX(${q})`;k+=','+q.toFixed(3)});
+ });
+ if(window.CAP)k+=CAP(t);
+ if(!ch)return k;
+ const n=S[c][1]; ch.textContent=CH[n]; bars.forEach((b,i)=>b.className=i<n?'on':''); document.querySelector('.bars').style.display=n?'flex':'none';
+ return k};
+// كشف الكتابة اللي خارجة على الورقة
+window.over=()=>{const e=sh.find(x=>x.style.display==='block'&&x.style.zIndex==1),n=e.querySelector('.in'),R=n.getBoundingClientRect(),bad=[];
+ let lo=1e9,hi=0;[...n.children].forEach(c=>{const r=c.getBoundingClientRect();lo=Math.min(lo,r.top);hi=Math.max(hi,r.bottom)});
+ if(lo<R.top-12||hi>R.bottom+12)bad.push('عمودي '+Math.round(hi-lo)+'>'+Math.round(R.height));
+ n.querySelectorAll('*').forEach(c=>{const r=c.getBoundingClientRect();if(r.width&&(r.left<R.left-14||r.right>R.right+14))bad.push('أفقي '+c.textContent.slice(0,30));
+  if(c.scrollWidth>c.clientWidth+6&&c.clientWidth)bad.push('فايض '+c.textContent.slice(0,30))});return [...new Set(bad)]};
+seek(0);
