@@ -58,6 +58,12 @@
 
 دير أبوني، وصيفط الدرس لصحابك فالقسم.
 
+## 4. ستوري إنستغرام
+
+الصورة: `renders/story-youtube.png`. حط ملصق الرابط (Link) فالبلاصة الخاوية تحت السهم.
+- الرابط: https://youtu.be/i603b4Bjhv8
+- نص الملصق: شوف الدرس كامل
+
 ## الملفات
 - الفيديو 4K: `renders/ism-fa3il-4k.mp4` · نسخة 1080p: `renders/ism-fa3il-1080p-v2.mp4`
 - الشورتس: `renders/short1.mp4` و`short2.mp4` و`short3.mp4`
