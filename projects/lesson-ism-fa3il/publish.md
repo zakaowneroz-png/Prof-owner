@@ -61,5 +61,5 @@
 ## الملفات
 - الفيديو 4K: `renders/ism-fa3il-4k.mp4` · نسخة 1080p: `renders/ism-fa3il-1080p-v2.mp4`
 - الشورتس: `renders/short1.mp4` و`short2.mp4` و`short3.mp4`
-- الصورة المصغرة: `renders/thumb1.jpg` و`thumb2.jpg` و`thumb3.jpg`
+- الصورة المصغرة: `renders/thumb1.jpg` (اختيار الأستاذ)
 - الموسيقى مصنوعة خصيصاً للدرس (`kit/tools/score2.py`)، بلا حقوق.
