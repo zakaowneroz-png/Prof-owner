@@ -1,0 +1,107 @@
+[
+{
+"kind": "black",
+"arg": null,
+"at": 0.0,
+"dur": 0.4,
+"src": null
+},
+{
+"kind": "clip",
+"arg": 1.63,
+"at": 0.4,
+"dur": 1.6,
+"src": 1.63
+},
+{
+"kind": "card",
+"arg": "k1",
+"at": 2.0,
+"dur": 0.9,
+"src": null
+},
+{
+"kind": "clip",
+"arg": 3.22,
+"at": 2.9,
+"dur": 1.4,
+"src": 3.22
+},
+{
+"kind": "card",
+"arg": "k2",
+"at": 4.3,
+"dur": 0.9,
+"src": null
+},
+{
+"kind": "card",
+"arg": "w1",
+"at": 5.2,
+"dur": 0.3,
+"src": null
+},
+{
+"kind": "card",
+"arg": "w2",
+"at": 5.5,
+"dur": 0.3,
+"src": null
+},
+{
+"kind": "card",
+"arg": "w3",
+"at": 5.8,
+"dur": 0.3,
+"src": null
+},
+{
+"kind": "card",
+"arg": "w4",
+"at": 6.1,
+"dur": 0.3,
+"src": null
+},
+{
+"kind": "card",
+"arg": "w5",
+"at": 6.4,
+"dur": 0.3,
+"src": null
+},
+{
+"kind": "clip",
+"arg": 16.35,
+"at": 6.7,
+"dur": 1.6,
+"src": 16.35
+},
+{
+"kind": "black",
+"arg": null,
+"at": 8.3,
+"dur": 0.4,
+"src": null
+},
+{
+"kind": "hold",
+"arg": 29.6,
+"at": 8.7,
+"dur": 2.8,
+"src": 29.6
+},
+{
+"kind": "clip",
+"arg": 39.16,
+"at": 11.5,
+"dur": 1.7,
+"src": 39.16
+},
+{
+"kind": "end",
+"arg": "end",
+"at": 13.2,
+"dur": 3.0,
+"src": null
+}
+]
