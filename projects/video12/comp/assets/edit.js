@@ -31,8 +31,8 @@ function build(tl) {
   pic("pClass", 4.45, 5.14, 2);
   pic("pWrite", 11.0, 13.6, 2);
   pic("pRed", 13.6, 18.46, -2);
-  pic("pCal", 21.9, 27.68, 1.5);
-  pic("pBrain", 27.7, 32.3, -1.5);
+  pic("spc", 21.9, 28.35, 0);
+  pic("pBrain", 28.2, 32.3, -1.5);
   // خط القلم الأحمر فوق الصورة ملي كيقول «حمر»
   const rl = $("redline"), RL = rl.getTotalLength();
   tl.set(rl, { strokeDasharray: RL, strokeDashoffset: RL }, 0);
@@ -55,17 +55,23 @@ function build(tl) {
   tl.to("#name", { opacity: 1, x: 0, duration: 0.5, ease: E }, 5.2);
   tl.to("#name", { opacity: 0, duration: 0.25 }, 7.0);
 
-  // الخط ديال المراجعة التباعدية: كل مدة كتبان ملي كيقولها
-  tl.set("#tline", { opacity: 0 }, 0);
-  tl.to("#tline", { opacity: 1, duration: 0.3 }, 22.1);
-  tl.to("#tline", { opacity: 0, duration: 0.3 }, 27.68);
-  [["d0", 22.9], ["d1", 23.76], ["d2", 24.9], ["d3", 25.96], ["d4", 27.38]].forEach(([id, t], i) => {
-    tl.set($(id), { opacity: 0, scale: 0.6 }, 0);
-    if (i > 0) { tl.set(`#a${i}`, { opacity: 0 }, 0); tl.to(`#a${i}`, { opacity: 1, duration: 0.2 }, t - 0.1); }
-    tl.to($(id), { opacity: 1, scale: 1, duration: 0.35, ease: B }, t);
-    tl.set($(id), { backgroundColor: "#FFC400", color: "#0B0B0C" }, t);
-    if (i > 0) tl.set(`#d${i - 1}`, { backgroundColor: "rgba(11,11,12,.85)", color: "#F5F3EE" }, t);
+  // خط المراجعة التباعدية: كل نقطة كتبان ملي كيقولها، والخط كيتمد ليها (المسافات كيكبرو)
+  const T = [22.9, 23.76, 24.9, 25.96, 27.38];
+  T.forEach((t, i) => {
+    tl.set(`#t${i}`, { scale: 0, opacity: 0 }, 0);
+    tl.set(`#l${i}`, { opacity: 0, y: i % 2 ? -16 : 16 }, 0);
+    if (i > 0) {
+      const s = $(`s${i}`), L = s.getTotalLength();
+      tl.set(s, { strokeDasharray: L, strokeDashoffset: L }, 0);
+      tl.to(s, { strokeDashoffset: 0, duration: Math.min(0.55, 0.15 + L / 1400), ease: "power2.out" }, t - 0.3);
+      tl.set(`#t${i - 1}`, { className: "dt" }, t);
+    }
+    tl.to(`#t${i}`, { scale: 1, opacity: 1, duration: 0.35, ease: B }, t);
+    tl.set(`#t${i}`, { className: "dt on" }, t);
+    tl.to(`#l${i}`, { opacity: 1, y: 0, duration: 0.3, ease: E }, t + 0.05);
   });
+  tl.set("#spc .tt", { opacity: 0 }, 0);
+  tl.to("#spc .tt", { opacity: 1, duration: 0.4 }, 24.9);
 
   // الدعوة
   tl.set("#cmt", { opacity: 0, y: 30 }, 0);
