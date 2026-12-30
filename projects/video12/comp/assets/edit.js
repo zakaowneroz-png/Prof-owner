@@ -47,7 +47,7 @@ function build(tl) {
     tl.to($(id), { clipPath: "inset(0 100% 0 0)", duration: 0.28, ease: IO }, b - 0.28);
   };
   card("c1", 7.22, 8.3);
-  card("c2", 10.02, 10.95);
+  card("c2", 10.02, 10.70);
   card("c3", 18.46, 20.3);
 
   // الاسم: «أنا الأستاذ زكريا»
