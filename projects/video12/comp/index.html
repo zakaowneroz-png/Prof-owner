@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>فيديو 12 · كيفاش تحفظ وما تنساش</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/captions.js"></script>
+<script src="assets/edit.js"></script>
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #000; direction: rtl; }
+  .layer { position: absolute; inset: 0; overflow: hidden; }
+  .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  #footWrap { position: absolute; inset: 0; }
+  #foot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #vig { background: radial-gradient(ellipse 85% 70% at 50% 40%, transparent 50%, rgba(0,0,0,.5) 100%); }
+
+  /* الصور بالورق المقطوع */
+  .pic { position: absolute; left: 74px; top: 990px; width: 932px; transform-origin: 50% 50%; }
+  .pic img { display: block; width: 932px; }
+  .doodle { position: absolute; width: 90px; height: 90px; }
+  .doodle path { fill: none; stroke: var(--accent); stroke-width: 7; stroke-linecap: round; }
+
+  /* البطاقات الصفرا */
+  .card { position: absolute; inset: 0; background: var(--accent); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .card .sm { font: 800 50px var(--font-title); opacity: .75; margin-bottom: 10px; }
+  .card .n { font: 900 430px/1 var(--font-title); direction: ltr; }
+  .card .lb { font: 900 94px/1.25 var(--font-title); margin-top: 30px; }
+  .card .lb b { background: var(--ink); color: var(--accent); padding: 0 26px; border-radius: 16px; font-weight: 900; }
+
+  /* الاسم */
+  #name { position: absolute; right: 60px; top: 1330px; display: flex; align-items: center; gap: 22px; background: rgba(11,11,12,.88); border: 2px solid rgba(255,196,0,.6); border-radius: 26px; padding: 18px 30px 18px 22px; }
+  #name .zf { width: 78px; height: 78px; border-radius: 18px; background: var(--accent); color: var(--ink); display: grid; place-items: center; font: 900 36px var(--font-title); direction: ltr; letter-spacing: -2px; }
+  #name .t { font: 900 48px var(--font-title); color: var(--paper); }
+  #name .t small { display: block; font: 700 28px var(--font-caption); color: var(--text-2); }
+
+  /* خط المراجعة التباعدية */
+  #tline { position: absolute; left: 40px; right: 40px; top: 900px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+  #tline .d { font: 900 34px var(--font-title); padding: 10px 16px; border-radius: 16px; background: rgba(11,11,12,.85); color: var(--paper); border: 2px solid var(--accent); white-space: nowrap; }
+  #tline .ar { font: 900 34px var(--font-title); color: var(--accent); }
+
+  /* الترجمة: كلمة بكلمة */
+  #caps .cap { position: absolute; left: 50px; right: 50px; top: 1540px; text-align: center; white-space: nowrap; font: 900 74px/1.5 var(--font-title); color: var(--paper); text-shadow: 0 4px 24px rgba(0,0,0,.75), var(--cap-edge); }
+  #caps .cap.low { top: 1655px; }
+  .cap .w { display: inline-block; }
+  .cap .w.y { background: var(--accent); color: var(--ink); text-shadow: none; padding: 0 18px; border-radius: 10px; transform: rotate(-1.5deg); }
+
+  .cmt { position: absolute; left: 110px; right: 110px; top: 1330px; text-align: center; font: 800 46px var(--font-title); color: var(--ink); background: var(--paper); border-radius: 999px; padding: 18px 30px; box-shadow: 0 14px 34px rgba(0,0,0,.5); }
+  .cmt b { background: var(--accent); padding: 0 16px; border-radius: 10px; }
+
+  #end { background: #050505; }
+  #end .zf { position: absolute; left: 440px; top: 640px; width: 200px; height: 200px; border-radius: 48px; background: var(--accent); color: var(--ink); display: grid; place-items: center; font: 900 100px var(--font-title); direction: ltr; letter-spacing: -4px; }
+  #end .nm { position: absolute; top: 900px; left: 0; right: 0; text-align: center; font: 800 44px var(--font-title); color: var(--paper); direction: ltr; letter-spacing: 3px; }
+  #end .h { position: absolute; top: 975px; left: 0; right: 0; text-align: center; font: 800 42px var(--font-title); color: var(--text-2); direction: ltr; }
+  #end .cta { position: absolute; top: 1110px; left: 0; right: 0; text-align: center; font: 900 76px var(--font-title); color: var(--paper); }
+  #end .cta span { background: var(--accent); color: var(--ink); padding: 0 22px; border-radius: 12px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="38.067" data-width="1080" data-height="1920">
+  <div class="layer"><div id="footWrap"><video id="foot" src="assets/media/source.mp4" data-start="0" data-duration="35.667" data-volume="0" muted playsinline></video></div></div>
+  <div id="vig" class="layer"></div>
+
+  <div id="pStudy" class="pic"><img src="assets/img/study.png" /><svg class="doodle" style="left:-20px;top:-40px" viewBox="0 0 90 90"><path d="M20 70 L8 50 M45 62 L45 38 M70 70 L82 50"/></svg></div>
+  <div id="pClass" class="pic"><img src="assets/img/class.png" /></div>
+  <div id="pWrite" class="pic"><img src="assets/img/write.png" /><svg class="doodle" style="right:-20px;top:-40px" viewBox="0 0 90 90"><path d="M20 70 L8 50 M45 62 L45 38 M70 70 L82 50"/></svg></div>
+  <div id="pRed" class="pic"><img src="assets/img/redquiz.png" /><svg style="position:absolute;left:120px;top:480px;width:520px;height:80px;overflow:visible" viewBox="0 0 520 80"><path id="redline" d="M5 50 C 120 20, 260 70, 515 30" fill="none" stroke="#E10600" stroke-width="12" stroke-linecap="round"/></svg></div>
+  <div id="pCal" class="pic"><img src="assets/img/calendar.png" /></div>
+  <div id="pBrain" class="pic"><img src="assets/img/brain.png" /><svg class="doodle" style="left:-20px;top:-40px" viewBox="0 0 90 90"><path d="M20 70 L8 50 M45 62 L45 38 M70 70 L82 50"/></svg></div>
+
+  <div id="tline"><span id="d0" class="d">اليوم</span><span id="a1" class="ar">←</span><span id="d1" class="d"><span class="ltr">3</span> أيام</span><span id="a2" class="ar">←</span><span id="d2" class="d"><span class="ltr">6</span> أيام</span><span id="a3" class="ar">←</span><span id="d3" class="d">جوج سيمانات</span><span id="a4" class="ar">←</span><span id="d4" class="d">شهر</span></div>
+
+  <div id="name"><div class="zf">ZF</div><div class="t">الأستاذ زكريا<small>Prof Zakaria Faykhi</small></div></div>
+  <div id="cmt" class="cmt">جرّب وجاوبني <b>فالكومنتير</b></div>
+
+  <div id="caps" class="layer"></div>
+
+  <div id="c1" class="card"><div class="sm">أول حاجة</div><div class="n">1</div><div class="lb"><b>فهم</b> قبل ما تحفظ</div></div>
+  <div id="c2" class="card"><div class="sm">تاني حاجة</div><div class="n">2</div><div class="lb"><b>سد</b> الكتاب وكتب</div></div>
+  <div id="c3" class="card"><div class="sm">آخر وأهم حاجة</div><div class="n">3</div><div class="lb">المراجعة<br><b>التباعدية</b></div></div>
+
+  <div id="end" class="layer"><div class="zf">ZF</div><div class="nm">PROF ZAKARIA FAYKHI</div><div class="h">@zakaria.faykhi</div><div class="cta"><span>احفظ</span> وتابع</div></div>
+</div>
+<script>window.START();</script>
+</body>
+</html>
