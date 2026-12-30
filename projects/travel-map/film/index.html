@@ -71,7 +71,7 @@ function legU(s,l,t){return clamp((prog(s,t)*s.km-l.k0)/l.km)}
 function stroke(c,l,u,hot){if(u<=0)return;g.save();g.lineCap=g.lineJoin='round';path(c,l,u);
   if(hot>0){g.globalAlpha=.35*hot;g.strokeStyle=Y;g.lineWidth=26;g.filter='blur(9px)';g.stroke();g.filter='none'}
   g.globalAlpha=mix(.55,1,hot);g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=mix(6,13,hot);g.stroke();
-  g.strokeStyle=hot>0?Y:'#E9DDB0';g.lineWidth=mix(3.5,8,hot);g.stroke();g.restore()}
+  g.strokeStyle=`rgb(${mix(233,255,hot)|0},${mix(221,196,hot)|0},${mix(176,0,hot)|0})`;g.lineWidth=mix(3.5,8,hot);g.stroke();g.restore()}
 
 // ---- النص
 const font=(w,s)=>`${w} ${s}px Alexandria`;
@@ -95,7 +95,7 @@ function seek(t){t=clamp(t,0,TOTAL-1e-4);const c=cam(t);
   let i=S.findIndex(s=>t<s.t1);const cur=i<0?null:S[i],n=i<0?S.length:i;
   // المسارات: القديمة رقيقة وفاتحة، الحالية صفرا
   const inCity=sm((c.z-9.5)/1.5);
-  for(let k=0;k<n;k++){const hot=fin*(S[k].legs.length?1:0);for(const l of S[k].legs){g.save();stroke(c,l,1,Math.max(.55*fin,k===n-1&&cur?1-sm((t-cur.t0)/.7):0));g.restore()}}
+  for(let k=0;k<n;k++){const hot=fin*(S[k].legs.length?1:0);for(const l of S[k].legs){g.save();stroke(c,l,1,Math.max(.7*fin,k===n-1?1-sm((t-(cur?cur.t0:FIN))/.7):0));g.restore()}}
   let head=null;
   if(cur)for(const l of cur.legs){const u=legU(cur,l,t);stroke(c,l,u,1);if(u>0)head=at(l,u).p}
   if(cur&&!head)head=cur.at?D.places[cur.at].p:cur.legs[0].pts[0];
@@ -130,7 +130,7 @@ function seek(t){t=clamp(t,0,TOTAL-1e-4);const c=cam(t);
   g.fillText('Sentinel-2 cloudless 2016 by EOX (modified Copernicus Sentinel data)'+(S.some(s=>s.near||s.v.z>13.3)?' · Imagery © Esri, Maxar':'')+' · Routes © OpenStreetMap contributors, OSRM',W/2,1580);g.restore()}
 // «1,672 كم»: الرقم على اليمين والوحدة على اليسار، والوحدة أصغر
 function kmText(n,x,y,fs,w,col,a){const f1=font(w,fs),f2=font(w,fs*(fs<60?.86:.62));g.save();g.globalAlpha=a;g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=fs/7;g.textBaseline='alphabetic';g.direction='ltr';g.textAlign='left';
-  g.font=f1;const a1=g.measureText(n).width;g.font=f2;const a2=g.measureText('كم').width,gap=fs*.2,x0=x-(a1+a2+gap)/2;g.fillStyle=col;g.fillText('كم',x0,y);g.font=f1;g.fillText(n,x0+a2+gap,y);g.restore()}
+  g.font=f1;const cell=g.measureText('0').width*.97,cw=[...n].map(ch=>/\d/.test(ch)?cell:g.measureText(ch).width),a1=cw.reduce((q,v)=>q+v,0);g.font=f2;const a2=g.measureText('كم').width,gap=fs*.2,x0=x-(a1+a2+gap)/2;g.fillStyle=col;g.fillText('كم',x0,y);g.font=f1;let X=x0+a2+gap;[...n].forEach((ch,i)=>{g.fillText(ch,X+(cw[i]-g.measureText(ch).width)/2,y);X+=cw[i]}); /* أرقام بعرض ثابت: العداد ما كيتهزش */g.restore()}
 // آخر كلمة معلّمة بقلم الفلوري الأصفر
 function titleMark(s,x,y,fs,a){if(a<=0)return;const i=s.lastIndexOf(' '),A=s.slice(0,i+1),B=s.slice(i+1);g.save();g.font=font(900,fs);g.direction='rtl';const wb=g.measureText(B).width+36,wa=g.measureText(A).width,w=wa+wb,xr=x+w/2;
   g.restore();text(A,xr,y,font(900,fs),PAPER,a,'right');
