@@ -30,20 +30,21 @@ function flight(a, b) { // قوس مرفوع شوية باش يتفرق على �
 }
 const P = T.places, scenes = []; let flights = 0; const cities = new Set();
 for (const s of T.scenes) {
+  if (s.at) { scenes.push({city: s.city, month: s.month, beats: s.beats, at: s.at, z: s.z, title: !!s.title, legs: []}); continue; } // وقفة: كاميرا قريبة على مكان واحد
   const legs = [];
   for (let i = 0; i + 1 < s.route.length; i++) {
     const [a, b] = [s.route[i], s.route[i + 1]]; for (const k of [a, b]) if (!P[k]) throw new Error('مكان ناقص: ' + k);
-    const A = P[a].slice(1), B = P[b].slice(1), g = s.mode === 'flight' ? flight(A, B) : await road(A, B);
+    const A = P[a].slice(1, 3), B = P[b].slice(1, 3), g = s.mode === 'flight' ? flight(A, B) : await road(A, B);
     if (s.mode === 'flight') flights++;
     const xs = g.pts.map(p => p[0]), ys = g.pts.map(p => p[1]);
     const ext = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
     legs.push({a, b, km: g.km, pts: simplify(g.pts, ext / 4000).map(p => p.map(v => +v.toFixed(9)))});
   }
-  if (!s.city) s.route.forEach(k => cities.add(k));
-  scenes.push({city: s.city || '', month: s.month, beats: s.beats, flight: s.mode === 'flight', legs});
+  if (!s.city) s.route.forEach(k => P[k][0] && cities.add(k)) /* بلا سمية = نقطة مرور */;
+  scenes.push({city: s.city || '', month: s.month, beats: s.beats, flight: s.mode === 'flight', near: !!s.near, legs});
 }
-const places = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, {name: v[0], p: merc(v.slice(1)), city: cities.has(k)}]));
-const out = {sample: !!T.sample, title: T.title, handle: T.handle, year: T.year, bpm: T.bpm, finaleBeats: T.finaleBeats, places, scenes, flights, cities: cities.size};
+const places = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, {name: v[0], p: merc(v.slice(1, 3)), city: cities.has(k), minor: v[3] === 'minor'}]));
+const out = {sample: !!T.sample, title: T.title, handle: T.handle, year: T.year, bpm: T.bpm, finaleBeats: T.finaleBeats, places, scenes, flights, cities: cities.size, stats: T.stats || ''};
 fs.writeFileSync(path.join(root, 'film/data.js'), 'window.DATA=' + JSON.stringify(out));
 const km = scenes.reduce((s, x) => s + x.legs.reduce((q, l) => q + l.km, 0), 0);
 console.log(src, '→', Math.round(km), 'km', cities.size, 'cities', flights, 'flights', (scenes.reduce((s, x) => s + x.beats, T.finaleBeats) * 60 / T.bpm).toFixed(1) + 's');

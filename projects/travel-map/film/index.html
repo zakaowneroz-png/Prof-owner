@@ -24,8 +24,8 @@ const FIN=T0,TOTAL=T0+D.finaleBeats*BEAT;window.DUR=TOTAL;
 const fit=(pts,pad)=>{let a=1,b=1,c=0,d=0;for(const p of pts){a=Math.min(a,p[0]);c=Math.max(c,p[0]);b=Math.min(b,p[1]);d=Math.max(d,p[1])}
   const s=Math.min((W-2*pad.x)/(c-a),(H-pad.t-pad.b)/(d-b));       // px لكل وحدة mercator
   return{x:(a+c)/2,y:(b+d)/2+(( pad.b-pad.t)/2)/s,z:Math.log2(s/256)}};
-S.forEach(s=>s.v=fit(s.legs.flatMap(l=>l.pts),PAD));
-const VF=fit(S.flatMap(s=>s.legs.flatMap(l=>l.pts)),{t:760,b:640,x:120});
+S.forEach(s=>s.v=s.at?{x:D.places[s.at].p[0],y:D.places[s.at].p[1]+20/(256*2**s.z),z:s.z}:fit(s.legs.flatMap(l=>l.pts),PAD));
+const VF=fit(S.flatMap(s=>s.legs.flatMap(l=>l.pts)),{t:640,b:600,x:130});
 
 // ---- الكاميرا: van Wijk (زوم سلس بين المشاهد) + انجراف خفيف
 function wijk(a,b,p){const w0=W/(256*2**a.z),w1=W/(256*2**b.z),dx=b.x-a.x,dy=b.y-a.y,u1=Math.hypot(dx,dy),r=1.25,r2=r*r;let u,w;
@@ -34,18 +34,18 @@ function wijk(a,b,p){const w0=W/(256*2**a.z),w1=W/(256*2**b.z),dx=b.x-a.x,dy=b.y
     r0=Math.log(Math.sqrt(b0*b0+1)-b0),r1=Math.log(Math.sqrt(b1*b1+1)-b1),s=p*(r1-r0)/r;
     u=w0/(r2*u1)*(Math.cosh(r0)*Math.tanh(r*s+r0)-Math.sinh(r0));w=w0*Math.cosh(r0)/Math.cosh(r*s+r0)}
   return{x:a.x+u*dx,y:a.y+u*dy,z:Math.log2(W/(256*w))}}
-const TR=1.15,LEAD=.3;
+let FINAL=false;const TR=1.1,LEAD=.3;
 const view=(i,t)=>{if(i>=S.length)return{...VF,z:VF.z+.035*(t-FIN)/(TOTAL-FIN)};const s=S[i];return{...s.v,z:s.v.z+.12*(t-s.t0)/(s.t1-s.t0)-.06}};
 function cam(t){for(let i=S.length;i>0;i--){const ts=(i<S.length?S[i].t0:FIN)-LEAD,d=i===S.length?1.6:TR;
-    if(t>=ts)return t>=ts+d?view(i,t):wijk(view(i-1,t),view(i,t),sm((t-ts)/d))}
-  return view(0,t)}
+    const e=k=>+!!(S[k]&&S[k].near);if(t>=ts){const p=sm((t-ts)/d);return{...(p>=1?view(i,t):wijk(view(i-1,t),view(i,t),p)),e:mix(e(i-1),e(i),p)}}}
+  return{...view(0,t),e:0}}
 
 // ---- البلاطات: Sentinel-2 (بعيد) ← Esri (قريب)
-const SRC={s:{max:11,url:(z,x,y)=>`/t/tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${y}/${x}.jpg`},
-           e:{max:18,url:(z,x,y)=>`/t/server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,f:'brightness(.66) contrast(1.12) saturate(.8)'}};
+const SRC={s:{max:13,url:(z,x,y)=>`/t/tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${y}/${x}.jpg`},
+           e:{max:18,url:(z,x,y)=>`/t/server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,f:'brightness(.86) contrast(1.1) saturate(.95) sepia(.12)'}};
 const tiles=new Map(),off={};
-const eA=z=>sm((z-8.6)/1.6);
-function need(c){const L=[];for(const k of['s','e']){const a=k==='e'?eA(c.z):1;if(k==='e'&&a<=0)continue;if(k==='s'&&eA(c.z)>=1)continue;
+const eA=c=>Math.max(sm((c.z-13.4)/1),(c.e||0)*sm((c.z-9.8)/1.6)) /* near: مشهد بصور Esri (ملي بحر Sentinel كيكون فيه بقع) */;
+function need(c){const L=[];for(const k of['s','e']){const a=k==='e'?eA(c):1;if(k==='e'&&a<=0)continue;if(k==='s'&&eA(c)>=1)continue;
     const zf=clamp(c.z,1,SRC[k].max),lo=Math.floor(zf),hi=Math.min(SRC[k].max,lo+1),q=sm(zf-lo);
     L.push({k,z:lo,a});if(hi>lo&&q>0)L.push({k,z:hi,a:a*q})}return L}
 function box(c,z){const n=2**z,s=256*2**c.z,x0=(c.x-W/2/s)*n,x1=(c.x+W/2/s)*n,y0=(c.y-H/2/s)*n,y1=(c.y+H/2/s)*n;return{n,x0:Math.floor(x0),x1:Math.floor(x1),y0:Math.max(0,Math.floor(y0)),y1:Math.min(n-1,Math.floor(y1))}}
@@ -77,7 +77,7 @@ function stroke(c,l,u,hot){if(u<=0)return;g.save();g.lineCap=g.lineJoin='round';
 const font=(w,s)=>`${w} ${s}px Alexandria`;
 function text(s,x,y,f,col,a=1,al='center'){if(a<=0)return;g.save();g.globalAlpha=a;g.direction='rtl';g.textAlign=al;g.textBaseline='alphabetic';g.font=f;g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=14;g.shadowOffsetY=2;g.fillStyle=col;g.fillText(s,x,y);g.restore()}
 const num=n=>Math.floor(n).toLocaleString('en-US');
-function label(c,k,a,used,big){if(a<=0)return;const pl=D.places[k],[x,y]=PX(c,pl.p);if(x<30||x>W-30||y<470||y>H-330)return;
+function label(c,k,a,used,big){const pl=D.places[k];if(a<=0||!pl.name)return;const [x,y]=PX(c,pl.p);if(x<30||x>W-30||y<(FINAL?600:470)||y>H-330)return;
   g.font=font(600,big?38:32);const w=g.measureText(pl.name).width,hh=big?44:38;
   // اليمين، اليسار، الفوق، التحت: أول بلاصة خاوية
   const o=[[0,-26],[0,60],[w/2+30,12],[-w/2-30,12]].map(([dx,dy])=>[clamp(x+dx,w/2+36,W-w/2-36),y+dy]);
@@ -89,7 +89,7 @@ function label(c,k,a,used,big){if(a<=0)return;const pl=D.places[k],[x,y]=PX(c,pl
 function seek(t){t=clamp(t,0,TOTAL-1e-4);const c=cam(t);
   g.setTransform(1,0,0,1,0,0);g.fillStyle='#0B0B0C';g.fillRect(0,0,W,H);
   for(const l of need(c))drawLevel(c,l);
-  const fin=sm((t-FIN+.1)/1.1);
+  const fin=sm((t-FIN+.1)/1.1);FINAL=fin>.05;
   if(fin>0){g.fillStyle=`rgba(11,11,12,${.18*fin})`;g.fillRect(0,0,W,H)}
   let gr=g.createLinearGradient(0,0,0,H);[[0,.92],[.16,.72],[.34,0],[.68,0],[.85,.7],[1,.95]].forEach(([p,a])=>gr.addColorStop(p,`rgba(11,11,12,${a})`));g.fillStyle=gr;g.fillRect(0,0,W,H);
   let i=S.findIndex(s=>t<s.t1);const cur=i<0?null:S[i],n=i<0?S.length:i;
@@ -98,34 +98,36 @@ function seek(t){t=clamp(t,0,TOTAL-1e-4);const c=cam(t);
   for(let k=0;k<n;k++){const hot=fin*(S[k].legs.length?1:0);for(const l of S[k].legs){g.save();stroke(c,l,1,Math.max(.55*fin,k===n-1&&cur?1-sm((t-cur.t0)/.7):0));g.restore()}}
   let head=null;
   if(cur)for(const l of cur.legs){const u=legU(cur,l,t);stroke(c,l,u,1);if(u>0)head=at(l,u).p}
-  if(cur&&!head)head=cur.legs[0].pts[0];
+  if(cur&&!head)head=cur.at?D.places[cur.at].p:cur.legs[0].pts[0];
   // الأسماء
   const used=[];let hp=null;
   if(head){hp=PX(c,head)}
-  const fade=(k)=>{let a=0;S.forEach((s,q)=>{const spot=!!s.city;s.legs.forEach((l,j)=>[l.a,l.b].forEach(id=>{if(id!==k)return;
+  const fade=(k)=>{let a=0;S.forEach((s,q)=>{const spot=!!s.city;if(s.at===k)a=Math.max(a,sm((t-s.t0-(q?.2:-.4))/.4)*(q===i?1:i>=0&&q===i-1?1-sm((t-S[i].t0)/.5):0));s.legs.forEach((l,j)=>[l.a,l.b].forEach(id=>{if(id!==k)return;
       const on=s.t0+.15+(j+(id===l.b?.35:0))*.12;let v=sm((t-on)/.4);
       v*=spot?inCity*(q===i||(i>=0&&q===i-1&&t<S[i].t0+.5)?1:0):1-inCity;a=Math.max(a,v)}))});
-    if(D.places[k].city&&!FAR.has(k)){const near=cur&&cur.legs.some(l=>l.a===k||l.b===k)?1:0;a*=Math.max(near*(1-fin),sm((c.z-6.3)/1))}return a};
+    if(D.places[k].minor)a*=cur&&cur.legs.some(l=>l.a===k||l.b===k)?1-fin:0;
+    if(D.places[k].city&&!FAR.has(k)){const near=cur&&(cur.at===k||cur.legs.some(l=>l.a===k||l.b===k))?1:0;a*=Math.max(near*(1-fin),sm((c.z-6.3)/1))}return a};
   const order=Object.keys(D.places).sort((a,b)=>{const now=k=>cur&&cur.legs.some(l=>l.a===k||l.b===k)?0:1;return now(a)-now(b)});
   for(const k of order)label(c,k,fade(k),used,D.places[k].city);
   // الراس المضيء + كيلومترات المشهد
   if(hp){const pu=1+.08*Math.sin(t*2*Math.PI/BEAT),r=g.createRadialGradient(...hp,0,...hp,42*pu);r.addColorStop(0,'rgba(255,255,255,.95)');r.addColorStop(.3,'rgba(255,230,140,.55)');r.addColorStop(1,'rgba(255,196,0,0)');
     g.fillStyle=r;g.beginPath();g.arc(...hp,42*pu,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(...hp,10,0,7);g.fill();
-    const km='+'+num(prog(cur,t)*cur.km);g.font=font(600,30);const s=km+' كم',w=g.measureText(s).width+40,x=clamp(hp[0],w/2+24,W-w/2-24),y=hp[1]+30;
+    if(cur.legs.length){const km='+'+num(prog(cur,t)*cur.km);g.font=font(600,30);const s=km+' كم',w=g.measureText(s).width+40,x=clamp(hp[0],w/2+24,W-w/2-24),y=hp[1]+30;
     g.save();g.fillStyle='rgba(11,11,12,.88)';g.strokeStyle=Y;g.lineWidth=2.5;g.beginPath();g.roundRect(x-w/2,y,w,50,25);g.fill();g.stroke();
-    g.font=font(600,30);g.textAlign='center';g.fillStyle=PAPER;g.direction='ltr';kmText(km,x,y+36,30,600,PAPER,1);g.restore()}
+    g.font=font(600,30);g.textAlign='center';g.fillStyle=PAPER;g.direction='ltr';kmText(km,x,y+36,30,600,PAPER,1);g.restore()}}
   // العداد
   const km=cur?cur.km0+prog(cur,t)*cur.km:KM0,ty=mix(330,400,fin),fs=mix(128,168,fin);
-  kmText(num(km),W/2,ty,fs,900,PAPER,1);
+  const ti=cur&&cur.title?1-sm((t-cur.t1+.35)/.35):0;if(ti>0)titleMark(D.title,W/2,370,96,ti);
+  kmText(num(km),W/2,ty,fs,900,PAPER,1-ti);
   if(cur){const prev=i>0?S[i-1]:null,q=i?sm((t-cur.t0+.05)/.35):1,lab=s=>(s.city?s.city+' · ':'')+s.month+' '+D.year;
-    if(prev&&q<1)text(lab(prev),W/2,400,font(600,42),PAPER,1-q);text(lab(cur),W/2,400,font(600,42),PAPER,i?sm((q-.3)/.7):1)}
-  else{const last=S.at(-1);text(last.month+' '+D.year,W/2,400,font(600,42),PAPER,1-sm((t-FIN)/.3));
+    if(prev&&!prev.title&&q<1)text(lab(prev),W/2,400,font(600,42),PAPER,1-q);text(lab(cur),W/2,400,font(600,42),PAPER,(i?sm((q-.3)/.7):1)*(cur.title?0:1))}
+  else{const last=S[S.length-1];text(last.month+' '+D.year,W/2,400,font(600,42),PAPER,1-sm((t-FIN)/.3));
     const a=sm((t-FIN-.45)/.6);titleMark(D.title,W/2,510,64,a);
-    const b=sm((t-FIN-.95)/.6);text([cnt(D.cities,'مدينة واحدة','مدينتان','مدن','مدينة'),D.flights&&cnt(D.flights,'رحلة جوية','رحلتان جويتان','رحلات جوية','رحلة جوية')].filter(Boolean).join(' · '),W/2,1440+(1-b)*20,font(600,48),PAPER,b);
+    const b=sm((t-FIN-.95)/.6);text(D.stats||[cnt(D.cities,'مدينة واحدة','مدينتان','مدن','مدينة'),D.flights&&cnt(D.flights,'رحلة جوية','رحلتان جويتان','رحلات جوية','رحلة جوية')].filter(Boolean).join(' · '),W/2,1440+(1-b)*20,font(600,48),PAPER,b);
     const d=sm((t-FIN-1.35)/.6);g.save();g.globalAlpha=d;g.font=font(600,38);g.direction='ltr';g.textAlign='center';g.fillStyle=PAPER;g.fillText(D.handle,W/2,1520);g.restore()}
   if(D.sample){g.save();g.font=font(600,28);const s='نموذج: رحلات تجريبية',w=g.measureText(s).width+44;g.fillStyle='rgba(11,11,12,.7)';g.beginPath();g.roundRect(W/2-w/2,130,w,50,25);g.fill();g.restore();text(s,W/2,165,font(600,28),'#A9A6A0')}
   g.save();g.globalAlpha=.5;g.font='500 16px sans-serif';g.direction='ltr';g.textAlign='center';g.fillStyle=PAPER;
-  g.fillText('Sentinel-2 cloudless 2016 by EOX · Imagery © Esri, Maxar · Routes © OpenStreetMap contributors, OSRM',W/2,1580);g.restore()}
+  g.fillText('Sentinel-2 cloudless 2016 by EOX (modified Copernicus Sentinel data)'+(S.some(s=>s.near||s.v.z>13.3)?' · Imagery © Esri, Maxar':'')+' · Routes © OpenStreetMap contributors, OSRM',W/2,1580);g.restore()}
 // «1,672 كم»: الرقم على اليمين والوحدة على اليسار، والوحدة أصغر
 function kmText(n,x,y,fs,w,col,a){const f1=font(w,fs),f2=font(w,fs*(fs<60?.86:.62));g.save();g.globalAlpha=a;g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=fs/7;g.textBaseline='alphabetic';g.direction='ltr';g.textAlign='left';
   g.font=f1;const a1=g.measureText(n).width;g.font=f2;const a2=g.measureText('كم').width,gap=fs*.2,x0=x-(a1+a2+gap)/2;g.fillStyle=col;g.fillText('كم',x0,y);g.font=f1;g.fillText(n,x0+a2+gap,y);g.restore()}
