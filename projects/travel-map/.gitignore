@@ -1,0 +1,7 @@
+cache/
+renders/
+stills/
+audio/
+# رحلات الأستاذ الحقيقية ما كتطلعش للمستودع
+trips.json
+film/data.js
