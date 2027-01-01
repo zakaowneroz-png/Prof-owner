@@ -28,7 +28,7 @@ for a, b, lab in KEEP:
 # merge touching
 m = []
 for s in out:
-    if m and s[0] <= m[-1][1] + 0.001: m[-1][1] = max(m[-1][1], s[1])
+    if m and m[-1][0] <= s[0] <= m[-1][1] + 0.001: m[-1][1] = max(m[-1][1], s[1])  # only forward in time (a segment moved earlier stays its own)
     else: m.append(s)
 json.dump(m, open('cuts.json','w'), ensure_ascii=False)
 t=0; marks={}
